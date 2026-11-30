@@ -400,8 +400,8 @@
       }
 
       @if (loansAccountTermsData?.isLoanProductLinkedToFloatingRate) {
-        <div class="flex-48 layout-row layout-xs-column">
-          <mat-form-field class="flex-48">
+        <div class="flex-100 layout-row-wrap gap-2px responsive-column">
+          <mat-form-field class="flex-fill flex-23">
             <mat-label>{{ 'labels.inputs.Interest Method' | translate }}</mat-label>
             <mat-select formControlName="interestType">
               @for (interestType of interestTypeData; track interestType) {
@@ -411,7 +411,7 @@
               }
             </mat-select>
           </mat-form-field>
-          <mat-form-field class="flex-48">
+          <mat-form-field class="flex-fill flex-23">
             <mat-label>{{ 'labels.inputs.Amortization' | translate }}</mat-label>
             <mat-select
               required
@@ -431,7 +431,7 @@
               </mat-error>
             }
           </mat-form-field>
-          <mat-checkbox class="flex-48" formControlName="isFloatingInterestRate">
+          <mat-checkbox class="flex-23" formControlName="isFloatingInterestRate">
             <p>{{ 'labels.inputs.Is Floating Rate' | translate }}?</p>
           </mat-checkbox>
         </div>
