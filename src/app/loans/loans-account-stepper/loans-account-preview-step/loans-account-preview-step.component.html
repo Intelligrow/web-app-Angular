@@ -402,10 +402,10 @@
     }
 
     @if (loansAccount.charges && loansAccount.charges.length) {
-      <div class="layout-row-wrap responsive-column flex-fill margin-t">
+      <div class="flex-fill margin-t charges-section">
         <h3 class="mat-h3 flex-fill">{{ 'labels.heading.Charges' | translate }}</h3>
-        <mat-divider class="flex-fill"></mat-divider>
-        <table class="flex-fill mat-elevation-z1" mat-table [dataSource]="loansAccount.charges">
+        <mat-divider></mat-divider>
+        <table class="mat-elevation-z1 charges-table" mat-table [dataSource]="loansAccount.charges">
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.name' | translate }}</th>
             <td mat-cell *matCellDef="let charge">
