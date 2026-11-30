@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, Input, OnChanges, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Input, OnChanges, inject } from '@angular/core';
 // import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import {
@@ -80,6 +80,7 @@ export class LoansAccountChargesStepComponent implements OnInit, OnChanges {
   private route = inject(ActivatedRoute);
   private settingsService = inject(SettingsService);
   private translateService = inject(TranslateService);
+  private ChangeDetectorRef = inject(ChangeDetectorRef);
 
   // @Input loansAccountProductTemplate: LoansAccountProductTemplate
   @Input() loansAccountProductTemplate: any;
@@ -249,6 +250,7 @@ export class LoansAccountChargesStepComponent implements OnInit, OnChanges {
         const newCharge = { ...charge, amount: response.data.value.amount };
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
         this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
     this.pristine = false;
@@ -270,10 +272,7 @@ export class LoansAccountChargesStepComponent implements OnInit, OnChanges {
       })
     ];
     const data = {
-      title:
-        this.translateService.instant('labels.buttons.Edit') +
-        ' ' +
-        this.translateService.instant('labels.inputs.Charge Date'),
+      title: this.translateService.instant('labels.heading.Edit Charge Date'),
       layout: { addButtonText: 'Confirm' },
       formfields: formfields
     };
@@ -294,6 +293,7 @@ export class LoansAccountChargesStepComponent implements OnInit, OnChanges {
         }
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
         this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
     this.pristine = false;
@@ -342,6 +342,7 @@ export class LoansAccountChargesStepComponent implements OnInit, OnChanges {
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1);
         this.chargesDataSource = this.chargesDataSource.concat([]);
         this.pristine = false;
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
