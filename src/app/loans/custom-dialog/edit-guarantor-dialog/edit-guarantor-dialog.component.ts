@@ -49,6 +49,7 @@ export class EditGuarantorDialogComponent implements OnInit {
       firstname: [guarantor.firstname || ''],
       lastname: [guarantor.lastname || ''],
       clientRelationshipTypeId: [guarantor.clientRelationshipType?.id || ''],
+      locale: ['en'],
       addressLine1: [guarantor.addressLine1 || ''],
       addressLine2: [guarantor.addressLine2 || ''],
       city: [guarantor.city || ''],

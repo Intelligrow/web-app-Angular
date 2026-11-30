@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 /** Dialog Components */
@@ -61,7 +61,7 @@ import { LoanAccountActionsBaseComponent } from '../loan-account-actions-base.co
 })
 export class ViewGuarantorsComponent extends LoanAccountActionsBaseComponent implements OnInit {
   dialog = inject(MatDialog);
-
+  private changeDetectorRef = inject(ChangeDetectorRef);
   loanData: any;
   guarantorDetails: any;
   showDeletedGuarantorsAccounts = false;
@@ -69,9 +69,6 @@ export class ViewGuarantorsComponent extends LoanAccountActionsBaseComponent imp
     'fullname',
     'relationship',
     'guarantortype',
-    'depositAccount',
-    'amount',
-    'remainingAmount',
     'status',
     'action'
   ];
@@ -92,8 +89,7 @@ export class ViewGuarantorsComponent extends LoanAccountActionsBaseComponent imp
   }
 
   ngOnInit() {
-    this.guarantorDetails = this.dataObject.guarantors;
-
+    this.guarantorDetails = this.dataObject;
     // Get delinquency data for available disbursement amount with over applied
     this.loanService.getLoanDelinquencyDataForTemplate(this.loanId).subscribe((delinquencyData: any) => {
       // Check if the field is at root level
@@ -135,6 +131,9 @@ export class ViewGuarantorsComponent extends LoanAccountActionsBaseComponent imp
   editGuarantor(guarantorData: any) {
     this.loanService.getGuarantorTemplate(this.loanId).subscribe((templateData: any) => {
       const editDialogRef = this.dialog.open(EditGuarantorDialogComponent, {
+        width: '600px',
+        maxWidth: '90vw',
+        maxHeight: '90vh',
         data: {
           guarantorData: guarantorData,
           relationTypes: templateData.allowedClientRelationshipTypes
@@ -164,7 +163,8 @@ export class ViewGuarantorsComponent extends LoanAccountActionsBaseComponent imp
    */
   private refreshGuarantors() {
     this.loanService.getGuarantors(this.loanId).subscribe((data: any) => {
-      this.guarantorDetails = data;
+      this.guarantorDetails = [...data];
+      this.changeDetectorRef.markForCheck();
     });
   }
 }
