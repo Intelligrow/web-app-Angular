@@ -877,6 +877,7 @@ export class LoansAccountTermsStepComponent extends LoanProductBaseComponent imp
           this.totalMultiDisbursed += principal;
           this.isMultiDisbursedCompleted = this.totalMultiDisbursed === currentPrincipalAmount;
           this.pristine = false;
+          this.cdr.markForCheck();
         }
       }
     });
@@ -894,8 +895,10 @@ export class LoansAccountTermsStepComponent extends LoanProductBaseComponent imp
     dialogRef.afterClosed().subscribe((response: any) => {
       if (response.delete) {
         const principal = this.disbursementDataSource[index]['principal'] * 1;
-        this.disbursementDataSource.splice(index, 1);
-        this.disbursementDataSource = this.disbursementDataSource.concat([]);
+        //this.disbursementDataSource.splice(index, 1);
+        //this.disbursementDataSource = this.disbursementDataSource.concat([]);
+        this.disbursementDataSource = this.disbursementDataSource.filter((_, i) => i !== index);
+        this.cdr.markForCheck();
         this.totalMultiDisbursed -= principal;
         this.isMultiDisbursedCompleted = this.totalMultiDisbursed === currentPrincipalAmount;
       }
