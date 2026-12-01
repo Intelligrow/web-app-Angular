@@ -36,44 +36,71 @@
           </button>
           <mat-slide-toggle [checked]="address.isActive" (change)="toggleAddress(address)"></mat-slide-toggle>
         </div>
-        <p>
+        
+        
+        <div class="address-details layout-column flex-100">
           @if (isFieldEnabled('street')) {
-            <span>{{ 'labels.inputs.Street' | translate }} : {{ address.street }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Street' | translate }}</div>
+              <div class="flex-50">{{ address.street }}</div>
+            </div>
           }
           @if (isFieldEnabled('addressLine1')) {
-            <span>{{ 'labels.inputs.Address Line' | translate }} 1 : {{ address.addressLine1 }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Address Line' | translate }} 1</div>
+              <div class="flex-50">{{ address.addressLine1 }}</div>
+            </div>
           }
           @if (isFieldEnabled('addressLine2')) {
-            <span>{{ 'labels.inputs.Address Line' | translate }} 2 : {{ address.addressLine2 }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Address Line' | translate }} 2</div>
+              <div class="flex-50">{{ address.addressLine2 }}</div>
+            </div>
           }
           @if (isFieldEnabled('addressLine3')) {
-            <span>{{ 'labels.inputs.Address Line' | translate }} 3 : {{ address.addressLine3 }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Address Line' | translate }} 3</div>
+              <div class="flex-50">{{ address.addressLine3 }}</div>
+            </div>
           }
           @if (isFieldEnabled('townVillage')) {
-            <span>{{ 'labels.inputs.Town / Village' | translate }} : {{ address.townVillage }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Town / Village' | translate }}</div>
+              <div class="flex-50">{{ address.townVillage }}</div>
+            </div>
           }
           @if (isFieldEnabled('city')) {
-            <span>{{ 'labels.inputs.City' | translate }} : {{ address.city }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.City' | translate }}</div>
+              <div class="flex-50">{{ address.city }}</div>
+            </div>
           }
           @if (isFieldEnabled('stateProvinceId')) {
-            <span
-              >{{ 'labels.inputs.State / Province' | translate }} :
-              {{ getSelectedValue('stateProvinceIdOptions', address.stateProvinceId)?.name }}<br
-            /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.State / Province' | translate }}</div>
+              <div class="flex-50">{{ getSelectedValue('stateProvinceIdOptions', address.stateProvinceId)?.name }}</div>
+            </div>
           }
           @if (isFieldEnabled('countryId')) {
-            <span
-              >{{ 'labels.inputs.Country' | translate }} :
-              {{ getSelectedValue('countryIdOptions', address.countryId)?.name }}<br
-            /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Country' | translate }}</div>
+              <div class="flex-50">{{ getSelectedValue('countryIdOptions', address.countryId)?.name }}</div>
+            </div>
           }
           @if (isFieldEnabled('postalCode')) {
-            <span>{{ 'labels.inputs.Postal Code' | translate }} : {{ address.postalCode }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Postal Code' | translate }}</div>
+              <div class="flex-50">{{ address.postalCode }}</div>
+            </div>
           }
           @if (isFieldEnabled('isActive')) {
-            <span>{{ 'labels.inputs.Active Status' | translate }} : {{ address.isActive }}<br /></span>
+            <div class="layout-row flex-100 m-t-10">
+              <div class="flex-50">{{ 'labels.inputs.Active Status' | translate }}</div>
+              <div class="flex-50">{{ address.isActive }}</div>
+            </div>
           }
-        </p>
+        </div>
+
       </mat-expansion-panel>
     }
   </mat-accordion>

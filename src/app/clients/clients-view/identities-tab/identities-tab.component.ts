@@ -167,13 +167,14 @@ export class IdentitiesTabComponent implements OnDestroy {
       { label: this.translateService.instant('labels.catalogs.Inactive'), value: 'Inactive' }
     ];
 
-    const dialogRef = this.dialog.open(UploadDocumentDialogComponent, {
-      data: {
-        documentIdentifier: true,
-        allowedDocumentTypes: translatedDocTypes,
-        statusOptions: statusOptions
-      }
-    });
+   const dialogRef = this.dialog.open(UploadDocumentDialogComponent, {
+  width: '50rem',
+  data: {
+    documentIdentifier: true,
+    allowedDocumentTypes: translatedDocTypes,
+    statusOptions: statusOptions
+  }
+});
 
     dialogRef.afterClosed().subscribe((response: any) => {
       if (response) {
