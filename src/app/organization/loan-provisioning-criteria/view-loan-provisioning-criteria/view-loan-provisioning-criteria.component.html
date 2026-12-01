@@ -20,7 +20,7 @@
 <div class="container">
   <mat-card>
     <mat-card-content>
-      <div class="layout-row-wrap align-center">
+      <div class="criteria-header">
         <h2 class="mat-h2 criteria-title">
           {{ provisioningData.criteriaName }}
         </h2>
@@ -29,7 +29,7 @@
           <span>{{ loanProducts }}</span>
         </span>
       </div>
-      <mat-divider [inset]="true"></mat-divider>
+      <mat-divider [inset]="false"></mat-divider>
 
       <div>
         <table mat-table class="mat-elevation-z1" [dataSource]="dataSource">

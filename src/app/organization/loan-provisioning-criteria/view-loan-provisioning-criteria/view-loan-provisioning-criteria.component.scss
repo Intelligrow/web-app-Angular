@@ -8,12 +8,12 @@
 
 .criteria-title {
   margin-bottom: 0;
-  display: inline;
-  vertical-align: middle;
+  font-size: 1.2em;
+  font-weight: 700;
 }
 
 .loan-product-label {
-  margin-left: 24px;
+  margin: 0;
   font-size: 1.1em;
   vertical-align: middle;
 }
@@ -38,9 +38,21 @@ span {
 }
 
 mat-divider {
-  margin: 0 0 0.5em;
+  margin: 0 0 1em;
 }
 
 .loanProduct {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 10px 0;
+}
+
+.criteria-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 10px 0;
 }

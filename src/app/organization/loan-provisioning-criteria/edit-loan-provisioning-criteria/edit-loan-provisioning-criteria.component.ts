@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { take } from 'rxjs';
@@ -78,6 +78,7 @@ export class EditLoanProvisioningCriteriaComponent implements OnInit {
   dialog = inject(MatDialog);
   private route = inject(ActivatedRoute);
   private translateService = inject(TranslateService);
+  private changeDetectionRef = inject(ChangeDetectorRef);
 
   /** Loan Provisioning Criteria form. */
   provisioningCriteriaForm: FormGroup;
@@ -184,6 +185,7 @@ export class EditLoanProvisioningCriteriaComponent implements OnInit {
         };
         this.definitions.splice(this.definitions.indexOf(definition), 1, definitionData);
         this.definitions = this.definitions.concat([]);
+        this.changeDetectionRef.markForCheck();
       }
     });
   }
