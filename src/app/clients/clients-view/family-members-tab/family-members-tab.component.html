@@ -50,41 +50,86 @@
               >{{ 'labels.buttons.Delete' | translate }}
             </button>
           </div>
-          <p>
+         
+          <div class="family-member-details layout-column flex-100">
             @if (member.firstName) {
-              <span>{{ 'labels.inputs.First Name' | translate }} : {{ member.firstName }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.First Name' | translate }}</div>
+                <div class="flex-50">{{ member.firstName }}</div>
+              </div>
             }
+
             @if (member.middleName) {
-              <span>{{ 'labels.inputs.Middle Name' | translate }} : {{ member.middleName }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Middle Name' | translate }}</div>
+                <div class="flex-50">{{ member.middleName }}</div>
+              </div>
             }
+
             @if (member.lastName) {
-              <span>{{ 'labels.inputs.Last Name' | translate }} : {{ member.lastName }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Last Name' | translate }}</div>
+                <div class="flex-50">{{ member.lastName }}</div>
+              </div>
             }
+
             @if (member.qualification) {
-              <span>{{ 'labels.inputs.Qualification' | translate }} : {{ member.qualification }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Qualification' | translate }}</div>
+                <div class="flex-50">{{ member.qualification }}</div>
+              </div>
             }
+
             @if (member.mobileNumber) {
-              <span>{{ 'labels.inputs.Mobile Number' | translate }} : {{ member.mobileNumber }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Mobile Number' | translate }}</div>
+                <div class="flex-50">{{ member.mobileNumber }}</div>
+              </div>
             }
+
             @if (member.age) {
-              <span>{{ 'labels.inputs.Age' | translate }} : {{ member.age }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Age' | translate }}</div>
+                <div class="flex-50">{{ member.age }}</div>
+              </div>
             }
+
             @if (member.isDependent) {
-              <span>{{ 'labels.inputs.Is Dependent' | translate }} : {{ member.isDependent | yesNo }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Is Dependent' | translate }}</div>
+                <div class="flex-50">{{ member.isDependent | yesNo }}</div>
+              </div>
             }
+
             @if (member.maritalStatus) {
-              <span>{{ 'labels.inputs.Marital Status' | translate }} : {{ member.maritalStatus }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Marital Status' | translate }}</div>
+                <div class="flex-50">{{ member.maritalStatus }}</div>
+              </div>
             }
+
             @if (member.gender) {
-              <span>{{ 'labels.inputs.Gender' | translate }} : {{ member.gender }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Gender' | translate }}</div>
+                <div class="flex-50">{{ member.gender }}</div>
+              </div>
             }
+
             @if (member.profession) {
-              <span>{{ 'labels.inputs.Profession' | translate }} : {{ member.profession }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Profession' | translate }}</div>
+                <div class="flex-50">{{ member.profession }}</div>
+              </div>
             }
+
             @if (member.dateOfBirth) {
-              <span>{{ 'labels.inputs.Date Of Birth' | translate }} : {{ member.dateOfBirth | dateFormat }}<br /></span>
+              <div class="layout-row flex-100 m-t-10">
+                <div class="flex-50">{{ 'labels.inputs.Date Of Birth' | translate }}</div>
+                <div class="flex-50">{{ member.dateOfBirth | dateFormat }}</div>
+              </div>
             }
-          </p>
+          </div>
+
         </mat-expansion-panel>
       }
     </mat-accordion>

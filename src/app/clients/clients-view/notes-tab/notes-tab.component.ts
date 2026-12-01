@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 
@@ -37,6 +37,7 @@ export class NotesTabComponent implements OnInit {
   private clientsService = inject(ClientsService);
   private authenticationService = inject(AuthenticationService);
   private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Client ID */
   entityId: string;
@@ -62,43 +63,52 @@ export class NotesTabComponent implements OnInit {
     this.username = credentials.username;
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data: { clientNotes: any }) => {
       this.entityNotes = data.clientNotes;
+      this.cdr.markForCheck();
     });
   }
 
   /**
-   * Edits a client note.
-   * @param {string} noteId Note Id
-   * @param {any} noteContent Note Content
-   * @param {number} index Index
+- Edits a client note.
+- @param {string} noteId Note Id
+- @param {any} noteContent Note Content
+- @param {number} index Index
    */
   editNote(noteId: string, noteContent: any, index: number) {
     this.clientsService.editClientNote(this.entityId, noteId, noteContent).subscribe(() => {
-      this.entityNotes[index].note = noteContent.note;
+      this.entityNotes = this.entityNotes.map((note: any, i: number) =>
+        i === index ? { ...note, note: noteContent.note } : note
+      );
+      this.cdr.markForCheck();
     });
   }
 
   /**
-   * Deletes a client note.
-   * @param {string} noteId Note Id
-   * @param {number} index Index
+- Deletes a client note.
+- @param {string} noteId Note Id
+- @param {number} index Index
    */
   deleteNote(noteId: string, index: number) {
     this.clientsService.deleteClientNote(this.entityId, noteId).subscribe(() => {
-      this.entityNotes.splice(index, 1);
+      this.entityNotes = this.entityNotes.filter((_: any, i: number) => i !== index);
+      this.cdr.markForCheck();
     });
   }
 
   /**
-   * Creates a client note.
+- Creates a client note.
    */
   addNote(noteContent: any) {
     this.clientsService.createClientNote(this.entityId, noteContent).subscribe((response: any) => {
-      this.entityNotes.push({
-        id: response.resourceId,
-        createdByUsername: this.username,
-        createdOn: new Date(),
-        note: noteContent.note
-      });
+      this.entityNotes = [
+        ...(this.entityNotes || []),
+        {
+          id: response.resourceId,
+          createdByUsername: this.username,
+          createdOn: new Date(),
+          note: noteContent.note
+        }
+      ];
+      this.cdr.markForCheck();
     });
   }
 }

@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ChangeDetectorRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -57,6 +57,7 @@ export class FamilyMembersTabComponent {
   private clientsService = inject(ClientsService);
   dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   /** Client Family Members */
   clientFamilyMembers: any;
@@ -72,17 +73,24 @@ export class FamilyMembersTabComponent {
     });
   }
 
+  
+  
   /**
    * Deletes the family member and redirects to family members tab.
    */
-  deleteFamilyMember(clientId: string, id: string, name: string, index: number) {
+  deleteFamilyMember(clientId: string, id: string, name: string, index: number): void {
     const deleteFamilyMemberDialogRef = this.dialog.open(DeleteDialogComponent, {
       data: { deleteContext: `Family member id:${id} name : ${name} ${index}` }
     });
+
     deleteFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
+      if (response?.delete) {
         this.clientsService.deleteFamilyMember(clientId, id).subscribe(() => {
-          this.clientFamilyMembers.splice(index, 1);
+          this.clientFamilyMembers = this.clientFamilyMembers.filter(
+            (member: any) => String(member.id) !== String(id)
+          );
+
+          this.changeDetectorRef.markForCheck();
         });
       }
     });
