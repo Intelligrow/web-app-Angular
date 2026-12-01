@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 /** Custom Models */
@@ -56,8 +56,7 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 })
 export class ClientAddressStepComponent {
   private dialog = inject(MatDialog);
-private translateService = inject(TranslateService);
-private cdr = inject(ChangeDetectorRef);
+  private translateService = inject(TranslateService);
 
   /** Client Address Field Config */
   @Input() clientAddressFieldConfig: any;
@@ -86,30 +85,21 @@ private cdr = inject(ChangeDetectorRef);
         this.translateService.instant('labels.catalogs.Client') +
         ' ' +
         this.translateService.instant('labels.heading.Address'),
-      formfields: this.getAddressFormFields(),
-      layout: {
-        columns: 2,
-        addButtonText: 'Confirm'
-      }
+      formfields: this.getAddressFormFields()
     };
     const addAddressDialogRef = this.dialog.open(FormDialogComponent, { data, width: '50rem' });
- 
-addAddressDialogRef.afterClosed().subscribe((response: any) => {
-  if (response?.data) {
-    const addressData = response.data.value;
-    addressData.isActive = false;
-
-    for (const key in addressData) {
-      if (addressData[key] === '' || addressData[key] === undefined) {
-        delete addressData[key];
+    addAddressDialogRef.afterClosed().subscribe((response: any) => {
+      if (response.data) {
+        const addressData = response.data.value;
+        addressData.isActive = false;
+        for (const key in addressData) {
+          if (addressData[key] === '' || addressData[key] === undefined) {
+            delete addressData[key];
+          }
+        }
+        this.clientAddressData.push(addressData);
       }
-    }
-
-    this.clientAddressData.push(addressData);
-    this.cdr.markForCheck();
-  }
-});
-
+    });
   }
 
   /**
@@ -126,10 +116,7 @@ addAddressDialogRef.afterClosed().subscribe((response: any) => {
         ' ' +
         this.translateService.instant('labels.heading.Address'),
       formfields: this.getAddressFormFields(address),
-layout: {
-  columns: 2,
-  addButtonText: 'Edit'
-}
+      layout: { addButtonText: 'Edit' }
     };
     const editAddressDialogRef = this.dialog.open(FormDialogComponent, { data, width: '50rem' });
     editAddressDialogRef.afterClosed().subscribe((response: any) => {
@@ -142,7 +129,6 @@ layout: {
           }
         }
         this.clientAddressData[index] = addressData;
-this.cdr.markForCheck();
       }
     });
   }
@@ -158,11 +144,10 @@ this.cdr.markForCheck();
       }
     });
     deleteAddressDialogRef.afterClosed().subscribe((response: any) => {
-  if (response?.delete) {
-    this.clientAddressData.splice(index, 1);
-    this.cdr.markForCheck();
-  }
-});
+      if (response.delete) {
+        this.clientAddressData.splice(index, 1);
+      }
+    });
   }
 
   /**

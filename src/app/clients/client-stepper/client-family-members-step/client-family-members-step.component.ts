@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 /** Custom Components */
@@ -53,8 +53,7 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 })
 export class ClientFamilyMembersStepComponent {
   dialog = inject(MatDialog);
-private translateService = inject(TranslateService);
-private cdr = inject(ChangeDetectorRef);
+  private translateService = inject(TranslateService);
 
   /** Cient Template */
   @Input() clientTemplate: any;
@@ -85,22 +84,20 @@ private cdr = inject(ChangeDetectorRef);
    * @param {any} index Tree Index
    */
   editFamilyMember(member: any, index: any) {
-  const addFamilyMemberDialogRef = this.dialog.open(ClientFamilyMemberDialogComponent, {
-    data: {
-      context: 'Edit',
-      member: member,
-      options: this.clientTemplate.familyMemberOptions
-    },
-    width: '50rem'
-  });
-
-  addFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
-    if (response?.member) {
-      this.clientFamilyMembers.splice(index, 1, response.member);
-      this.cdr.markForCheck();
-    }
-  });
-}
+    const addFamilyMemberDialogRef = this.dialog.open(ClientFamilyMemberDialogComponent, {
+      data: {
+        context: 'Edit',
+        member: member,
+        options: this.clientTemplate.familyMemberOptions
+      },
+      width: '50rem'
+    });
+    addFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
+      if (response.member) {
+        this.clientFamilyMembers.splice(index, 1, response.member);
+      }
+    });
+  }
 
   /**
    * Deletes the family member
@@ -110,11 +107,10 @@ private cdr = inject(ChangeDetectorRef);
       data: { deleteContext: `Family member name : ${name} ${index}` }
     });
     deleteFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
-  if (response?.delete) {
-    this.clientFamilyMembers.splice(index, 1);
-    this.cdr.markForCheck();
-  }
-});
+      if (response.delete) {
+        this.clientFamilyMembers.splice(index, 1);
+      }
+    });
   }
 
   /**
