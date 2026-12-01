@@ -32,3 +32,16 @@ mat-divider {
 .margin-t {
   margin-top: 1em;
 }
+
+.charges-section {
+  display: block;
+  width: 100%;
+}
+
+.charges-section mat-divider {
+  width: 100%;
+}
+
+.charges-table {
+  table-layout: auto;
+}

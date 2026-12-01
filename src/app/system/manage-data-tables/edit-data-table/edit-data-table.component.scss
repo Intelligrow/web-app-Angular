@@ -27,7 +27,7 @@
   text-align: center;
   position: sticky;
   right: 0;
-  background: var(--card-background, #fff);
+  background: var(--card-background, #424242 !important);
   z-index: 1;
 }
 
@@ -58,8 +58,8 @@ td.mat-mdc-cell:first-child {
 
 th.mat-mdc-header-cell:not(.actions-column, :first-child),
 td.mat-mdc-cell:not(.actions-column, :first-child) {
-  width: 80px;
-  min-width: 80px;
+  width: auto;
+  min-width: 100px;
 }
 
 :host-context(.dark-theme) {

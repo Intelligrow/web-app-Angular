@@ -6,7 +6,7 @@
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 -->
 
-<div class="layout-row-wrap responsive-column">
+<div class="responsive-column">
   <h3 class="mat-h3 flex-fill">{{ 'labels.heading.Details' | translate }}</h3>
 
   <mat-divider class="flex-fill"></mat-divider>
@@ -108,10 +108,10 @@
   </div>
 
   @if (sharesAccount.charges.length) {
-    <div class="layout-row-wrap responsive-column flex-fill">
+    <div class="flex-fill margin-t charges-section">
       <h3 class="mat-h3 flex-fill">{{ 'labels.heading.Charges' | translate }}</h3>
-      <mat-divider class="flex-fill"></mat-divider>
-      <table class="flex-fill mat-elevation-z1" mat-table [dataSource]="sharesAccount.charges">
+      <mat-divider></mat-divider>
+      <table class="mat-elevation-z1 charges-table" mat-table [dataSource]="sharesAccount.charges">
         <ng-container matColumnDef="name">
           <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.name' | translate }}</th>
           <td mat-cell *matCellDef="let charge">
