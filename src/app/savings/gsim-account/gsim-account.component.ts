@@ -6,7 +6,15 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, ViewChild, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  OnInit,
+  ViewChild,
+  inject
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
@@ -58,9 +66,9 @@ interface ChildGsimAccount {
 }
 
 interface GroupData {
+  name?: string;
   groupName?: string;
 }
-
 /**
  * GSIM Accounts Overview component.
  */
@@ -94,6 +102,7 @@ export class GsimAccountComponent implements OnInit {
   private router = inject(Router);
   dialog = inject(MatDialog);
   private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Columns to be displayed in charge overview table. */
   displayedColumns: string[] = [
@@ -133,8 +142,20 @@ export class GsimAccountComponent implements OnInit {
       .subscribe((data: { gsimData: any; savingAccountData: any; groupsData: any }) => {
         this.gsimOverviewData = data.gsimData[0].childGSIMAccounts;
         this.savingAccountData = data.savingAccountData;
-        this.groupsData = data.groupsData;
+        if (data.groupsData) {
+          this.groupsData = data.groupsData;
+        }
       });
+
+    this.route.pathFromRoot.forEach((r) => {
+      r.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data: any) => {
+        const group = data.groupViewData || data.groupsData || data.groupData;
+        if (group?.name || group?.groupName) {
+          this.groupsData = group;
+          this.cdr.markForCheck();
+        }
+      });
+    });
   }
 
   ngOnInit(): void {
@@ -153,8 +174,28 @@ export class GsimAccountComponent implements OnInit {
    * Stops the propagation to view pages.
    * @param $event Mouse Event
    */
-  routeEdit($event: MouseEvent) {
-    $event.stopPropagation();
+  /**
+   * Navigates to the member savings account approval page.
+   * @param event Mouse Event
+   * @param account Member GSIM Account
+   */
+  approveAccount(event: MouseEvent, account: ChildGsimAccount) {
+    event.stopPropagation();
+
+    const clientId = account.clientId ?? account.displayName?.match(/^\((\d+)\)/)?.[1];
+
+    if (!clientId) {
+      return;
+    }
+
+    this.router.navigate([
+      '/clients',
+      clientId,
+      'savings-accounts',
+      account.id,
+      'actions',
+      'Approve'
+    ]);
   }
 
   /**
@@ -164,11 +205,17 @@ export class GsimAccountComponent implements OnInit {
    */
   onRowClick(row: ChildGsimAccount) {
     if (row.status?.active) {
-      this.router.navigate([
-        '/savings-accounts',
-        row.id,
-        'transactions'
-      ]);
+      const clientId = row.clientId ?? row.displayName?.match(/^\((\d+)\)/)?.[1];
+
+      if (clientId) {
+        this.router.navigate([
+          '/clients',
+          clientId,
+          'savings-accounts',
+          row.id,
+          'transactions'
+        ]);
+      }
       return;
     }
 
