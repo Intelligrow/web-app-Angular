@@ -7,11 +7,11 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { ActivatedRoute, Router, RouterLinkActive, RouterOutlet, NavigationEnd } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { filter, takeUntil } from 'rxjs/operators';
 
 /** Dialog Imports */
 import { ConfirmationDialogComponent } from 'app/shared/confirmation-dialog/confirmation-dialog.component';
@@ -81,9 +81,9 @@ export class CentersViewComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private dialog = inject(MatDialog);
   private centersService = inject(CentersService);
-  private translateService = inject(TranslateService);
+ private translateService = inject(TranslateService);
   private dataReloadService = inject(DataReloadService);
-
+  private cdr = inject(ChangeDetectorRef);
   centerViewData: any;
   centerDatatables: any;
   meetingData = false;
@@ -97,8 +97,10 @@ export class CentersViewComponent implements OnInit, OnDestroy {
       this.centerDatatables = data.centerDatatables;
       this.meetingData = !!this.centerViewData?.collectionMeetingCalendar;
       this.reloadContext = `center-${this.centerViewData.id}`;
+      this.cdr.markForCheck();
 
       // Subscribe to reload events after we have the center ID
+    // Subscribe to reload events after we have the center ID
       this.dataReloadService
         .getReloadObservable(this.reloadContext)
         .pipe(takeUntil(this.destroy$))
@@ -106,6 +108,18 @@ export class CentersViewComponent implements OnInit, OnDestroy {
           this.refreshData();
         });
     });
+
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(() => {
+        const centerId = this.centerViewData?.id || this.route.snapshot.paramMap.get('centerId');
+        if (centerId && this.router.url.includes(`/centers/${centerId}`)) {
+          this.refreshData();
+        }
+      });
   }
 
   ngOnDestroy(): void {
@@ -178,11 +192,16 @@ export class CentersViewComponent implements OnInit, OnDestroy {
       }
     });
 
-    dialogRef.afterClosed().subscribe((response: { confirm: boolean }) => {
+   dialogRef.afterClosed().subscribe((response: { confirm: boolean }) => {
       if (response?.confirm) {
         this.centersService
           .executeGroupActionCommand(this.centerViewData.id, 'unassignStaff', { staffId: this.centerViewData.staffId })
-          .subscribe(() => this.reload());
+          .subscribe(() => {
+            delete this.centerViewData.staffId;
+            delete this.centerViewData.staffName;
+            this.cdr.markForCheck();
+            this.reload();
+          });
       }
     });
   }
@@ -216,13 +235,22 @@ export class CentersViewComponent implements OnInit, OnDestroy {
   /**
    * Refreshes the center data when reload is triggered.
    */
-  private refreshData(): void {
+ private refreshData(): void {
+    const centerId = this.centerViewData?.id || this.route.snapshot.paramMap.get('centerId');
+    if (!centerId) {
+      return;
+    }
+
     this.centersService
-      .getCenterData(this.centerViewData.id)
+      .getCenterData(centerId)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.centerViewData = data;
         this.meetingData = !!data?.collectionMeetingCalendar;
+        if (this.route.snapshot.data) {
+          this.route.snapshot.data['centerViewData'] = data;
+        }
+        this.cdr.markForCheck();
       });
   }
 }

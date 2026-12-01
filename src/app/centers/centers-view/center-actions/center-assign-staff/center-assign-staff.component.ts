@@ -13,6 +13,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 /** Custom Services */
 import { CentersService } from 'app/centers/centers.service';
+import { DataReloadService } from 'app/core/services/data-reload.service';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 
 /**
@@ -30,6 +31,7 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class CenterAssignStaffComponent implements OnInit {
   private formBuilder = inject(UntypedFormBuilder);
   private centersService = inject(CentersService);
+  private dataReloadService = inject(DataReloadService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
@@ -77,6 +79,7 @@ export class CenterAssignStaffComponent implements OnInit {
     this.centersService
       .executeGroupActionCommand(this.centerData.id, 'assignStaff', this.centerAssignStaffForm.value)
       .subscribe(() => {
+        this.dataReloadService.triggerReload(`center-${this.centerData.id}`);
         this.router.navigate(['../../'], { relativeTo: this.route });
       });
   }
