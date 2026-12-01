@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -79,7 +79,7 @@ export class EditTaxGroupComponent implements OnInit {
   dialog = inject(MatDialog);
   private settingsService = inject(SettingsService);
   private translateService = inject(TranslateService);
-
+  private ChangeDetectorRef = inject(ChangeDetectorRef);
   /** Minimum start date allowed. */
   minDate = new Date(2000, 0, 1);
   /** Maximum start date allowed. */
@@ -168,6 +168,7 @@ export class EditTaxGroupComponent implements OnInit {
           isNew: true
         };
         this.taxComponentsDataSource = this.taxComponentsDataSource.concat(val);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
@@ -215,6 +216,7 @@ export class EditTaxGroupComponent implements OnInit {
         const updatedTaxComponent = { ...taxComponent, ...response.data.value };
         this.taxComponentsDataSource.splice(this.taxComponentsDataSource.indexOf(taxComponent), 1, updatedTaxComponent);
         this.taxComponentsDataSource = this.taxComponentsDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
@@ -246,6 +248,7 @@ export class EditTaxGroupComponent implements OnInit {
       if (response.delete) {
         this.taxComponentsDataSource.splice(index, 1);
         this.taxComponentsDataSource = this.taxComponentsDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }

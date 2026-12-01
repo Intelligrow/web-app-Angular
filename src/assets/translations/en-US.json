@@ -1656,7 +1656,10 @@
       "Agent Summary": "Agent Summary",
       "Collection Totals": "Collection Totals",
       "Settlement Position": "Settlement Position",
-      "Remaining Limits": "Remaining Limits"
+      "Remaining Limits": "Remaining Limits",
+      "Edit Guarantor": "Edit Guarantor",
+      "Edit Charge Date": "Edit Charge Date",
+      "Edit Charge Amount": "Edit Charge Amount"
     },
     "inputs": {
       "Breach Actions": "Breach Actions",
@@ -3160,7 +3163,7 @@
       "Website": "Website",
       "Wednesday": "Wednesday",
       "Weekly": "Weekly",
-      "Witdhold Tax Group": "Withhold Tax Group",
+      "Withhold Tax group": "Withhold Tax Group",
       "Withdraw Balance": "Withdraw Balance",
       "Withdraw Money From Saving Account": "Withdraw Money From Saving Account",
       "Withdrawal Date": "Withdrawal Date",
@@ -3171,6 +3174,7 @@
       "Withdrawn On Date": "Withdrawn On Date",
       "Withdrwals till Date": "Withdrawals till Date",
       "Withhold Tax is Applicable": "Withhold Tax is Applicable",
+      "Apply penal interest (less)": "Apply penal interest (less)",
       "Within Bank": "Within Bank",
       "Workflow Jobs": "Workflow Jobs",
       "Working Days": "Working Days",
@@ -3444,7 +3448,8 @@
       "Redeem Shares": "Redeem Shares",
       "Approve Additional Shares": "Approve Additional Shares",
       "Reject Additional Shares": "Reject Additional Shares",
-      "Reporting Dashboard": "Reporting Dashboard"
+      "Reporting Dashboard": "Reporting Dashboard",
+      "Disable Withhold Tax": "Disable Withhold Tax"
     },
     "placeholders": {
       "# Remittance": "# Remittance",
@@ -4391,7 +4396,8 @@
       "SavingsAccountForceWithdrawalBusinessEvent": "Savings Account Force Withdrawal Business Event",
       "Available for settlement": "Available for settlement",
       "Manage agent collection limits and settlement reviews": "Manage agent collection limits and settlement reviews",
-      "Transaction cannot be selected for settlement": "Transaction cannot be selected for settlement"
+      "Transaction cannot be selected for settlement": "Transaction cannot be selected for settlement",
+      "No penalties found": "No penalties found"
     },
     "permissions": {
       "actions": {
