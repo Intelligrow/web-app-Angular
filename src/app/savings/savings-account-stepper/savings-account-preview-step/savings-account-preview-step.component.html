@@ -189,10 +189,10 @@
   }
 
   @if (savingsAccount.charges.length) {
-    <div class="layout-row-wrap responsive-column flex-fill">
+    <div class="flex-fill margin-t charges-section">
       <h3 class="mat-h3 flex-fill">{{ 'labels.inputs.Charges' | translate }}</h3>
-      <mat-divider class="flex-fill"></mat-divider>
-      <table class="flex-fill mat-elevation-z1" mat-table [dataSource]="savingsAccount.charges">
+      <mat-divider></mat-divider>
+      <table class="mat-elevation-z1 charges-table" mat-table [dataSource]="savingsAccount.charges">
         <ng-container matColumnDef="name">
           <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Name' | translate }}</th>
           <td mat-cell *matCellDef="let charge">
