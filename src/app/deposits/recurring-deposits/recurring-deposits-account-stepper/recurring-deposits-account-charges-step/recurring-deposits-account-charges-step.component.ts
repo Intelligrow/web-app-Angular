@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, Input, OnChanges, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Input, OnChanges, inject } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -73,6 +73,7 @@ export class RecurringDepositsAccountChargesStepComponent implements OnInit, OnC
   dialog = inject(MatDialog);
   private dateUtils = inject(Dates);
   private settingsService = inject(SettingsService);
+  private ChangeDetectorRef = inject(ChangeDetectorRef);
 
   @Input() recurringDepositsAccountTemplate: any;
   @Input() recurringDepositsAccountProductTemplate: any;
@@ -160,6 +161,7 @@ export class RecurringDepositsAccountChargesStepComponent implements OnInit, OnC
         const newCharge = { ...charge, amount: response.data.value.amount };
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
         this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
     this.pristine = false;
@@ -201,6 +203,7 @@ export class RecurringDepositsAccountChargesStepComponent implements OnInit, OnC
         }
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
         this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
     this.pristine = false;
@@ -249,6 +252,7 @@ export class RecurringDepositsAccountChargesStepComponent implements OnInit, OnC
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1);
         this.chargesDataSource = this.chargesDataSource.concat([]);
         this.pristine = false;
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
