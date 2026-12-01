@@ -6,7 +6,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, OnInit, Input, OnChanges, SimpleChanges, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ChangeDetectorRef,
+  OnInit,
+  Input,
+  OnChanges,
+  SimpleChanges,
+  inject
+} from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormArray, UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -70,6 +79,7 @@ import { LoanProductBaseComponent } from '../../common/loan-product-base.compone
 })
 export class LoanProductTermsStepComponent extends LoanProductBaseComponent implements OnInit, OnChanges {
   private formBuilder = inject(UntypedFormBuilder);
+  private ChangeDetectorRef = inject(ChangeDetectorRef);
   private processingStrategyService = inject(ProcessingStrategyService);
   private dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
@@ -525,6 +535,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       if (response.data) {
         variationsForBorrowerCycleFormArray.push(response.data);
         this.setLoanProductTermsFormDirty();
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
@@ -543,6 +554,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       if (response.data) {
         variationsForBorrowerCycleFormArray.at(index).patchValue(response.data.value);
         this.setLoanProductTermsFormDirty();
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
@@ -555,6 +567,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       if (response.delete) {
         variationsForBorrowerCycleFormArray.removeAt(index);
         this.setLoanProductTermsFormDirty();
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }

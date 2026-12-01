@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, inject } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -64,6 +64,7 @@ import { LoanProductBaseComponent } from '../../common/loan-product-base.compone
 export class LoanProductChargesStepComponent extends LoanProductBaseComponent implements OnInit {
   dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
+  private ChangeDetectorRef = inject(ChangeDetectorRef);
 
   @Input() loanProductsTemplate: any;
   @Input() currencyCode: UntypedFormControl;
@@ -117,8 +118,9 @@ export class LoanProductChargesStepComponent extends LoanProductBaseComponent im
     deleteChargeDialogRef.afterClosed().subscribe((response: any) => {
       if (response.delete) {
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1);
-        this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.chargesDataSource = [...this.chargesDataSource];
         this.pristine = false;
+        this.ChangeDetectorRef.markForCheck();
       }
     });
   }
