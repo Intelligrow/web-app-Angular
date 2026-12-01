@@ -7,12 +7,13 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, Input, OnChanges, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Input, OnChanges, inject } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
 /** Dialog Components */
 import { FormDialogComponent } from 'app/shared/form-dialog/form-dialog.component';
+import { DeleteDialogComponent } from 'app/shared/delete-dialog/delete-dialog.component';
 import { SettingsService } from 'app/settings/settings.service';
 
 /** Custom Services */
@@ -70,6 +71,7 @@ export class FixedDepositAccountChargesStepComponent implements OnInit, OnChange
   dialog = inject(MatDialog);
   private dateUtils = inject(Dates);
   private settingsService = inject(SettingsService);
+  private ChangeDetectorRef = inject(ChangeDetectorRef);
 
   /** Fixed deposits account template */
   @Input() fixedDepositsAccountTemplate: any;
@@ -156,6 +158,7 @@ export class FixedDepositAccountChargesStepComponent implements OnInit, OnChange
         const newCharge = { ...charge, amount: response.data.value.amount };
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
         this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
     this.pristine = false;
@@ -197,6 +200,7 @@ export class FixedDepositAccountChargesStepComponent implements OnInit, OnChange
         }
         this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
         this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.ChangeDetectorRef.markForCheck();
       }
     });
     this.pristine = false;
@@ -237,9 +241,17 @@ export class FixedDepositAccountChargesStepComponent implements OnInit, OnChange
    * @param charge Charge
    */
   deleteCharge(charge: any) {
-    this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1);
-    this.chargesDataSource = this.chargesDataSource.concat([]);
-    this.pristine = false;
+    const deleteChargeDialogRef = this.dialog.open(DeleteDialogComponent, {
+      data: { deleteContext: `charge ${charge.name}` }
+    });
+    deleteChargeDialogRef.afterClosed().subscribe((response: any) => {
+      if (response.delete) {
+        this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1);
+        this.chargesDataSource = this.chargesDataSource.concat([]);
+        this.pristine = false;
+        this.ChangeDetectorRef.markForCheck();
+      }
+    });
   }
 
   /**
