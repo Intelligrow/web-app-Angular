@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FormGroup } from '@angular/forms';
@@ -67,7 +67,6 @@ export class AddressTabComponent {
   private translateService = inject(TranslateService);
   private postalCodeLookup = inject(PostalCodeLookupService);
   private destroyRef = inject(DestroyRef);
-  private changeDetectorRef = inject(ChangeDetectorRef);
 
   /** Client Address Data */
   clientAddressData: any;
@@ -106,29 +105,20 @@ export class AddressTabComponent {
         this.translateService.instant('labels.catalogs.Client') +
         ' ' +
         this.translateService.instant('labels.heading.Address'),
-      formfields: this.getAddressFormFields('add'),
-      layout: {
-        columns: 2,
-        addButtonText: 'Add'
-      }
+      formfields: this.getAddressFormFields('add')
     };
-    const addAddressDialogRef = this.dialog.open(FormDialogComponent, {
-      data,
-      width: '50rem'
-    });
+    const addAddressDialogRef = this.dialog.open(FormDialogComponent, { data });
     this.setupPostalCodeLookup(addAddressDialogRef);
-   addAddressDialogRef.afterClosed().subscribe((response: any) => {
-      if (response?.data) {
+    addAddressDialogRef.afterClosed().subscribe((response: any) => {
+      if (response.data) {
         this.clientService
           .createClientAddress(this.clientId, response.data.value.addressType, response.data.value)
           .subscribe((res: any) => {
-            const addressData = { ...response.data.value };
+            const addressData = response.data.value;
             addressData.addressId = res.resourceId;
-            addressData.addressTypeId = response.data.value.addressType;
-            addressData.addressType = this.getSelectedValue('addressTypeIdOptions', addressData.addressTypeId)?.name;
+            addressData.addressType = this.getSelectedValue('addressTypeIdOptions', addressData.addressType).name;
             addressData.isActive = false;
-            this.clientAddressData = [...this.clientAddressData, addressData];
-            this.changeDetectorRef.markForCheck();
+            this.clientAddressData.push(addressData);
           });
       }
     });
@@ -148,15 +138,9 @@ export class AddressTabComponent {
         ' ' +
         this.translateService.instant('labels.heading.Address'),
       formfields: this.getAddressFormFields('edit', address),
-      layout: {
-  columns: 2,
-  addButtonText: 'Edit'
-}
+      layout: { addButtonText: 'Edit' }
     };
-    const editAddressDialogRef = this.dialog.open(FormDialogComponent, {
-  data,
-  width: '50rem'
-});
+    const editAddressDialogRef = this.dialog.open(FormDialogComponent, { data });
     this.setupPostalCodeLookup(editAddressDialogRef);
     editAddressDialogRef.afterClosed().subscribe((response: any) => {
       if (response.data) {
@@ -167,13 +151,8 @@ export class AddressTabComponent {
           .editClientAddress(this.clientId, address.addressTypeId, addressData)
           .subscribe((res: any) => {
             addressData.addressTypeId = address.addressTypeId;
-addressData.addressType = address.addressType;
-
-this.clientAddressData = this.clientAddressData.map((item: any, i: number) =>
-  i === index ? addressData : item
-);
-
-this.changeDetectorRef.markForCheck();
+            addressData.addressType = address.addressType;
+            this.clientAddressData[index] = addressData;
           });
       }
     });
