@@ -80,6 +80,16 @@ export class AccountTransfersService {
     return this.http.get(`/accounttransfers/template`, { params: httpParams });
   }
 
+  getLoanDebitTemplate(loanId: string, officeId: string, clientId: string): Observable<any> {
+    const params = new HttpParams()
+      .set('fromAccountType', '1')
+      .set('fromAccountId', loanId)
+      .set('toAccountType', '2')
+      .set('toOfficeId', officeId)
+      .set('toClientId', clientId);
+    return this.http.get('/accounttransfers/template', { params });
+  }
+
   createAccountTransfer(data: any): Observable<any> {
     return this.http.post(`/accounttransfers`, data);
   }

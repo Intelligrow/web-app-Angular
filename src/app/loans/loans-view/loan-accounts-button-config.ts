@@ -85,6 +85,11 @@ export class LoansAccountButtonConfiguration {
             taskPermissionName: 'FORECLOSURE_LOAN'
           },
           {
+            name: 'Debit Repayment from Savings',
+            icon: 'piggy-bank',
+            taskPermissionName: 'REPAYMENT_LOAN'
+          },
+          {
             name: 'Make Repayment',
             icon: 'coins',
             taskPermissionName: 'REPAYMENT_LOAN'

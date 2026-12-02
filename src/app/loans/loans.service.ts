@@ -55,6 +55,15 @@ export class LoansService {
     return this.http.get(`/loans/${loanId}/transactions/template`, { params: httpParams });
   }
 
+  getLoanDebitTransactionTemplate(loanId: string, command: string, transactionDate: string): Observable<any> {
+    const httpParams = new HttpParams()
+      .set('command', command)
+      .set('locale', this.settingsService.language.code)
+      .set('dateFormat', this.settingsService.dateFormat)
+      .set('transactionDate', transactionDate);
+    return this.http.get(`/loans/${loanId}/transactions/template`, { params: httpParams });
+  }
+
   getLoanTransactionActionTemplate(loanId: string, command: string, transactionId: string): Observable<any> {
     const httpParams = new HttpParams().set('command', command).set('transactionId', transactionId);
     return this.http.get(`/loans/${loanId}/transactions/template`, { params: httpParams });

@@ -108,7 +108,7 @@
             <div class="info-row">
               <span class="info-label">{{ 'labels.inputs.Account No' | translate }}:</span>
               <span class="info-value">
-                <a [href]="transferToAccount(viewAccountTransferData.toClient, viewAccountTransferData.toAccount)">
+                <a [href]="transferToAccount(viewAccountTransferData.toClient, viewAccountTransferData.toAccount, viewAccountTransferData.toAccountType)">
                   {{ viewAccountTransferData.toAccount?.accountNo }}
                 </a>
               </span>

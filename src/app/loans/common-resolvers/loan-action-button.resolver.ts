@@ -37,7 +37,9 @@ export class LoanActionButtonResolver {
   resolve(route: ActivatedRouteSnapshot): Observable<any> {
     const loanId = route.paramMap.get('loanId') || route.parent.paramMap.get('loanId');
     const loanActionButton = route.paramMap.get('action');
-    if (loanActionButton === 'Assign Loan Officer' || loanActionButton === 'Change Loan Officer') {
+    if (loanActionButton === 'Debit Repayment from Savings') {
+      return this.loansService.getLoanAccountAssociationDetails(loanId);
+    } else if (loanActionButton === 'Assign Loan Officer' || loanActionButton === 'Change Loan Officer') {
       return this.loansService.getLoanTemplate(loanId);
     } else if (loanActionButton === 'Make Repayment') {
       return this.loanProductService.isLoanProduct
