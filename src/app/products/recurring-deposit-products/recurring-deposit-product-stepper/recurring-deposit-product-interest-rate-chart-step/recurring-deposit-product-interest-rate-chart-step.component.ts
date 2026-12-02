@@ -7,7 +7,16 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, Input, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  Input,
+  QueryList,
+  ViewChildren,
+  inject
+} from '@angular/core';
 import {
   UntypedFormGroup,
   UntypedFormBuilder,
@@ -93,6 +102,9 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
   private dateUtils = inject(Dates);
   private settingsService = inject(SettingsService);
   private translateService = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
+
+  @ViewChildren(MatTable) tables!: QueryList<MatTable<any>>;
 
   @Input() recurringDepositProductsTemplate: any;
 
@@ -215,8 +227,8 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
               chartIncentiveDetail.attributeName,
               Validators.required
             ],
-            attribureValue: [
-              chartIncentiveDetail.attribureValue,
+            attributeValue: [
+              chartIncentiveDetail.attributeValue,
               Validators.required
             ],
             conditionType: [
@@ -243,12 +255,14 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
     this.chartDetailData.forEach((chartData: any) => {
       const chart: {
         id?: any;
+        description?: any;
         endDate: string | Date;
         fromDate: string | Date;
         isPrimaryGroupingByAmount: any;
         name: any;
         chartSlabs: any[];
       } = {
+        description: chartData.description ?? '',
         endDate: chartData.endDate ? new Date(chartData.endDate) : '',
         fromDate: chartData.fromDate ? new Date(chartData.fromDate) : '',
         isPrimaryGroupingByAmount: chartData.isPrimaryGroupingByAmount,
@@ -294,7 +308,7 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
         description: eachChartSlabData.description ? eachChartSlabData.description : '',
         fromPeriod: eachChartSlabData.fromPeriod,
         toPeriod: eachChartSlabData.toPeriod,
-        incentives: this.getIncentivesData(chartSlabData)
+        incentives: this.getIncentivesData(eachChartSlabData)
       };
       if (eachChartSlabData.id) {
         chartSlab['id'] = eachChartSlabData.id;
@@ -315,13 +329,22 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
         incentiveDatas = chartSlabData.incentives;
       }
       incentiveDatas.forEach((incentiveData: any) => {
+        const rawAttributeValue = incentiveData.attributeValue?.id ?? incentiveData.attributeValue;
+        const attributeValue =
+          rawAttributeValue !== '' &&
+          rawAttributeValue !== null &&
+          rawAttributeValue !== undefined &&
+          !isNaN(Number(rawAttributeValue))
+            ? Number(rawAttributeValue)
+            : rawAttributeValue;
+
         const incentive = {
           amount: incentiveData.amount,
-          attributeName: incentiveData.attributeName,
-          attributeValue: incentiveData.attributeValue,
-          conditionType: incentiveData.conditionType,
-          entityType: incentiveData.entityType,
-          incentiveType: incentiveData.incentiveType
+          attributeName: incentiveData.attributeName?.id ?? incentiveData.attributeName,
+          attributeValue,
+          conditionType: incentiveData.conditionType?.id ?? incentiveData.conditionType,
+          entityType: incentiveData.entityType?.id ?? incentiveData.entityType,
+          incentiveType: incentiveData.incentiveType?.id ?? incentiveData.incentiveType
         };
         incentives.push(incentive);
       });
@@ -390,9 +413,11 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
     const data = { ...this.getData('Slab') };
     const dialogRef = this.dialog.open(FormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         response.data.addControl('incentives', this.formBuilder.array([]));
         chartSlabs.push(response.data);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -401,8 +426,10 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
     const data = { ...this.getData('Incentive'), entityType: this.entityTypeData[0].id };
     const dialogRef = this.dialog.open(DepositProductIncentiveFormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         incentives.push(response.data);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -411,8 +438,10 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
     const data = { ...this.getData('Slab', chartSlabs.at(chartSlabIndex).value), layout: { addButtonText: 'Edit' } };
     const dialogRef = this.dialog.open(FormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         chartSlabs.at(chartSlabIndex).patchValue(response.data.value);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -424,8 +453,10 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
     };
     const dialogRef = this.dialog.open(DepositProductIncentiveFormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         incentives.at(incentiveIndex).patchValue(response.data.value);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -435,8 +466,10 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
       data: { deleteContext: `this` }
     });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
+      if (response?.delete) {
         formArray.removeAt(index);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
