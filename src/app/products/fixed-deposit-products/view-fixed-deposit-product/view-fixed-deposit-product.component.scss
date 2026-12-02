@@ -6,6 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+
 .product-card {
   margin: 0 auto;
   max-width: 80rem;
@@ -19,8 +20,4 @@
   i:hover {
     cursor: pointer;
   }
-}
-
-mat-card-content {
-  padding-bottom: 40px;
 }
