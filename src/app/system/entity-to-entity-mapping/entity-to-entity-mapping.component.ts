@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -82,6 +82,7 @@ export class EntityToEntityMappingComponent implements OnInit {
   private dialog = inject(MatDialog);
   private settingsService = inject(SettingsService);
   private translateService = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Stores entity to entity mapping data */
   entityMappings: string[] = [];
@@ -186,61 +187,90 @@ export class EntityToEntityMappingComponent implements OnInit {
   }
 
   /** Fetches data based on the selected mapping type */
+
+  /** Fetches data based on the selected mapping type */
   fetchRelatedData(id: number) {
     this.retrieveById = id;
     this.createFilterPreferenceForm();
+
     switch (this.retrieveById) {
       case 1:
+        this.firstMappingEntity = 'Office';
+        this.secondMappingEntity = 'Loan Products';
+
         this.systemService.getOffices().subscribe((response: any) => {
           this.firstEntityData = response;
-          this.firstMappingEntity = 'Office';
+          this.cdr.markForCheck();
         });
+
         this.systemService.getLoanProducts().subscribe((response: any) => {
           this.secondEntityData = response;
-          this.secondMappingEntity = 'Loan Products';
+          this.cdr.markForCheck();
         });
         break;
+
       case 2:
+        this.firstMappingEntity = 'Office';
+        this.secondMappingEntity = 'Saving Products';
+
         this.systemService.getOffices().subscribe((response: any) => {
           this.firstEntityData = response;
-          this.firstMappingEntity = 'Office';
+          this.cdr.markForCheck();
         });
+
         this.systemService.getSavingProducts().subscribe((response: any) => {
           this.secondEntityData = response;
-          this.secondMappingEntity = 'Saving Products';
+          this.cdr.markForCheck();
         });
         break;
+
       case 3:
+        this.firstMappingEntity = 'Office';
+        this.secondMappingEntity = 'Charges';
+
         this.systemService.getOffices().subscribe((response: any) => {
           this.firstEntityData = response;
-          this.firstMappingEntity = 'Office';
+          this.cdr.markForCheck();
         });
+
         this.systemService.getCharges().subscribe((response: any) => {
           this.secondEntityData = response;
-          this.secondMappingEntity = 'Charges';
+          this.cdr.markForCheck();
         });
         break;
+
       case 4:
+        this.firstMappingEntity = 'Role';
+        this.secondMappingEntity = 'Loan Products';
+
         this.systemService.getRoles().subscribe((response: any) => {
           this.firstEntityData = response;
-          this.firstMappingEntity = 'Role';
+          this.cdr.markForCheck();
         });
+
         this.systemService.getLoanProducts().subscribe((response: any) => {
           this.secondEntityData = response;
-          this.secondMappingEntity = 'Loan Products';
+          this.cdr.markForCheck();
         });
         break;
+
       case 5:
+        this.firstMappingEntity = 'Role';
+        this.secondMappingEntity = 'Saving Products';
+
         this.systemService.getRoles().subscribe((response: any) => {
           this.firstEntityData = response;
-          this.firstMappingEntity = 'Role';
+          this.cdr.markForCheck();
         });
+
         this.systemService.getSavingProducts().subscribe((response: any) => {
           this.secondEntityData = response;
-          this.secondMappingEntity = 'Saving Products';
+          this.cdr.markForCheck();
         });
         break;
     }
+
+    this.cdr.markForCheck();
   }
 
   /**
