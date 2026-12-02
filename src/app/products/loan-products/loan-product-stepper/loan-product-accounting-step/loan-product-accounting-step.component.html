@@ -169,7 +169,10 @@
             [inputLabel]="'Income from Goodwill Credit Penalty'"
           >
           </mifosx-gl-account-selector>
-          @if (deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization) {
+         @if (
+  isAccountingAccrualBased &&
+  deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization
+) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.incomeFromCapitalizationAccountId"
@@ -179,7 +182,10 @@
             >
             </mifosx-gl-account-selector>
           }
-          @if (deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee) {
+         @if (
+  isAccountingAccrualBased &&
+  deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee
+) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.incomeFromBuyDownAccountId"
@@ -223,10 +229,11 @@
             [inputLabel]="'ChargeOff Fraud Expense'"
           >
           </mifosx-gl-account-selector>
-          @if (
-            deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee &&
-            deferredIncomeRecognition?.buyDownFee?.merchantBuyDownFee
-          ) {
+         @if (
+  isAccountingAccrualBased &&
+  deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee &&
+  deferredIncomeRecognition?.buyDownFee?.merchantBuyDownFee
+) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.buyDownExpenseAccountId"
@@ -247,9 +254,12 @@
           >
           </mifosx-gl-account-selector>
           @if (
-            deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization ||
-            deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee
-          ) {
+  isAccountingAccrualBased &&
+  (
+    deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization ||
+    deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee
+  )
+) { 
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.deferredIncomeLiabilityAccountId"
