@@ -15,16 +15,16 @@
             <mat-label>{{ 'labels.inputs.Office' | translate }}</mat-label>
             <mat-select required formControlName="officeId">
               @for (office of officeData; track office) {
-                <mat-option [value]="office.id">
-                  {{ office.name }}
-                </mat-option>
+              <mat-option [value]="office.id">
+                {{ office.name }}
+              </mat-option>
               }
             </mat-select>
             @if (journalEntryForm.controls.officeId.hasError('required')) {
-              <mat-error>
-                {{ 'labels.inputs.Office' | translate }} {{ 'labels.commons.is' | translate }}
-                <strong>{{ 'labels.commons.required' | translate }}</strong>
-              </mat-error>
+            <mat-error>
+              {{ 'labels.inputs.Office' | translate }} {{ 'labels.commons.is' | translate }}
+              <strong>{{ 'labels.commons.required' | translate }}</strong>
+            </mat-error>
             }
           </mat-form-field>
 
@@ -32,113 +32,95 @@
             <mat-label>{{ 'labels.inputs.Currency' | translate }}</mat-label>
             <mat-select required formControlName="currencyCode">
               @for (currency of currencyData; track currency) {
-                <mat-option [value]="currency.code">
-                  {{ currency.displayLabel }}
-                </mat-option>
+              <mat-option [value]="currency.code">
+                {{ currency.displayLabel }}
+              </mat-option>
               }
             </mat-select>
             @if (journalEntryForm.controls.currencyCode.hasError('required')) {
-              <mat-error>
-                {{ 'labels.inputs.Currency' | translate }} {{ 'labels.commons.is' | translate }}
-                <strong>{{ 'labels.commons.required' | translate }}</strong>
-              </mat-error>
+            <mat-error>
+              {{ 'labels.inputs.Currency' | translate }} {{ 'labels.commons.is' | translate }}
+              <strong>{{ 'labels.commons.required' | translate }}</strong>
+            </mat-error>
             }
           </mat-form-field>
 
           @if (assetExternalizationEnabled) {
-            <mat-form-field class="flex-23">
-              <mat-label>{{ 'labels.inputs.External Asset Owner' | translate }}</mat-label>
-              <input matInput formControlName="externalAssetOwner" />
-            </mat-form-field>
+          <mat-form-field class="flex-23">
+            <mat-label>{{ 'labels.inputs.External Asset Owner' | translate }}</mat-label>
+            <input matInput formControlName="externalAssetOwner" />
+          </mat-form-field>
           }
 
-          @for (debit of debits.controls; track debit; let i = $index) {
-            <div class="flex-fill layout-row-wrap responsive-column" formArrayName="debits">
-              <div class="flex-fill layout-row-wrap gap-2percent responsive-column" [formGroupName]="i">
-                <mifosx-gl-account-selector
-                  class="flex-48"
-                  [inputFormControl]="debits.at(i).controls.glAccountId"
-                  [glAccountList]="glAccountData"
-                  [required]="true"
-                  [inputLabel]="'Affected GL Entry (Debit)'"
-                >
+          <div class="flex-98 layout-row responsive-column gap-2percent gl-entries-pair">
+            <div class="flex-48 layout-column gap-2percent" formArrayName="debits">
+              @for (debit of debits.controls; track debit; let i = $index; let first = $first) {
+              <div class="layout-row align-center gap-2percent responsive-column gl-entry-row" [formGroupName]="i">
+                <mifosx-gl-account-selector class="flex-48" [inputFormControl]="debits.at(i).controls.glAccountId"
+                  [glAccountList]="glAccountData" [required]="true" [inputLabel]="'Affected GL Entry (Debit)'">
                 </mifosx-gl-account-selector>
                 <mat-form-field class="flex-48">
                   <mat-label>{{ 'labels.inputs.Debit Amount' | translate }}</mat-label>
-                  <input
-                    type="number"
-                    matInput
-                    required
-                    formControlName="amount"
-                    min="1"
-                    (input)="onAmountInput($event)"
-                  />
+                  <input type="number" matInput required formControlName="amount" min="1"
+                    (input)="onAmountInput($event)" />
                   @if (debits.at(i).controls.amount.hasError('required')) {
-                    <mat-error>
-                      {{ 'labels.inputs.Debit Amount' | translate }} {{ 'labels.commons.is' | translate }}
-                      <strong>{{ 'labels.commons.required' | translate }}</strong>
-                    </mat-error>
+                  <mat-error>
+                    {{ 'labels.inputs.Debit Amount' | translate }} {{ 'labels.commons.is' | translate }}
+                    <strong>{{ 'labels.commons.required' | translate }}</strong>
+                  </mat-error>
                   }
                 </mat-form-field>
-                <span class="flex-fill">
-                  @if (i !== 0) {
-                    <button type="button" mat-icon-button (click)="removeAffectedGLEntry(debits, i)">
-                      <fa-icon icon="minus-circle" size="lg"></fa-icon>
-                    </button>
-                  }
-                  @if (i === 0) {
-                    <button type="button" mat-icon-button color="primary" (click)="addAffectedGLEntry(debits)">
-                      <fa-icon icon="plus-circle" size="lg"></fa-icon>
-                    </button>
-                  }
-                </span>
+                @if (i !== 0) {
+                <button type="button" mat-icon-button class="gl-entry-remove-button"
+                  (click)="removeAffectedGLEntry(debits, i)">
+                  <fa-icon icon="minus-circle" size="lg"></fa-icon>
+                </button>
+                }
               </div>
+              @if (first) {
+              <div class="gl-entry-add-button">
+                <button type="button" mat-icon-button color="primary" (click)="addAffectedGLEntry(debits)">
+                  <fa-icon icon="plus-circle" size="lg"></fa-icon>
+                </button>
+              </div>
+              }
+              }
             </div>
-          }
 
-          @for (credit of credits.controls; track credit; let i = $index) {
-            <div class="flex-fill layout-row-wrap responsive-column" formArrayName="credits">
-              <div class="flex-fill layout-row-wrap gap-2percent responsive-column" [formGroupName]="i">
-                <mifosx-gl-account-selector
-                  class="flex-48"
-                  [inputFormControl]="credits.at(i).controls.glAccountId"
-                  [glAccountList]="glAccountData"
-                  [required]="true"
-                  [inputLabel]="'Affected GL Entry (Credit)'"
-                >
+            <div class="flex-48 layout-column gap-2percent" formArrayName="credits">
+              @for (credit of credits.controls; track credit; let i = $index; let first = $first) {
+              <div class="layout-row align-center gap-2percent responsive-column gl-entry-row" [formGroupName]="i">
+                <mifosx-gl-account-selector class="flex-48" [inputFormControl]="credits.at(i).controls.glAccountId"
+                  [glAccountList]="glAccountData" [required]="true" [inputLabel]="'Affected GL Entry (Credit)'">
                 </mifosx-gl-account-selector>
                 <mat-form-field class="flex-48">
                   <mat-label>{{ 'labels.inputs.Credit Amount' | translate }}</mat-label>
-                  <input
-                    type="number"
-                    matInput
-                    required
-                    formControlName="amount"
-                    min="1"
-                    (input)="onAmountInput($event)"
-                  />
+                  <input type="number" matInput required formControlName="amount" min="1"
+                    (input)="onAmountInput($event)" />
                   @if (credits.at(i).controls.amount.hasError('required')) {
-                    <mat-error>
-                      {{ 'labels.inputs.Credit Amount' | translate }} {{ 'labels.commons.is' | translate }}
-                      <strong>{{ 'labels.commons.required' | translate }}</strong>
-                    </mat-error>
+                  <mat-error>
+                    {{ 'labels.inputs.Credit Amount' | translate }} {{ 'labels.commons.is' | translate }}
+                    <strong>{{ 'labels.commons.required' | translate }}</strong>
+                  </mat-error>
                   }
                 </mat-form-field>
-                <span class="flex-fill">
-                  @if (i !== 0) {
-                    <button type="button" mat-icon-button (click)="removeAffectedGLEntry(credits, i)">
-                      <fa-icon icon="minus-circle" size="lg"></fa-icon>
-                    </button>
-                  }
-                  @if (i === 0) {
-                    <button type="button" mat-icon-button color="primary" (click)="addAffectedGLEntry(credits)">
-                      <fa-icon icon="plus-circle" size="lg"></fa-icon>
-                    </button>
-                  }
-                </span>
+                @if (i !== 0) {
+                <button type="button" mat-icon-button class="gl-entry-remove-button"
+                  (click)="removeAffectedGLEntry(credits, i)">
+                  <fa-icon icon="minus-circle" size="lg"></fa-icon>
+                </button>
+                }
               </div>
+              @if (first) {
+              <div class="gl-entry-add-button">
+                <button type="button" mat-icon-button color="primary" (click)="addAffectedGLEntry(credits)">
+                  <fa-icon icon="plus-circle" size="lg"></fa-icon>
+                </button>
+              </div>
+              }
+              }
             </div>
-          }
+          </div>
 
           <mat-form-field class="flex-48">
             <mat-label>{{ 'labels.inputs.Reference Number' | translate }}</mat-label>
@@ -147,21 +129,15 @@
 
           <mat-form-field class="flex-48" (click)="transactionDatePicker.open()">
             <mat-label>{{ 'labels.inputs.Transaction Date' | translate }}</mat-label>
-            <input
-              matInput
-              [min]="minDate"
-              [max]="maxDate"
-              [matDatepicker]="transactionDatePicker"
-              required
-              formControlName="transactionDate"
-            />
+            <input matInput [min]="minDate" [max]="maxDate" [matDatepicker]="transactionDatePicker" required
+              formControlName="transactionDate" />
             <mat-datepicker-toggle matSuffix [for]="transactionDatePicker"></mat-datepicker-toggle>
             <mat-datepicker #transactionDatePicker></mat-datepicker>
             @if (journalEntryForm.controls.transactionDate.hasError('required')) {
-              <mat-error>
-                {{ 'labels.inputs.Transaction Date' | translate }} {{ 'labels.commons.is' | translate }}
-                <strong>{{ 'labels.commons.required' | translate }}</strong>
-              </mat-error>
+            <mat-error>
+              {{ 'labels.inputs.Transaction Date' | translate }} {{ 'labels.commons.is' | translate }}
+              <strong>{{ 'labels.commons.required' | translate }}</strong>
+            </mat-error>
             }
           </mat-form-field>
 
@@ -169,9 +145,9 @@
             <mat-label>{{ 'labels.inputs.Payment Type' | translate }}</mat-label>
             <mat-select formControlName="paymentTypeId">
               @for (paymentType of paymentTypeData; track paymentType) {
-                <mat-option [value]="paymentType.id">
-                  {{ paymentType.name }}
-                </mat-option>
+              <mat-option [value]="paymentType.id">
+                {{ paymentType.name }}
+              </mat-option>
               }
             </mat-select>
           </mat-form-field>
@@ -212,12 +188,8 @@
         <button type="button" mat-raised-button [routerLink]="['../../']">
           {{ 'labels.buttons.Cancel' | translate }}
         </button>
-        <button
-          mat-raised-button
-          color="primary"
-          [disabled]="!journalEntryForm.valid"
-          *mifosxHasPermission="'CREATE_JOURNALENTRY'"
-        >
+        <button mat-raised-button color="primary" [disabled]="!journalEntryForm.valid"
+          *mifosxHasPermission="'CREATE_JOURNALENTRY'">
           {{ 'labels.buttons.Submit' | translate }}
         </button>
       </mat-card-actions>
@@ -231,7 +203,7 @@
     {{ 'labels.text.Red asterisk field' | translate }}
     <a [href]="'addJournalEntries' | documentationLink" target="_blank" rel="noopener noreferrer">{{
       'labels.inputs.Add Journal Entries' | translate
-    }}</a>
+      }}</a>
   </p>
   <div class="layout-row align-end gap-2px responsive-column">
     <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
