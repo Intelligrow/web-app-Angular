@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 import { Dates } from 'app/core/utils/dates';
@@ -34,6 +34,7 @@ export class EditRepaymentScheduleComponent extends LoanAccountActionsBaseCompon
   private dialog = inject(MatDialog);
   private dateUtils = inject(Dates);
   private translateService = inject(TranslateService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   /** Indicates If the Schedule has been changed */
   wasChanged = false;
@@ -57,6 +58,7 @@ export class EditRepaymentScheduleComponent extends LoanAccountActionsBaseCompon
     this.loanService.getLoanAccountResource(this.loanId, 'repaymentSchedule').subscribe({
       next: (response: { repaymentSchedule: EditableRepaymentSchedule }) => {
         this.repaymentScheduleDetails = response.repaymentSchedule;
+        this.changeDetectorRef.markForCheck();
       },
       error: (err) => {
         console.error('Failed to load repayment schedule:', err);
@@ -109,24 +111,39 @@ export class EditRepaymentScheduleComponent extends LoanAccountActionsBaseCompon
     addDialogRef
       .afterClosed()
       .subscribe((response: { data?: { value?: { fromPeriod: number; toPeriod: number; amount: number } } }) => {
-        if (response.data?.value && this.repaymentScheduleDetails) {
+        if (response?.data?.value && this.repaymentScheduleDetails) {
           const fromPeriod = response.data.value.fromPeriod;
           const toPeriod = response.data.value.toPeriod;
           const amount = response.data.value.amount;
-          const periodsVariation: EditablePeriod[] = [];
-          this.repaymentScheduleDetails.periods.forEach((period: EditablePeriod) => {
+
+          const periodsVariation = this.repaymentScheduleDetails.periods.map((period: EditablePeriod) => {
             const dueDate = this.dateUtils.formatDate(period.dueDate, this.settingsService.dateFormat);
-            if (period.period && fromPeriod <= period.period && toPeriod >= period.period) {
-              if (period.totalDueForPeriod !== amount) {
-                period.totalDueForPeriod = amount;
-                this.repaymentScheduleChanges[dueDate] = { dueDate: dueDate, installmentAmount: amount };
-                this.wasChanged = true;
-                period.changed = true;
-              }
+
+            if (
+              period.period &&
+              fromPeriod <= period.period &&
+              toPeriod >= period.period &&
+              period.totalDueForPeriod !== amount
+            ) {
+              this.repaymentScheduleChanges[dueDate] = {
+                dueDate: dueDate,
+                installmentAmount: amount
+              };
+              this.wasChanged = true;
+              return {
+                ...period,
+                totalDueForPeriod: amount,
+                changed: true
+              };
             }
-            periodsVariation.push(period);
+            return period;
           });
-          this.repaymentScheduleDetails.periods = periodsVariation;
+
+          this.repaymentScheduleDetails = {
+            ...this.repaymentScheduleDetails,
+            periods: periodsVariation
+          };
+          this.changeDetectorRef.markForCheck();
         }
       });
   }

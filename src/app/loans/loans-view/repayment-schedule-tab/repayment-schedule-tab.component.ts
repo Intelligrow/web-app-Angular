@@ -8,6 +8,7 @@
 
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   EventEmitter,
@@ -25,7 +26,8 @@ import { Dates } from 'app/core/utils/dates';
 import {
   RepaymentSchedule,
   RepaymentSchedulePeriod,
-  RepaymentScheduleEditCache
+  RepaymentScheduleEditCache,
+  ScheduleChangeRecord
 } from 'app/loans/models/loan-account.model';
 import { SettingsService } from 'app/settings/settings.service';
 import { FormDialogComponent } from 'app/shared/form-dialog/form-dialog.component';
@@ -94,7 +96,7 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
   private settingsService = inject(SettingsService);
   private dateUtils = inject(Dates);
   private dialog = inject(MatDialog);
-
+  private changeDetectorRef = inject(ChangeDetectorRef);
   /** Currency Code */
   @Input() currencyCode: string;
   /** Loan Repayment Schedule to be Edited */
@@ -145,6 +147,7 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
 
   /** Form functions event */
   @Output() editPeriod = new EventEmitter();
+  @Output() installmentChanged = new EventEmitter<ScheduleChangeRecord>();
 
   businessDate: Date = new Date();
 
@@ -291,7 +294,7 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
     if (!period.period) {
       return;
     }
-    this.editCache[period.period].edit = true;
+    //this.editCache[period.period].edit = true;
     const formfields: FormfieldBase[] = [
       new DatepickerBase({
         controlName: 'dueDate',
@@ -303,7 +306,8 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
       new InputBase({
         controlName: 'principalDue',
         label: 'Amount',
-        value: period.principalDue,
+        //value: period.principalDue,
+        value: period.totalDueForPeriod,
         type: 'number',
         required: true
       })
@@ -315,7 +319,21 @@ export class RepaymentScheduleTabComponent implements OnInit, OnChanges {
     };
     const addDialogRef = this.dialog.open(FormDialogComponent, { data, width: '50rem' });
     addDialogRef.afterClosed().subscribe((response: { data?: { value?: Record<string, unknown> } }) => {
-      if (response.data) {
+      if (response?.data?.value) {
+        const updatedValues = response.data.value;
+
+        const updatedPeriod = {
+          ...period,
+          dueDate: this.dateUtils.formatDate(updatedValues['dueDate'] as Date, Dates.DEFAULT_DATEFORMAT),
+          totalDueForPeriod: Number(updatedValues['principalDue']),
+          changed: true
+        };
+        Object.assign(period, updatedPeriod);
+        this.installmentChanged.emit({
+          dueDate: updatedPeriod.dueDate,
+          installmentAmount: updatedPeriod.totalDueForPeriod
+        });
+        this.changeDetectorRef.markForCheck();
       }
     });
   }
