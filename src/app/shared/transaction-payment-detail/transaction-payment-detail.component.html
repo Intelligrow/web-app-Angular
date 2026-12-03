@@ -7,7 +7,7 @@
 -->
 
 <div class="layout-row-wrap card-content">
-  @if (paymentDetailData.paymentType) {
+  @if (paymentDetailData.paymentType?.name) {
     <div class="flex-50 mat-body-strong">
       {{ 'labels.inputs.Payment Type' | translate }}
     </div>

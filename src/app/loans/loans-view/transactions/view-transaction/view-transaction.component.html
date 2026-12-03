@@ -99,31 +99,31 @@
         </div>
 
         @if (transactionData.principalPortion !== null) {
-          <div class="flex-50 mat-body-strong r-amount">
+          <div class="flex-50 mat-body-strong">
             {{ 'Principal' | translateKey: 'inputs' }}
           </div>
 
-          <div class="flex-50 r-amount">
+          <div class="flex-50">
             {{ transactionData.principalPortion | currency: transactionData.currency.code : 'symbol-narrow' : '1.2-2' }}
           </div>
         }
 
         @if (loanProductService.isLoanProduct && transactionData.interestPortion !== null) {
-          <div class="flex-50 mat-body-strong r-amount">
+          <div class="flex-50 mat-body-strong">
             {{ 'Interest' | translateKey: 'inputs' }}
           </div>
 
-          <div class="flex-50 r-amount">
+          <div class="flex-50">
             {{ transactionData.interestPortion | currency: transactionData.currency.code : 'symbol-narrow' : '1.2-2' }}
           </div>
         }
 
         @if (transactionData.feeChargesPortion !== null) {
-          <div class="flex-50 mat-body-strong r-amount">
+          <div class="flex-50 mat-body-strong">
             {{ 'Fees' | translateKey: 'inputs' }}
           </div>
 
-          <div class="flex-50 r-amount">
+          <div class="flex-50">
             {{
               transactionData.feeChargesPortion | currency: transactionData.currency.code : 'symbol-narrow' : '1.2-2'
             }}
@@ -131,11 +131,11 @@
         }
 
         @if (transactionData.penaltyChargesPortion !== null) {
-          <div class="flex-50 mat-body-strong r-amount">
+          <div class="flex-50 mat-body-strong">
             {{ 'Penalties' | translateKey: 'inputs' }}
           </div>
 
-          <div class="flex-50 r-amount">
+          <div class="flex-50">
             {{
               transactionData.penaltyChargesPortion
                 | currency: transactionData.currency.code : 'symbol-narrow' : '1.2-2'
@@ -237,6 +237,17 @@
         @if (transactionData.paymentDetailData) {
           <mifosx-transaction-payment-detail [paymentDetailData]="transactionData.paymentDetailData">
           </mifosx-transaction-payment-detail>
+        }
+        @if (notes.length > 0) {
+          <div class="flex-50 mat-body-strong">
+            {{ 'labels.inputs.Note' | translate }}
+          </div>
+
+          <div class="flex-50">
+            @for (note of notes; track note.id) {
+              <div>{{ note.note }}</div>
+            }
+          </div>
         }
       </div>
 

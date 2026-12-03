@@ -943,4 +943,8 @@ export class LoansService {
   addWorkingCapitalBreachAction(loanId: string, payload: WorkingCapitalBreachActionRequest) {
     return this.http.post(`/working-capital-loans/${loanId}/breach-actions`, payload);
   }
+
+  getLoanTransactionNotes(transactionId: string): Observable<any> {
+    return this.http.get(`/loanTransactions/${transactionId}/notes`);
+  }
 }

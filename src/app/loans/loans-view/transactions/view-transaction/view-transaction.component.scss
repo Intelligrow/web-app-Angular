@@ -75,13 +75,11 @@
 
   .card-content {
     div {
-      margin: 0.5rem 0;
       overflow-wrap: break-word;
     }
 
     mifosx-transaction-payment-detail {
       width: 100%;
-      margin-bottom: 20px;
     }
   }
 }

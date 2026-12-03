@@ -10,7 +10,7 @@
 
 .card-content {
   width: 100%;
-  padding-bottom: 25px;
+  padding-bottom: 0;
 
   div {
     text-align: left;
@@ -19,4 +19,8 @@
   .attribute {
     font-weight: 500;
   }
+}
+
+table {
+  margin-bottom: 16px;
 }

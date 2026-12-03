@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -87,6 +87,7 @@ export class ViewTransactionComponent extends LoanAccountActionsBaseComponent im
   private organizationService = inject(OrganizationService);
   private alertService = inject(AlertService);
   private destroyRef = inject(DestroyRef);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   /** Transaction data. */
   transactionData: any;
@@ -98,6 +99,7 @@ export class ViewTransactionComponent extends LoanAccountActionsBaseComponent im
   /** Is able to be Chargeback */
   allowChargeback = true;
   existTransactionRelations = false;
+  notes: any[] = [];
 
   paymentTypeOptions: {}[] = [];
   transactionRelations = new MatTableDataSource();
@@ -176,6 +178,16 @@ export class ViewTransactionComponent extends LoanAccountActionsBaseComponent im
   }
 
   ngOnInit(): void {
+    this.loansService
+      .getLoanTransactionNotes(this.transactionData.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response: any) => {
+          this.notes = response;
+          this.changeDetectorRef.markForCheck();
+        }
+      });
+
     if (this.allowChargeback) {
       this.organizationService
         .getPaymentTypesWithCode()
