@@ -219,9 +219,11 @@ export class MakeRepaymentComponent extends LoanAccountActionsBaseComponent impl
       .subscribe({
         next: (penalties: any[]) => {
           this.penalties = penalties;
+          this.cdr.markForCheck();
         },
         error: () => {
           this.penalties = [];
+          this.cdr.markForCheck();
         }
       });
   }
