@@ -7,11 +7,11 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject } from '@angular/core';
-import { ActivatedRoute, Router, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { ActivatedRoute, Router, RouterLinkActive, RouterOutlet, NavigationEnd } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { filter, takeUntil } from 'rxjs/operators';
 
 /** Custom Dialogs */
 import { UnassignStaffDialogComponent } from './custom-dialogs/unassign-staff-dialog/unassign-staff-dialog.component';
@@ -77,6 +77,7 @@ export class GroupsViewComponent implements OnInit, OnDestroy {
   private dialog = inject(MatDialog);
   private groupsService = inject(GroupsService);
   private dataReloadService = inject(DataReloadService);
+  private cdr = inject(ChangeDetectorRef);
 
   groupViewData: any;
   groupDatatables: any;
@@ -98,8 +99,20 @@ export class GroupsViewComponent implements OnInit, OnDestroy {
           this.refreshData();
         });
     });
-  }
 
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(() => {
+        const groupId = this.groupViewData?.id || this.route.snapshot.paramMap.get('groupId');
+
+        if (groupId && this.router.url.includes(`/groups/${groupId}/`)) {
+          this.refreshData();
+        }
+      });
+  }
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -176,14 +189,23 @@ export class GroupsViewComponent implements OnInit, OnDestroy {
    * Refreshes the group data when reload is triggered.
    */
   private refreshData(): void {
+    const groupId = this.groupViewData?.id || this.route.snapshot.paramMap.get('groupId');
+
+    if (!groupId) {
+      return;
+    }
+
     this.groupsService
-      .getGroupData(this.groupViewData.id)
+      .getGroupData(groupId)
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: any) => {
         this.groupViewData = data;
+        if (this.route.snapshot.data) {
+          this.route.snapshot.data['groupViewData'] = data;
+        }
+        this.cdr.markForCheck();
       });
   }
-
   /**
    * Unassign's the group's staff.
    */
@@ -193,7 +215,12 @@ export class GroupsViewComponent implements OnInit, OnDestroy {
       if (response?.confirm) {
         this.groupsService
           .executeGroupCommand(this.groupViewData.id, 'unassignStaff', { staffId: this.groupViewData.staffId })
-          .subscribe(() => this.reload());
+          .subscribe(() => {
+            delete this.groupViewData.staffId;
+            delete this.groupViewData.staffName;
+            this.cdr.markForCheck();
+            this.reload();
+          });
       }
     });
   }
