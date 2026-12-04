@@ -124,9 +124,9 @@ export class FixedDepositProductPreviewStepComponent implements OnInit, OnChange
   }
 
   setCurrentValues(): void {
-    if (this.isCashOrAccrualAccounting()) {
-      this.accountingRule = this.accounting.getAccountingRuleFrom(this.fixedDepositProduct.accountingRule);
+    this.accountingRule = this.accounting.getAccountingRuleFrom(this.fixedDepositProduct.accountingRule);
 
+    if (this.isCashOrAccrualAccounting()) {
       const assetAccountData = this.fixedDepositProductsTemplate.accountingMappingOptions.assetAccountOptions || [];
       const incomeAccountData = this.fixedDepositProductsTemplate.accountingMappingOptions.incomeAccountOptions || [];
       const expenseAccountData = this.fixedDepositProductsTemplate.accountingMappingOptions.expenseAccountOptions || [];

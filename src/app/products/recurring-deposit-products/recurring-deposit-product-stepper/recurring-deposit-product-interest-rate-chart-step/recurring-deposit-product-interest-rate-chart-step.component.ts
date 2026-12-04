@@ -260,6 +260,7 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
         fromDate: string | Date;
         isPrimaryGroupingByAmount: any;
         name: any;
+        description: any;
         chartSlabs: any[];
       } = {
         description: chartData.description ?? '',
@@ -267,6 +268,7 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
         fromDate: chartData.fromDate ? new Date(chartData.fromDate) : '',
         isPrimaryGroupingByAmount: chartData.isPrimaryGroupingByAmount,
         name: chartData.name,
+        description: chartData.description || '',
         chartSlabs: this.getChartSlabsData(chartData)
       };
       if (chartData.id) {

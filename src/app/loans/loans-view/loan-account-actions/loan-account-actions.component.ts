@@ -16,6 +16,7 @@ import { AssignLoanOfficerComponent } from './assign-loan-officer/assign-loan-of
 import { ForeclosureComponent } from './foreclosure/foreclosure.component';
 import { PrepayLoanComponent } from './prepay-loan/prepay-loan.component';
 import { MakeRepaymentComponent } from './make-repayment/make-repayment.component';
+import { DebitRepaymentFromSavingsComponent } from '../debit-repayment-from-savings/debit-repayment-from-savings.component';
 import { LoanCreditBalanceRefundComponent } from './loan-credit-balance-refund/loan-credit-balance-refund.component';
 import { WaiveInterestComponent } from './waive-interest/waive-interest.component';
 import { WriteOffPageComponent } from './write-off-page/write-off-page.component';
@@ -62,6 +63,7 @@ import { BreachConfigComponent } from '../working-capital/loan-account-actions/b
     ForeclosureComponent,
     PrepayLoanComponent,
     MakeRepaymentComponent,
+    DebitRepaymentFromSavingsComponent,
     LoanCreditBalanceRefundComponent,
     WaiveInterestComponent,
     WriteOffPageComponent,
@@ -113,6 +115,7 @@ export class LoanAccountActionsComponent {
     Reject: boolean;
     'Disburse to Savings': boolean;
     'Make Repayment': boolean;
+    'Debit Repayment from Savings': boolean;
     'Waive Interest': boolean;
     'Close (as Rescheduled)': boolean;
     Reschedule: boolean;
@@ -157,6 +160,7 @@ export class LoanAccountActionsComponent {
     Reject: false,
     'Disburse to Savings': false,
     'Make Repayment': false,
+    'Debit Repayment from Savings': false,
     'Waive Interest': false,
     'Close (as Rescheduled)': false,
     Reschedule: false,

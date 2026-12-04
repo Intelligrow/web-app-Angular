@@ -6,8 +6,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ProductsService } from '../../../products.service';
 import { trigger, state, transition, animate, style } from '@angular/animations';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MatDivider } from '@angular/material/divider';
@@ -66,6 +67,8 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 })
 export class FixedDepositGeneralTabComponent {
   private route = inject(ActivatedRoute);
+  private productsService = inject(ProductsService);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Fixed Deposit Product data. */
   fixedDepositProductData: any;
@@ -107,9 +110,17 @@ export class FixedDepositGeneralTabComponent {
    * @param {ActivatedRoute} route Activated Route.
    */
   constructor() {
-    this.route.data.subscribe((data: { fixedDepositProduct: any; fixedDepositProductsTemplate: any }) => {
+    this.route.data.subscribe((data: any) => {
       this.fixedDepositProductData = data.fixedDepositProduct;
-      this.fixedDepositProductsTemplate = data.fixedDepositProductsTemplate;
+      this.fixedDepositProductsTemplate =
+        data.fixedDepositProductsTemplate || data.fixedDepositProductTemplate || data.fixedDepositProduct;
+
+      if (!this.fixedDepositProductsTemplate?.chartTemplate) {
+        this.productsService.getFixedDepositProductsTemplate().subscribe((template: any) => {
+          this.fixedDepositProductsTemplate = template;
+          this.cdr.markForCheck();
+        });
+      }
     });
   }
 }

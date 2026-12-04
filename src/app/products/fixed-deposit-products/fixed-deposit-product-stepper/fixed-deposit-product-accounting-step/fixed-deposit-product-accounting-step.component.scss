@@ -6,12 +6,26 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+form {
+  display: block;
+  padding-bottom: 1.5rem;
+}
+
 table {
   width: 100%;
 }
 
 .mat-elevation-z1 {
-  margin: 1em 0 1.5em;
+  margin: 0.5em 0 1em;
 }
 
 h3,
@@ -21,15 +35,17 @@ h4 {
 
 mat-radio-group,
 h4 {
-  margin: 1em 0;
+  margin: 0.75em 0 0.35em;
 }
 
 mat-divider {
-  margin: 1em 0 2em;
+  margin: 0.65em 0 0.85em;
 }
 
 .margin-t {
-  margin-top: 1em;
+  clear: both;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0;
 }
 
 .radio-group-spacing {
@@ -38,7 +54,7 @@ mat-divider {
   flex-direction: row;
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
   .radio-group-spacing {
     flex-direction: column;
   }

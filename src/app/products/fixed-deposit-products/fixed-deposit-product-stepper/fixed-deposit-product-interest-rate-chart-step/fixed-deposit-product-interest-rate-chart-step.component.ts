@@ -8,7 +8,16 @@
 
 /** Angular Imports */
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnInit,
+  QueryList,
+  ViewChildren,
+  inject
+} from '@angular/core';
 import {
   UntypedFormArray,
   UntypedFormBuilder,
@@ -94,6 +103,9 @@ export class FixedDepositProductInterestRateChartStepComponent implements OnInit
   private dateUtils = inject(Dates);
   private settingsService = inject(SettingsService);
   private translateService = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
+
+  @ViewChildren(MatTable) tables!: QueryList<MatTable<any>>;
 
   @Input() fixedDepositProductsTemplate: any;
 
@@ -384,9 +396,11 @@ export class FixedDepositProductInterestRateChartStepComponent implements OnInit
     const data = { ...this.getData('Range') };
     const dialogRef = this.dialog.open(FormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         response.data.addControl('incentives', this.formBuilder.array([]));
         chartSlabs.push(response.data);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -395,8 +409,10 @@ export class FixedDepositProductInterestRateChartStepComponent implements OnInit
     const data = { ...this.getData('Incentive'), entityType: this.entityTypeData[0].id };
     const dialogRef = this.dialog.open(DepositProductIncentiveFormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         incentives.push(response.data);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -408,8 +424,10 @@ export class FixedDepositProductInterestRateChartStepComponent implements OnInit
     };
     const dialogRef = this.dialog.open(FormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         chartSlabs.at(chartSlabIndex).patchValue(response.data.value);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -421,8 +439,10 @@ export class FixedDepositProductInterestRateChartStepComponent implements OnInit
     };
     const dialogRef = this.dialog.open(DepositProductIncentiveFormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         incentives.at(incentiveIndex).patchValue(response.data.value);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
@@ -432,12 +452,13 @@ export class FixedDepositProductInterestRateChartStepComponent implements OnInit
       data: { deleteContext: this.translateService.instant('labels.text.this') }
     });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
+      if (response?.delete) {
         formArray.removeAt(index);
+        this.tables?.forEach((table) => table.renderRows());
+        this.cdr.markForCheck();
       }
     });
   }
-
   getData(formType: string, values?: any) {
     switch (formType) {
       case 'Range':

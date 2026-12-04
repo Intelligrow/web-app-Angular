@@ -8,4 +8,35 @@
 
 table {
   width: 100%;
+  table-layout: fixed;
+}
+
+.mat-column-name {
+  width: 28%;
+}
+
+.mat-column-enabled {
+  width: 16%;
+}
+
+.mat-column-value {
+  width: 12%;
+}
+
+.mat-column-stringValue {
+  width: 22%;
+}
+
+.mat-column-dateValue {
+  width: 12%;
+}
+
+.mat-column-edit {
+  width: 10%;
+  text-align: center;
+}
+
+.mat-mdc-header-cell,
+.mat-mdc-cell {
+  overflow-wrap: anywhere; // long values wrap inside their column
 }
