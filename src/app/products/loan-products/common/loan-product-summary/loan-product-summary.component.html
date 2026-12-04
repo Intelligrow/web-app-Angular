@@ -815,7 +815,7 @@
           <span class="flex-60">{{ loanProduct.holdGuaranteeFunds | yesNo }}</span>
         </div>
       }
-      @if (loanProduct.holdGuaranteeFunds) {
+      @if (loanProduct.holdGuaranteeFunds && loanProduct.productGuaranteeData) {
         <div class="flex-fill layout-row-wrap responsive-column">
           <span class="flex-40">{{ 'labels.inputs.Mandatory Guarantee' | translate }} (%):</span>
           <span class="flex-60">{{ loanProduct.productGuaranteeData.mandatoryGuarantee }}</span>
