@@ -53,7 +53,7 @@ table {
   tr.incentives-row {
     height: 0;
 
-    > td {
+    >td {
       padding: 0;
     }
 
@@ -64,10 +64,57 @@ table {
     .mat-card {
       border-radius: 0;
 
-      > h4 {
+      >h4 {
         font-weight: 500;
         margin: 0.5em 0 0;
       }
     }
+  }
+}
+
+tr.incentives-row {
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+
+  td.mat-column-incentives,
+  td.mat-mdc-cell.mat-column-incentives {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.incentives {
+  overflow: hidden;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+}
+
+.incentives-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+
+  .incentives-heading {
+    margin: 0;
+    padding: 16px 24px;
+    font-weight: 500;
+  }
+
+  .incentives-table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
   }
 }
