@@ -46,13 +46,19 @@ export class RecurringDepositProductCurrencyStepComponent implements OnInit {
   ngOnInit() {
     this.currencyData = this.recurringDepositProductsTemplate.currencyOptions;
 
+    const inMultiplesOf =
+      this.recurringDepositProductsTemplate.inMultiplesOf ??
+      this.recurringDepositProductsTemplate.currency?.inMultiplesOf;
+
     this.recurringDepositProductCurrencyForm.patchValue({
       currencyCode: this.recurringDepositProductsTemplate.currency?.code || this.currencyData[0].code,
-      digitsAfterDecimal: this.recurringDepositProductsTemplate.currency?.decimalPlaces ?? '',
-      setMultiples: !!this.recurringDepositProductsTemplate.inMultiplesOf,
-      inMultiplesOf: this.recurringDepositProductsTemplate.inMultiplesOf ?? ''
+      digitsAfterDecimal:
+        this.recurringDepositProductsTemplate.digitsAfterDecimal ??
+        this.recurringDepositProductsTemplate.currency?.decimalPlaces ??
+        '',
+      setMultiples: !!inMultiplesOf,
+      inMultiplesOf: inMultiplesOf ?? ''
     });
-
     this.setupConditionalValidation();
 
     // Apply initial validators based on the patched setMultiples value
