@@ -75,17 +75,32 @@ export class DepositProductIncentiveFormDialogComponent implements OnInit {
     this.incentiveTypeData = this.data.chartTemplate.incentiveTypeOptions;
 
     if (this.data.values) {
+      const entityType = this.data.values.entityType?.id ?? this.data.values.entityType;
+      const attributeName = this.data.values.attributeName?.id ?? this.data.values.attributeName;
+      const conditionType = this.data.values.conditionType?.id ?? this.data.values.conditionType;
+      const rawAttributeValue = this.data.values.attributeValue?.id ?? this.data.values.attributeValue;
+      const attributeValue =
+        rawAttributeValue !== '' &&
+        rawAttributeValue !== null &&
+        rawAttributeValue !== undefined &&
+        !isNaN(Number(rawAttributeValue))
+          ? Number(rawAttributeValue)
+          : rawAttributeValue;
+      const incentiveType = this.data.values.incentiveType?.id ?? this.data.values.incentiveType;
+
       this.depositProductIncentiveForm.patchValue({
-        entityType: this.data.values.entityType,
-        attributeName: this.data.values.attributeName,
-        conditionType: this.data.values.conditionType,
-        attributeValue: this.data.values.attributeValue,
-        incentiveType: this.data.values.incentiveType,
+        entityType,
+        attributeName,
+        conditionType,
+        incentiveType,
         amount: this.data.values.amount
+      });
+      this.depositProductIncentiveForm.patchValue({
+        attributeValue
       });
     } else {
       this.depositProductIncentiveForm.patchValue({
-        entityType: this.data.entityType
+        entityType: this.data.entityType?.id ?? this.data.entityType
       });
     }
 

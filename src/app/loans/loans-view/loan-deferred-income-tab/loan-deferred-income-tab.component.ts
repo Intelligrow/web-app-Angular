@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   MatCell,
@@ -48,6 +48,7 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class LoanDeferredIncomeTabComponent {
   private readonly destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
 
   capitalizedIncomeData: LoanCapitalizedIncomeData[] = [];
 
@@ -61,20 +62,20 @@ export class LoanDeferredIncomeTabComponent {
   ];
 
   constructor() {
-    this.loanId = this.route.parent.parent.snapshot.params['loanId'];
+    this.loanId = this.route.parent?.parent?.snapshot.params['loanId'];
 
-    this.capitalizedIncomeData = [];
-    this.route.parent.data
+    const routeData$ = this.route.snapshot.data['loanDeferredIncomeData'] ? this.route.data : this.route.parent.data;
+    routeData$
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((data: { loanDeferredIncomeData: LoanDeferredIncomeData }) => {
-        data.loanDeferredIncomeData.capitalizedIncomeData.forEach((item: LoanCapitalizedIncomeData) => {
-          this.capitalizedIncomeData.push({
-            amount: item.amount,
-            amortizedAmount: item.amortizedAmount ?? 0,
-            unrecognizedAmount: item.unrecognizedAmount ?? 0,
-            amountAdjustment: item.amountAdjustment ?? 0
-          });
-        });
+      .subscribe((data: { loanDeferredIncomeData?: LoanDeferredIncomeData }) => {
+        const items = data.loanDeferredIncomeData?.capitalizedIncomeData ?? [];
+        this.capitalizedIncomeData = items.map((item: LoanCapitalizedIncomeData) => ({
+          amount: item.amount,
+          amortizedAmount: item.amortizedAmount ?? 0,
+          unrecognizedAmount: item.unrecognizedAmount ?? 0,
+          amountAdjustment: item.amountAdjustment ?? 0
+        }));
+        this.cdr.markForCheck();
       });
   }
 }

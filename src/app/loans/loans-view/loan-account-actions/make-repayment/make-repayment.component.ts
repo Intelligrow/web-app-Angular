@@ -331,7 +331,7 @@ export class MakeRepaymentComponent extends LoanAccountActionsBaseComponent impl
       Validators.required,
       ...(allowZero ? [] : [Validators.min(0.001)])
     ];
-    if (this.isCapitalizedIncome()) {
+    if (this.isCapitalizedIncome() && this.dataObject?.amount > 0) {
       validators.push(Validators.max(this.dataObject.amount));
     }
     this.repaymentLoanForm?.controls.transactionAmount.setValidators(validators);
