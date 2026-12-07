@@ -145,3 +145,25 @@ mifosx-account-header {
     opacity: 0.85;
   }
 }
+
+.client-metadata-right {
+  width: 85%;
+  min-width: 85%;
+  table-layout: fixed;
+
+  td:first-child {
+    width: 40%;
+  }
+
+  td:last-child {
+    width: 60%;
+  }
+}
+
+.client-metadata-right a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
