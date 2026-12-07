@@ -404,7 +404,7 @@ export class GeneralTabComponent implements OnDestroy {
       const sortedLoans = [...allLoans].sort(
         (a, b) => new Date(b.submittedOnDate).getTime() - new Date(a.submittedOnDate).getTime()
       );
-      this.performanceHistory.lastLoanAmount = sortedLoans[0].principal || 0;
+      this.performanceHistory.lastLoanAmount = sortedLoans[0].originalLoan || 0;
     } else {
       this.performanceHistory.lastLoanAmount = 0;
     }

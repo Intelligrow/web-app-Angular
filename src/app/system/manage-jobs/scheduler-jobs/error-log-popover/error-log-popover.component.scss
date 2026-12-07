@@ -28,18 +28,17 @@ span:not(.note) {
   text-align: left;
 }
 
+.note-field.note-text.show {
+  height: auto;
+  overflow: visible;
+}
+
 .note-field:not(.show)::after {
   content: '...';
   padding-left: 0.5rem;
   position: absolute;
   right: 0;
   bottom: 0;
-}
-
-.show {
-  overflow: visible;
-  text-overflow: none;
-  height: auto;
 }
 
 button {
