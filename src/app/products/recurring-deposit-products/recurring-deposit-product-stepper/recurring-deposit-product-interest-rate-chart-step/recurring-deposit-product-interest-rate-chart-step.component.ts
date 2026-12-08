@@ -255,7 +255,6 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
     this.chartDetailData.forEach((chartData: any) => {
       const chart: {
         id?: any;
-        description?: any;
         endDate: string | Date;
         fromDate: string | Date;
         isPrimaryGroupingByAmount: any;
@@ -263,7 +262,6 @@ export class RecurringDepositProductInterestRateChartStepComponent implements On
         description: any;
         chartSlabs: any[];
       } = {
-        description: chartData.description ?? '',
         endDate: chartData.endDate ? new Date(chartData.endDate) : '',
         fromDate: chartData.fromDate ? new Date(chartData.fromDate) : '',
         isPrimaryGroupingByAmount: chartData.isPrimaryGroupingByAmount,
