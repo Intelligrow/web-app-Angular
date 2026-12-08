@@ -124,9 +124,9 @@ export class RecurringDepositProductPreviewStepComponent implements OnInit, OnCh
   }
 
   setCurrentValues(): void {
-    if (this.isCashOrAccrualAccounting()) {
-      this.accountingRule = this.accounting.getAccountingRuleFrom(this.recurringDepositProduct.accountingRule);
+    this.accountingRule = this.accounting.getAccountingRuleFrom(this.recurringDepositProduct.accountingRule);
 
+    if (this.isCashOrAccrualAccounting()) {
       const assetAccountData = this.recurringDepositProductsTemplate.accountingMappingOptions.assetAccountOptions || [];
       const incomeAccountData =
         this.recurringDepositProductsTemplate.accountingMappingOptions.incomeAccountOptions || [];

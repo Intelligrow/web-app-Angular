@@ -38,8 +38,18 @@ mat-divider {
   flex-direction: row;
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
   .radio-group-spacing {
     flex-direction: column;
   }
+}
+
+form {
+  display: block;
+  padding-bottom: 1.5rem;
+}
+
+.margin-t {
+  clear: both;
+  margin-top: 1.5em;
 }

@@ -8,27 +8,17 @@
 
 <mat-card class="product-card">
   <mat-card-content>
-    <nav mat-tab-nav-bar class="navigation-tabs" [tabPanel]="tabPanel">
-      <a
-        mat-tab-link
-        [routerLink]="['./general']"
-        routerLinkActive
-        #general="routerLinkActive"
-        [active]="general.isActive"
-      >
+    <nav mat-tab-nav-bar mat-stretch-tabs class="navigation-tabs" [tabPanel]="tabPanel">
+      <a mat-tab-link [routerLink]="['./general']" routerLinkActive #general="routerLinkActive"
+        [active]="general.isActive">
         {{ 'labels.heading.General' | translate }}
       </a>
       @for (recurringDepositDatatable of recurringDepositDatatables; track recurringDepositDatatable) {
-        <a
-          mat-tab-link
-          [routerLink]="['./datatables', recurringDepositDatatable.registeredTableName]"
-          routerLinkActive
-          #datatable="routerLinkActive"
-          [active]="datatable.isActive"
-          *mifosxHasPermission="'READ_' + recurringDepositDatatable.registeredTableName"
-        >
-          {{ recurringDepositDatatable.registeredTableName }}
-        </a>
+      <a mat-tab-link [routerLink]="['./datatables', recurringDepositDatatable.registeredTableName]" routerLinkActive
+        #datatable="routerLinkActive" [active]="datatable.isActive"
+        *mifosxHasPermission="'READ_' + recurringDepositDatatable.registeredTableName">
+        {{ recurringDepositDatatable.registeredTableName }}
+      </a>
       }
     </nav>
 

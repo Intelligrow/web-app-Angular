@@ -107,10 +107,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     const credentials = this.authenticationService.getCredentials();
     this.username = credentials.username;
-    if (!this.authenticationService.hasDialogBeenShown()) {
-      this.dialog.open(WarningDialogComponent);
-      this.authenticationService.showDialog();
-    }
+    this.tenant = this.tenantIdentifier();
+    this.setFilteredActivities();
+    // if (!this.authenticationService.hasDialogBeenShown()) {
+    //   this.dialog.open(WarningDialogComponent);
+    //   this.authenticationService.showDialog();
+    // }
   }
 
   openActivity(name: string): void {

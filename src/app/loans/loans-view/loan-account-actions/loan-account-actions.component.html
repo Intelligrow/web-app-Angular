@@ -24,6 +24,9 @@
 @if (actions['Make Repayment']) {
   <mifosx-make-repayment [dataObject]="actionButtonData"></mifosx-make-repayment>
 }
+@if (actions['Debit Repayment from Savings']) {
+  <mifosx-debit-repayment-from-savings [dataObject]="actionButtonData"></mifosx-debit-repayment-from-savings>
+}
 @if (actions['Capitalized Income']) {
   <mifosx-make-repayment [dataObject]="actionButtonData"></mifosx-make-repayment>
 }
