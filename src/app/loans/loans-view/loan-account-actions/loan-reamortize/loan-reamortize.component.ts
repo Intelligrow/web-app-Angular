@@ -40,7 +40,9 @@ export class LoanReamortizeComponent extends LoanAccountActionsBaseComponent imp
 
   ngOnInit(): void {
     this.reAmortizationReasonOptions = this.dataObject?.reAmortizationReasonOptions || [];
-    this.reAmortizationInterestHandlingOptions = this.dataObject?.reAmortizationInterestHandlingOptions || [];
+    this.reAmortizationInterestHandlingOptions = (this.dataObject?.reAmortizationInterestHandlingOptions || []).filter(
+      (option: OptionData) => option.value !== 'Waive Interest'
+    );
 
     this.createReAmortizeLoanForm();
   }
