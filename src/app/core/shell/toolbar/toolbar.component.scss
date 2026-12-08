@@ -7,11 +7,16 @@
  */
 
 #mifosx-toolbar {
+  --toolbar-control-color: var(--ds-blue-900);
+  --toolbar-control-hover-background: color-mix(in srgb, var(--toolbar-control-color) 8%, transparent);
+  --mat-toolbar-container-background-color: #fff;
+  --mat-toolbar-container-text-color: var(--toolbar-control-color);
+  --mat-icon-button-icon-color: var(--toolbar-control-color);
+  --mat-icon-button-state-layer-color: var(--toolbar-control-color);
+  --md-icon-prefix-label-text-color: var(--toolbar-control-color);
+
   position: relative;
-  box-shadow:
-    0 3px 1px -2px rgb(0 0 0 / 20%),
-    0 2px 2px 0 rgb(0 0 0 / 14%),
-    0 1px 5px 0 rgb(0 0 0 / 12%);
+  box-shadow: var(--ds-shadow-sm);
 
   .tab-nav-bar {
     display: flex;
@@ -25,10 +30,14 @@
     text-decoration: none;
     font-weight: 500;
     font-size: 14px;
-    color: #F8FAFC;
+    border-radius: var(--ds-radius);
+
+    > :is(fa-icon, span) {
+      color: var(--toolbar-control-color);
+    }
 
     &:hover {
-      color: rgb(255 255 255 / 70%);
+      background-color: var(--toolbar-control-hover-background);
     }
 
     cursor: pointer;
@@ -50,6 +59,8 @@
   }
 
   .img-button {
+    filter: none;
+
     img {
       width: 32px;
       height: 32px;
@@ -81,40 +92,17 @@
   flex: 1 1 auto;
 }
 
-.white-text-language ::ng-deep mifosx-language-selector {
-  color: white !important;
-  /* stylelint-disable-next-line selector-max-universal */
-  * {
-    background-color: transparent !important;
-    color: white !important;
-  }
-}
+.toolbar-language {
+  --mat-form-field-filled-container-color: transparent;
+  --mat-form-field-filled-label-text-color: var(--toolbar-control-color);
+  --mat-form-field-filled-hover-label-text-color: var(--toolbar-control-color);
+  --mat-form-field-filled-focus-label-text-color: var(--toolbar-control-color);
+  --mat-form-field-filled-active-indicator-color: color-mix(in srgb, var(--toolbar-control-color) 56%, transparent);
+  --mat-form-field-filled-hover-active-indicator-color: var(--toolbar-control-color);
+  --mat-form-field-enabled-select-arrow-color: var(--toolbar-control-color);
+  --mat-select-enabled-trigger-text-color: var(--toolbar-control-color);
+  --mat-select-enabled-arrow-color: var(--toolbar-control-color);
+  --mat-select-focused-arrow-color: var(--toolbar-control-color);
 
-.white-text-search ::ng-deep mifosx-search-tool {
-  color: white !important;
-
-  // Target only Material form-field internals — leave custom elements free to set their own backgrounds
-  /* stylelint-disable selector-class-pattern */
-  .mat-mdc-text-field-wrapper,
-  .mat-mdc-form-field-flex,
-  .mat-mdc-form-field-infix,
-  .mat-mdc-floating-label,
-  .mdc-text-field,
-  mat-label,
-  input {
-    background-color: transparent !important;
-    color: white !important;
-    margin-bottom: 0;
-  }
-
-  .mat-mdc-select-value,
-  .mat-mdc-select-arrow,
-  .mat-mdc-select-trigger {
-    color: white !important;
-  }
-  /* stylelint-enable selector-class-pattern */
-}
-
-.white-text-language {
   margin-top: 27px;
 }

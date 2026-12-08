@@ -1595,6 +1595,10 @@
       "Pause Timeline": "Pauzes laika līnija"
     },
     "inputs": {
+      "In Arrears": "Kavējumā",
+      "Total Outstanding": "Kopā nesamaksāts",
+      "Total Overdue": "Kopā nokavēts",
+      "Borrower": "Aizņēmējs",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3384,6 +3388,16 @@
       "undo_account_transfer": "Vai tiešām vēlaties atcelt šo konta pārskaitījumu?"
     },
     "text": {
+      "Visible Columns": "Redzamās kolonnas",
+      "No columns selected": "Kolonnas nav izvēlētas",
+      "Loan Fields": "Aizdevuma lauki",
+      "Data Tables": "Datu tabulas",
+      "No data tables": "Datu tabulas nav atrastas",
+      "Failed to load": "Neizdevās ielādēt",
+      "All Loan Products": "Visi aizdevuma produkti",
+      "All Offices": "Visi biroji",
+      "No loan was found": "Neviens aizdevums nav atrasts",
+      "SearchByLoan": "Meklēt pēc konta numura, aizņēmēja vai produkta",
       "Max": "Maks",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "Nav Pārkāpums Darbības",

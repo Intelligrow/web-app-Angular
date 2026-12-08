@@ -1595,6 +1595,10 @@
       "Pause Timeline": "Časová osa pauz"
     },
     "inputs": {
+      "In Arrears": "V Prodlení",
+      "Total Outstanding": "Celkem nesplaceno",
+      "Total Overdue": "Celkem po splatnosti",
+      "Borrower": "Dlužník",
       "Annual interest rate": "Roční úroková sazba",
       "Annual interest rate by loan cycle": "Roční úroková sazba podle úvěrového cyklu",
       "Annual interest rate frequency": "Frekvence roční úrokové sazby",
@@ -3385,6 +3389,16 @@
       "undo_account_transfer": "Opravdu chcete vrátit tento převod účtu?"
     },
     "text": {
+      "Visible Columns": "Viditelné sloupce",
+      "No columns selected": "Nebyly vybrány žádné sloupce",
+      "Loan Fields": "Pole úvěru",
+      "Data Tables": "Datové tabulky",
+      "No data tables": "Nebyly nalezeny žádné datové tabulky",
+      "Failed to load": "Načtení se nezdařilo",
+      "All Loan Products": "Všechny úvěrové produkty",
+      "All Offices": "Všechny kanceláře",
+      "No loan was found": "Nebyl nalezen žádný úvěr",
+      "SearchByLoan": "Hledat podle čísla účtu, dlužníka nebo produktu",
       "Max": "Max",
       "Hidden variables and predefined values are included in the final payload automatically.": "Skryté proměnné a předdefinované hodnoty jsou automaticky zahrnuty do konečného payloadu.",
       "No Breach Actions": "Žádné Porušení Akce",

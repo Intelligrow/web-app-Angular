@@ -1595,6 +1595,10 @@
       "Pause Timeline": "Cronologia Pause"
     },
     "inputs": {
+      "In Arrears": "In Mora",
+      "Total Outstanding": "Totale insoluto",
+      "Total Overdue": "Totale scaduto",
+      "Borrower": "Mutuatario",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3384,6 +3388,16 @@
       "undo_account_transfer": "Sei sicuro di voler annullare questo trasferimento conto?"
     },
     "text": {
+      "Visible Columns": "Colonne visibili",
+      "No columns selected": "Nessuna colonna selezionata",
+      "Loan Fields": "Campi del prestito",
+      "Data Tables": "Tabelle dati",
+      "No data tables": "Nessuna tabella dati trovata",
+      "Failed to load": "Caricamento non riuscito",
+      "All Loan Products": "Tutti i prodotti di prestito",
+      "All Offices": "Tutti gli uffici",
+      "No loan was found": "Nessun prestito trovato",
+      "SearchByLoan": "Cerca per numero di conto, mutuatario o prodotto",
       "Max": "Max",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "Nessuna azione di violazione",

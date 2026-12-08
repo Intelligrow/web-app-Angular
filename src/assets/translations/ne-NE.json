@@ -1594,6 +1594,10 @@
       "Pause Timeline": "रोकावट समयरेखा"
     },
     "inputs": {
+      "In Arrears": "बकाया",
+      "Total Outstanding": "कुल बाँकी",
+      "Total Overdue": "कुल म्याद गुज्रेको",
+      "Borrower": "ऋणी",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3384,6 +3388,16 @@
       "undo_account_transfer": "के तपाईं यो खाता स्थानान्तरण रद्द गर्न निश्चित हुनुहुन्छ?"
     },
     "text": {
+      "Visible Columns": "देखिने स्तम्भहरू",
+      "No columns selected": "कुनै स्तम्भ चयन गरिएको छैन",
+      "Loan Fields": "ऋण फिल्डहरू",
+      "Data Tables": "डाटा तालिकाहरू",
+      "No data tables": "कुनै डाटा तालिका फेला परेन",
+      "Failed to load": "लोड गर्न असफल भयो",
+      "All Loan Products": "सबै ऋण उत्पादनहरू",
+      "All Offices": "सबै कार्यालयहरू",
+      "No loan was found": "कुनै ऋण फेला परेन",
+      "SearchByLoan": "खाता नम्बर, ऋणी, वा उत्पादनद्वारा खोज्नुहोस्",
       "Max": "अधिकतम",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "कुनै उल्लंघन कार्यहरू छैन",

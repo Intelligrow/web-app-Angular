@@ -57,11 +57,12 @@ export class CustomMissingTranslationHandler implements MissingTranslationHandle
   bootstrap: [WebAppComponent],
   imports: [
     TranslateModule.forRoot({
+      defaultLanguage: 'en-US',
       loader: {
         provide: TranslateLoader,
         useFactory: (httpBackend: HttpBackend, locationStrategy: LocationStrategy) => {
           const http = new HttpClient(httpBackend);
-          return new TranslateHttpLoader(http, `/assets/translations/`, '.json');
+          return new TranslateHttpLoader(http, `./assets/translations/`, '.json');
         },
         deps: [
           HttpBackend,

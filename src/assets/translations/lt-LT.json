@@ -1594,6 +1594,10 @@
       "Pause Timeline": "Pauzių laiko juosta"
     },
     "inputs": {
+      "In Arrears": "Vėluoja",
+      "Total Outstanding": "Iš viso neapmokėta",
+      "Total Overdue": "Iš viso pradelsta",
+      "Borrower": "Paskolos gavėjas",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3384,6 +3388,16 @@
       "undo_account_transfer": "Ar tikrai norite atšaukti šį sąskaitos pervedimą?"
     },
     "text": {
+      "Visible Columns": "Matomi stulpeliai",
+      "No columns selected": "Stulpelių nepasirinkta",
+      "Loan Fields": "Paskolos laukai",
+      "Data Tables": "Duomenų lentelės",
+      "No data tables": "Duomenų lentelių nerasta",
+      "Failed to load": "Nepavyko įkelti",
+      "All Loan Products": "Visi paskolų produktai",
+      "All Offices": "Visi biurai",
+      "No loan was found": "Paskolų nerasta",
+      "SearchByLoan": "Ieškoti pagal sąskaitos numerį, paskolos gavėją ar produktą",
       "Max": "Maks",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "Nėra Pažeidimas Veiksmai",

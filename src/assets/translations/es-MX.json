@@ -1599,6 +1599,10 @@
       "Pause Timeline": "Línea de Tiempo de Pausas"
     },
     "inputs": {
+      "In Arrears": "En Mora",
+      "Total Outstanding": "Total Pendiente",
+      "Total Overdue": "Total Vencido",
+      "Borrower": "Prestatario",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3389,6 +3393,16 @@
       "undo_account_transfer": "¿Está seguro de que desea revertir esta transferencia de cuenta?"
     },
     "text": {
+      "Visible Columns": "Columnas visibles",
+      "No columns selected": "No hay columnas seleccionadas",
+      "Loan Fields": "Campos del Préstamo",
+      "Data Tables": "Tablas de datos",
+      "No data tables": "No hay tablas de datos",
+      "Failed to load": "Error al cargar",
+      "All Loan Products": "Todos los productos de crédito",
+      "All Offices": "Todas las sucursales",
+      "No loan was found": "No se encontró ningún crédito",
+      "SearchByLoan": "Buscar por número de cuenta, prestatario o producto",
       "Max": "Máx",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "Sin acciones de incumplimiento",

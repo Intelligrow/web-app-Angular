@@ -1596,6 +1596,10 @@
       "Pause Timeline": "일시중지 타임라인"
     },
     "inputs": {
+      "In Arrears": "연체 중",
+      "Total Outstanding": "총 미상환액",
+      "Total Overdue": "총 연체액",
+      "Borrower": "차용인",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3384,6 +3388,16 @@
       "undo_account_transfer": "이 계좌 이체를 취소하시겠습니까?"
     },
     "text": {
+      "Visible Columns": "표시된 열",
+      "No columns selected": "선택된 열이 없습니다",
+      "Loan Fields": "대출 필드",
+      "Data Tables": "데이터 테이블",
+      "No data tables": "데이터 테이블이 없습니다",
+      "Failed to load": "로드에 실패했습니다",
+      "All Loan Products": "모든 대출상품",
+      "All Offices": "모든 사무소",
+      "No loan was found": "대출을 찾을 수 없습니다",
+      "SearchByLoan": "계좌 번호, 차용인 또는 상품으로 검색",
       "Max": "최대",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "위반 행위 없음",

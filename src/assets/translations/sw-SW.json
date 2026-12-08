@@ -1592,6 +1592,10 @@
       "Pause Timeline": "Mfuatano wa Pumziko"
     },
     "inputs": {
+      "In Arrears": "Madeni",
+      "Total Outstanding": "Jumla Iliyobaki",
+      "Total Overdue": "Jumla Iliyochelewa",
+      "Borrower": "Mkopaji",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3381,6 +3385,16 @@
       "undo_account_transfer": "Una uhakika unataka kufuta uhamisho huu wa akaunti?"
     },
     "text": {
+      "Visible Columns": "Safu Zinazoonekana",
+      "No columns selected": "Hakuna safu zilizochaguliwa",
+      "Loan Fields": "Sehemu za Mkopo",
+      "Data Tables": "Majedwali ya Data",
+      "No data tables": "Hakuna majedwali ya data yaliyopatikana",
+      "Failed to load": "Imeshindwa kupakia",
+      "All Loan Products": "Bidhaa zote za mkopo",
+      "All Offices": "Ofisi zote",
+      "No loan was found": "Hakuna mkopo uliopatikana",
+      "SearchByLoan": "Tafuta kwa nambari ya akaunti, mkopaji au bidhaa",
       "Max": "Upeo",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "Hakuna Ukiukaji Vitendo",

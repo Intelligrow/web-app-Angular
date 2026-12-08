@@ -12,6 +12,10 @@ import {
   Component,
   OnInit,
   Input,
+  Output,
+  EventEmitter,
+  DestroyRef,
+  signal,
   TemplateRef,
   ElementRef,
   ViewChild,
@@ -19,7 +23,8 @@ import {
   inject
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLinkActive } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 /** Custom Components */
 import { KeyboardShortcutsDialogComponent } from 'app/shared/keyboard-shortcuts-dialog/keyboard-shortcuts-dialog.component';
@@ -33,18 +38,19 @@ import { DocumentationLinksService } from 'app/shared/services/documentation-lin
 /** Custom Imports */
 import { frequentActivities } from './frequent-activities';
 import { SettingsService } from 'app/settings/settings.service';
-import { NgClass } from '@angular/common';
-import { MatIconButton, MatButton } from '@angular/material/button';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MatDivider } from '@angular/material/divider';
-import { MatNavList, MatListItem } from '@angular/material/list';
+import { MatNavList, MatListItem, MatListItemIcon, MatListItemTitle } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
-import { MatLine } from '@angular/material/grid-list';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 import { remittanceConfig } from '../../../remittances/remittance.config';
+import { TenantBrandingService } from 'app/login/tenant-branding.service';
+import { institutionNavigation } from './institution-navigation';
 
-import { catchError, finalize, of, take } from 'rxjs';
+import { catchError, filter, finalize, of, take } from 'rxjs';
 
 /**
  * Sidenav component.
@@ -56,15 +62,17 @@ import { catchError, finalize, of, take } from 'rxjs';
   imports: [
     ...STANDALONE_SHARED_IMPORTS,
     NgClass,
+    NgTemplateOutlet,
     MatIconButton,
     MatTooltip,
     FaIconComponent,
     MatDivider,
     MatNavList,
     MatListItem,
+    MatListItemIcon,
+    MatListItemTitle,
     RouterLinkActive,
-    MatIcon,
-    MatLine
+    MatIcon
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -77,8 +85,23 @@ export class SidenavComponent implements OnInit, AfterViewInit {
   private popoverService = inject(PopoverService);
   private documentationLinks = inject(DocumentationLinksService);
 
+  private tenantBranding = inject(TenantBrandingService);
+  private destroyRef = inject(DestroyRef);
+
   /** True if sidenav is in collapsed state. */
   @Input() sidenavCollapsed: boolean;
+  @Output() expandRequested = new EventEmitter<void>();
+
+  private readonly organizationType = this.tenantBranding.getOrganizationType(this.tenantIdentifier);
+  readonly moduleNameKey = this.tenantBranding.getFallbackBranding(this.organizationType).shortNameKey;
+  readonly sections = institutionNavigation[this.organizationType];
+  readonly expandedSection = signal<string | null>(null);
+  readonly linkMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored'
+  } as const;
   /** Tooltip position */
   tooltipPosition = 'after';
   /** Username of authenticated user. */
@@ -120,6 +143,48 @@ export class SidenavComponent implements OnInit, AfterViewInit {
     const credentials = this.authenticationService.getCredentials();
     this.username = credentials.username;
     this.setMappedAcitivites();
+
+    if (this.configurationWizardService.showSideNav || this.configurationWizardService.showSideNavChartofAccounts) {
+      this.expandedSection.set('more');
+    } else {
+      this.expandActiveSection();
+    }
+
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => this.expandActiveSection());
+  }
+
+  toggleSection(section: string): void {
+    if (this.sidenavCollapsed) {
+      this.expandedSection.set(section);
+      this.expandRequested.emit();
+      return;
+    }
+    this.expandedSection.update((expanded) => (expanded === section ? null : section));
+  }
+
+  private expandActiveSection(): void {
+    const current = this.expandedSection();
+    if (current === 'more') {
+      return;
+    }
+    // Some sections share a destination. Keep the originating section open.
+    const section =
+      this.sections.find((item) => item.id === current && this.sectionHasActiveLink(item)) ??
+      this.sections.find((item) => this.sectionHasActiveLink(item));
+    if (section) {
+      this.expandedSection.set(section.id);
+    }
+  }
+
+  private sectionHasActiveLink(section: (typeof this.sections)[number]): boolean {
+    return (
+      section.links?.some((link) => !!link.route && this.router.isActive(link.route, this.linkMatchOptions)) ?? false
+    );
   }
 
   /**
