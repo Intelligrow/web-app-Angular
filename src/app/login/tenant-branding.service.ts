@@ -7,13 +7,13 @@
  */
 
 /** Angular Imports */
-import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 /** rxjs Imports */
-import { catchError, map, Observable, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
-export type OrganizationType = 'NBFC' | 'MFI' | 'SMALL_INSTITUTION';
+export type OrganizationType = 'NBFC' | 'MFI' | 'BANK' | 'SMALL_INSTITUTION';
 
 export interface TenantFeature {
   icon: 'shield-alt' | 'users' | 'globe' | 'chart-line' | 'money-bill' | 'handshake' | 'file-alt' | 'calendar-check';
@@ -22,7 +22,7 @@ export interface TenantFeature {
 
 export interface TenantBranding {
   organizationType: OrganizationType;
-  theme: 'nbfc' | 'mfi' | 'small-institution';
+  theme: 'nbfc' | 'mfi' | 'bank' | 'small-institution';
   shortNameKey: string;
   titleKey: string;
   subtitleKey: string;
@@ -36,23 +36,26 @@ export interface TenantBranding {
   LoginToYourAccountKey?: string;
 }
 
-interface TenantConfigResponse {
-  organizationType?: string;
-  subscriptionPlan?: string;
-  branding?: {
-    logoUrl?: string;
-    logoUrlDark?: string;
-    heroImageUrl?: string;
-  };
-}
-
 @Injectable({ providedIn: 'root' })
 export class TenantBrandingService {
-  private http = inject(HttpClient);
+  getOrganizationType(tenantId: string): OrganizationType {
+    const tenant = tenantId.trim().toLowerCase();
+    const configuredType = environment.tenantOrganizationTypes
+      .split(',')
+      .map((entry: string) => entry.split(':').map((value) => value.trim()))
+      .find(
+        ([
+          id,
+          type
+        ]) => id.toLowerCase() === tenant && this.normalizeType(type)
+      )?.[1];
+
+    return this.normalizeType(configuredType ?? tenantId) ?? 'NBFC';
+  }
 
   getTenantBranding(tenantId: string): Observable<TenantBranding> {
-      return of(this.getFallbackBranding('NBFC'));
-    }
+    return of(this.getFallbackBranding(this.getOrganizationType(tenantId)));
+  }
 
   getFallbackBranding(type: OrganizationType): TenantBranding {
     const variants: Record<OrganizationType, TenantBranding> = {
@@ -73,6 +76,23 @@ export class TenantBrandingService {
           { icon: 'globe', labelKey: 'labels.login.Portfolio Monitoring' }
         ],
         loginWelcomeTextKey: 'labels.login.NBFC Welcome Text',
+        LoginToYourAccountKey: 'labels.login.LoginToYourAccount'
+      },
+      BANK: {
+        organizationType: 'BANK',
+        theme: 'bank',
+        shortNameKey: 'labels.login.Bank',
+        titleKey: 'labels.login.Banking Suite',
+        subtitleKey: 'labels.login.Bank Subtitle',
+        trustTitleKey: 'labels.login.Built for regulated lenders',
+        trustTextKey: 'labels.login.Secure compliant and scalable',
+        logoUrl: 'intelligrow-white.png',
+        heroImageUrl: 'NBFC_logo.png',
+        features: [
+          { icon: 'money-bill', labelKey: 'labels.login.Loan Origination' },
+          { icon: 'chart-line', labelKey: 'labels.menus.Savings & Deposits' }
+        ],
+        loginWelcomeTextKey: 'labels.login.Bank Welcome Text',
         LoginToYourAccountKey: 'labels.login.LoginToYourAccount'
       },
       MFI: {
@@ -118,23 +138,14 @@ export class TenantBrandingService {
     return variants[type];
   }
 
-  private mergeConfig(response: TenantConfigResponse): TenantBranding {
-    const branding = this.getFallbackBranding(this.normalizeType(response.organizationType));
-
-    return {
-      ...branding,
-      logoUrl: response.branding?.logoUrl,
-      logoUrlDark: response.branding?.logoUrlDark,
-      heroImageUrl: response.branding?.heroImageUrl || branding.heroImageUrl
-    };
-  }
-
-  private normalizeType(value?: string): OrganizationType {
+  private normalizeType(value?: string): OrganizationType | undefined {
     const normalized = (value || '').trim().toUpperCase().replace(/[ -]/g, '_');
+    if (normalized === 'NBFC') return 'NBFC';
+    if (normalized === 'BANK' || normalized === 'BANKS') return 'BANK';
     if (normalized === 'MFI' || normalized === 'MICROFINANCE') return 'MFI';
     if (normalized === 'SMALL_INSTITUTION' || normalized === 'MONEY_LENDER' || normalized === 'SMALL_MONEY_LENDER') {
       return 'SMALL_INSTITUTION';
     }
-    return 'NBFC';
+    return undefined;
   }
 }

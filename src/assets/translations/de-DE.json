@@ -1597,6 +1597,10 @@
       "Pause Timeline": "Pausen-Zeitleiste"
     },
     "inputs": {
+      "In Arrears": "Im Verzug",
+      "Total Outstanding": "Gesamter ausstehender Betrag",
+      "Total Overdue": "Gesamter überfälliger Betrag",
+      "Borrower": "Kreditnehmer",
       "Annual interest rate": "Annual interest rate",
       "Annual interest rate by loan cycle": "Annual interest rate by loan cycle",
       "Annual interest rate frequency": "Annual interest rate frequency",
@@ -3387,6 +3391,16 @@
       "undo_account_transfer": "Möchten Sie diesen Kontotransfer wirklich rückgängig machen?"
     },
     "text": {
+      "Visible Columns": "Sichtbare Spalten",
+      "No columns selected": "Keine Spalten ausgewählt",
+      "Loan Fields": "Kreditfelder",
+      "Data Tables": "Datentabellen",
+      "No data tables": "Keine Datentabellen gefunden",
+      "Failed to load": "Laden fehlgeschlagen",
+      "All Loan Products": "Alle Kreditprodukte",
+      "All Offices": "Alle Büros",
+      "No loan was found": "Es wurde kein Kredit gefunden",
+      "SearchByLoan": "Suche nach Kontonummer, Kreditnehmer oder Produkt",
       "Max": "Max",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "Keine Verstoßaktionen",

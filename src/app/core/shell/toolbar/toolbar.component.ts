@@ -53,6 +53,7 @@ import { NotificationsTrayComponent as NotificationsTrayComponent_1 } from '../.
 import { ThemeToggleComponent } from '../../../shared/theme-toggle/theme-toggle.component';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 import { DocumentationLinksService } from 'app/shared/services/documentation-links.service';
+import { reportMenuLinks } from 'app/reports/report-menu-links';
 
 /**
  * Toolbar component.
@@ -79,6 +80,8 @@ import { DocumentationLinksService } from 'app/shared/services/documentation-lin
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ToolbarComponent implements OnInit, AfterViewInit, AfterContentChecked {
+  readonly reportMenuLinks = reportMenuLinks;
+
   private breakpointObserver = inject(BreakpointObserver);
   private router = inject(Router);
   private authenticationService = inject(AuthenticationService);
@@ -105,7 +108,7 @@ export class ToolbarComponent implements OnInit, AfterViewInit, AfterContentChec
     .pipe(map((result) => result.matches));
 
   /** Sets the initial state of sidenav as collapsed. Not collapsed if false. */
-  sidenavCollapsed = true;
+  @Input() sidenavCollapsed = true;
 
   /** Instance of sidenav. */
   @Input() sidenav: MatSidenav;
@@ -137,8 +140,8 @@ export class ToolbarComponent implements OnInit, AfterViewInit, AfterContentChec
   /**
    * Toggles the current collapsed state of sidenav.
    */
-  toggleSidenavCollapse(sidenavCollapsed?: boolean) {
-    this.sidenavCollapsed = sidenavCollapsed || !this.sidenavCollapsed;
+  toggleSidenavCollapse(sidenavCollapsed = !this.sidenavCollapsed) {
+    this.sidenavCollapsed = sidenavCollapsed;
     this.collapse.emit(this.sidenavCollapsed);
   }
 
@@ -246,7 +249,7 @@ export class ToolbarComponent implements OnInit, AfterViewInit, AfterContentChec
     }
 
     if (this.configurationWizardService.showSideNav || this.configurationWizardService.showSideNavChartofAccounts) {
-      this.toggleSidenavCollapse();
+      this.toggleSidenavCollapse(false);
     }
 
     if (this.configurationWizardService.showToolbarAdmin) {

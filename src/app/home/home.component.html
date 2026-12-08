@@ -7,92 +7,132 @@
 -->
 
 <div class="home-page">
-  <div class="hero">
-    <div class="hero__ledger" aria-hidden="true"></div>
-
+  <section class="hero" [attr.data-profile]="branding.theme" aria-labelledby="home-welcome-title">
     <div class="hero__content">
-      <!-- <p class="hero__eyebrow">{{ tenant | titlecase }}</p> -->
-      <h1 class="hero__title">
-        {{ 'labels.text.Welcome' | translate }} {{ username }}
-      </h1>
-      <p class="hero__subtitle">
-        {{ 'labels.text.To' | translate }} {{ tenant | titlecase }}
-      </p>
+      <div class="hero__identity">
+        <span class="hero__profile">{{ branding.shortNameKey | translate }}</span>
+        @if (tenant !== 'default') {
+          <span class="hero__tenant">{{ tenant }}</span>
+        }
+      </div>
+      <h1 id="home-welcome-title">{{ 'labels.login.Welcome back' | translate }}, {{ username }}</h1>
+      <p>{{ branding.subtitleKey | translate }}</p>
+    </div>
+    <span class="hero__icon" aria-hidden="true">
+      <fa-icon [icon]="profileIcon"></fa-icon>
+    </span>
+  </section>
 
-      <div class="hero__search" #searchActivity>
-        <fa-icon icon="search" class="hero__search-icon"></fa-icon>
+  <mat-card class="activity-card" appearance="outlined" #searchActivity>
+    <mat-card-content>
+      <div class="activity-card__heading">
+        <span class="activity-card__icon" aria-hidden="true">
+          <fa-icon icon="search"></fa-icon>
+        </span>
+        <div>
+          <h2 id="home-search-title">{{ 'labels.heading.Search Activity' | translate }}</h2>
+          <p id="home-search-description">{{ 'labels.text.Activity Search Help' | translate }}</p>
+        </div>
+      </div>
+      <mat-form-field class="activity-card__field" appearance="outline" subscriptSizing="dynamic">
+        <fa-icon matPrefix icon="search" aria-hidden="true"></fa-icon>
         <input
-          class="hero__search-input"
+          matInput
+          type="text"
           [formControl]="searchText"
           [matAutocomplete]="activitySearch"
-          placeholder="{{ 'labels.placeholders.Search Activity' | translate }}"
+          aria-labelledby="home-search-title"
+          aria-describedby="home-search-description"
+          [placeholder]="'labels.buttons.Search' | translate"
         />
-      </div>
-
-      <mat-autocomplete #activitySearch="matAutocomplete" class="hero__autocomplete">
-        @for (activity of filteredActivities | async; track activity) {
-          <mat-option [routerLink]="activity.path">
-            <fa-icon icon="arrow-right" class="m-r-10"></fa-icon>
-            <span>{{ activity.activity }}</span>
+      </mat-form-field>
+      <mat-autocomplete #activitySearch="matAutocomplete" (optionSelected)="openActivity($event.option.value)">
+        @for (option of filteredActivities | async; track option.activity) {
+          <mat-option [value]="option.activity" [disabled]="!option.path || option.path.includes(':')">
+            {{ option.activity }}
           </mat-option>
+        } @empty {
+          <mat-option disabled>{{ 'labels.text.No data found' | translate }}</mat-option>
         }
       </mat-autocomplete>
-    </div>
-  </div>
+    </mat-card-content>
+  </mat-card>
 
   <div class="quick-actions">
-    <button
-      #buttonDashboard
-      type="button"
-      class="quick-actions__tile"
-      [routerLink]="['/dashboard']"
-    >
-      <span class="quick-actions__icon">
+    <a mat-button #buttonDashboard class="quick-actions__tile" routerLink="/dashboard">
+      <span matButtonIcon class="quick-actions__icon" aria-hidden="true">
         <fa-icon icon="tachometer-alt"></fa-icon>
       </span>
       <span class="quick-actions__label">{{ 'labels.buttons.Dashboard' | translate }}</span>
-      <fa-icon icon="arrow-right" class="quick-actions__arrow"></fa-icon>
-    </button>
+      <fa-icon
+        matButtonIcon
+        iconPositionEnd
+        icon="arrow-right"
+        class="quick-actions__arrow"
+        aria-hidden="true"
+      ></fa-icon>
+    </a>
 
-    <button type="button" class="quick-actions__tile" [routerLink]="['/reports']">
-      <span class="quick-actions__icon">
+    <a mat-button class="quick-actions__tile" routerLink="/reports">
+      <span matButtonIcon class="quick-actions__icon" aria-hidden="true">
         <fa-icon icon="chart-bar"></fa-icon>
       </span>
       <span class="quick-actions__label">{{ 'labels.menus.Reporting Dashboard' | translate }}</span>
-      <fa-icon icon="arrow-right" class="quick-actions__arrow"></fa-icon>
-    </button>
+      <fa-icon
+        matButtonIcon
+        iconPositionEnd
+        icon="arrow-right"
+        class="quick-actions__arrow"
+        aria-hidden="true"
+      ></fa-icon>
+    </a>
 
-    <button type="button" class="quick-actions__tile" [routerLink]="['/checker-inbox-and-tasks/checker-inbox']">
-      <span class="quick-actions__icon">
+    <a mat-button class="quick-actions__tile" routerLink="/checker-inbox-and-tasks/checker-inbox">
+      <span matButtonIcon class="quick-actions__icon" aria-hidden="true">
         <fa-icon icon="check"></fa-icon>
       </span>
       <span class="quick-actions__label">{{ 'labels.menus.Checker Inbox and Tasks' | translate }}</span>
-      <fa-icon icon="arrow-right" class="quick-actions__arrow"></fa-icon>
-    </button>
+      <fa-icon
+        matButtonIcon
+        iconPositionEnd
+        icon="arrow-right"
+        class="quick-actions__arrow"
+        aria-hidden="true"
+      ></fa-icon>
+    </a>
 
-    <button type="button" class="quick-actions__tile" [routerLink]="['/accounting/journal-entries/create']">
-      <span class="quick-actions__icon">
+    <a mat-button class="quick-actions__tile" routerLink="/accounting/journal-entries/create">
+      <span matButtonIcon class="quick-actions__icon" aria-hidden="true">
         <fa-icon icon="plus"></fa-icon>
       </span>
       <span class="quick-actions__label">{{ 'labels.menus.Create Journal Entry' | translate }}</span>
-      <fa-icon icon="arrow-right" class="quick-actions__arrow"></fa-icon>
-    </button>
+      <fa-icon
+        matButtonIcon
+        iconPositionEnd
+        icon="arrow-right"
+        class="quick-actions__arrow"
+        aria-hidden="true"
+      ></fa-icon>
+    </a>
 
-    <button type="button" class="quick-actions__tile" [routerLink]="['/notifications']">
-      <span class="quick-actions__icon">
+    <a mat-button class="quick-actions__tile" routerLink="/notifications">
+      <span matButtonIcon class="quick-actions__icon" aria-hidden="true">
         <fa-icon icon="bell"></fa-icon>
       </span>
       <span class="quick-actions__label">{{ 'labels.menus.Notifications' | translate }}</span>
-      <fa-icon icon="arrow-right" class="quick-actions__arrow"></fa-icon>
-    </button>
+      <fa-icon
+        matButtonIcon
+        iconPositionEnd
+        icon="arrow-right"
+        class="quick-actions__arrow"
+        aria-hidden="true"
+      ></fa-icon>
+    </a>
   </div>
 
   <div class="brand-mark">
-    <img
-      [src]="'assets/images/' + 'intelligrow-logo.png'"
-      (error)="onImageMissing($event)"
-      alt="Intelligrow"
-    />
+    <img class="brand-mark__light" src="assets/images/intelligrow-logo.png" [alt]="'APP_NAME' | translate" />
+    <img class="brand-mark__dark" src="assets/images/intelligrow-white.png" [alt]="'APP_NAME' | translate" />
   </div>
 </div>
 

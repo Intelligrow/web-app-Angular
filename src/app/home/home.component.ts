@@ -17,13 +17,12 @@ import {
   AfterViewInit,
   inject
 } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
 /** rxjs Imports */
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, startWith } from 'rxjs';
 
 /** Custom Imports. */
 import { activities } from './activities';
@@ -34,14 +33,22 @@ import { AuthenticationService } from '../core/authentication/authentication.ser
 import { PopoverService } from '../configuration-wizard/popover/popover.service';
 import { ConfigurationWizardService } from '../configuration-wizard/configuration-wizard.service';
 import { SettingsService } from 'app/settings/settings.service';
+import { OrganizationType, TenantBrandingService } from '../login/tenant-branding.service';
 
 /** Custom Components */
 import { NextStepDialogComponent } from '../configuration-wizard/next-step-dialog/next-step-dialog.component';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { MatCardHeader, MatCardTitle, MatCardImage } from '@angular/material/card';
 import { MatAutocompleteTrigger, MatAutocomplete } from '@angular/material/autocomplete';
+import { MatPrefix } from '@angular/material/form-field';
 import { AsyncPipe } from '@angular/common';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
+
+const profileIcons = {
+  NBFC: 'university',
+  BANK: 'university',
+  MFI: 'users',
+  SMALL_INSTITUTION: 'hand-holding-usd'
+} as const satisfies Record<OrganizationType, string>;
 
 /**
  * Home component.
@@ -54,82 +61,63 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
   imports: [
     ...STANDALONE_SHARED_IMPORTS,
     FaIconComponent,
-    // MatCardHeader,
-    // MatCardTitle,
     MatAutocompleteTrigger,
     MatAutocomplete,
-    // MatCardImage,
+    MatPrefix,
     AsyncPipe
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HomeComponent implements OnInit, AfterViewInit {
   private authenticationService = inject(AuthenticationService);
-  private activatedRoute = inject(ActivatedRoute);
   private router = inject(Router);
   private dialog = inject(MatDialog);
   private configurationWizardService = inject(ConfigurationWizardService);
   private popoverService = inject(PopoverService);
   private settingsService = inject(SettingsService);
+  private tenantBrandingService = inject(TenantBrandingService);
 
   /** Username of authenticated user. */
   username: string;
-  /** Tenant name */
-  tenant: string;
-  /** Activity Form. */
-  activityForm: any;
-  /** Search Text. */
-  searchText: FormControl = new FormControl();
-  /** Filtered Activities. */
-  filteredActivities: Observable<any[]>;
-  /** All User Activities. */
-  allActivities: any[] = activities;
+  readonly tenant = this.settingsService.tenantIdentifier || 'default';
+  private readonly organizationType = this.tenantBrandingService.getOrganizationType(this.tenant);
+  readonly branding = this.tenantBrandingService.getFallbackBranding(this.organizationType);
+  readonly profileIcon = profileIcons[this.organizationType];
+  readonly searchText = new FormControl('', { nonNullable: true });
+  readonly filteredActivities = this.searchText.valueChanges.pipe(
+    startWith(''),
+    map((value) => {
+      const query = value.trim().toLowerCase();
+      return activities.filter(({ activity }) => activity && activity.toLowerCase().startsWith(query));
+    })
+  );
 
   /* Reference of dashboard button */
-  @ViewChild('buttonDashboard', { static: false }) buttonDashboard: ElementRef<any>;
+  @ViewChild('buttonDashboard', { read: ElementRef }) buttonDashboard: ElementRef<HTMLAnchorElement>;
   /* Template for popover on dashboard button */
   @ViewChild('templateButtonDashboard', { static: false }) templateButtonDashboard: TemplateRef<any>;
   /* Reference of search activity */
-  @ViewChild('searchActivity', { static: false }) searchActivity: ElementRef<any>;
+  @ViewChild('searchActivity', { read: ElementRef }) searchActivity: ElementRef<HTMLElement>;
   /* Template for popover on search activity */
   @ViewChild('templateSearchActivity', { static: false }) templateSearchActivity: TemplateRef<any>;
 
-  // All dependencies are injected using inject() above. No constructor needed.
-  constructor() {}
-
   /**
    * Sets the username of the authenticated user.
-   * Set Form.
    */
   ngOnInit() {
     const credentials = this.authenticationService.getCredentials();
     this.username = credentials.username;
-    this.tenant = this.tenantIdentifier();
-    this.setFilteredActivities();
     if (!this.authenticationService.hasDialogBeenShown()) {
       this.dialog.open(WarningDialogComponent);
       this.authenticationService.showDialog();
     }
   }
 
-  /**
-   * Sets filtered activities for autocomplete.
-   */
-  setFilteredActivities() {
-    this.filteredActivities = this.searchText.valueChanges.pipe(
-      map((activity: any) => (typeof activity === 'string' ? activity : activity.activity)),
-      map((activityName: string) => (activityName ? this.filterActivity(activityName) : this.allActivities))
-    );
-  }
-
-  /**
-   * Filters activities.
-   * @param activityName Activity name to filter activity by.
-   * @returns {any} Filtered activities.
-   */
-  private filterActivity(activityName: string): any {
-    const filterValue = activityName.toLowerCase();
-    return this.allActivities.filter((activity) => activity.activity.toLowerCase().indexOf(filterValue) === 0);
+  openActivity(name: string): void {
+    const destination = activities.find(({ activity }) => activity === name)?.path;
+    if (destination) {
+      this.router.navigateByUrl(destination);
+    }
   }
 
   /**
@@ -209,21 +197,5 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     this.router.onSameUrlNavigation = 'reload';
     this.router.navigate(['/home']);
-  }
-
-  tenantIdentifier() {
-    if (!this.settingsService.tenantIdentifier || this.settingsService.tenantIdentifier === '') {
-      return 'default';
-    }
-    return this.settingsService.tenantIdentifier;
-  }
-
-  onImageMissing(event: Event): void {
-    const target = event.currentTarget;
-    if (!(target instanceof HTMLImageElement)) {
-      return;
-    }
-    target.onerror = null;
-    target.src = `assets/images/intelligrow-logo.png`;
   }
 }

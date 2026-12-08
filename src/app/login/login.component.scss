@@ -160,6 +160,19 @@
   background-position: center center;
   background-repeat: no-repeat;
   overflow-x: hidden;
+
+  &.theme-nbfc,
+  &.theme-bank {
+    --md-sys-color-primary: #1074b9;
+  }
+
+  &.theme-mfi {
+    --md-sys-color-primary: #2e7d32;
+  }
+
+  &.theme-small-institution {
+    --md-sys-color-primary: #b5651d;
+  }
 }
 
 // ===== Hero Panel (Left Side) =====
@@ -193,16 +206,15 @@
     animation: fade-in-up 0.8s ease-out;
     padding: 2rem;
     border-radius: 5%;
-
     background: linear-gradient(
       90deg,
-      rgba(0, 0, 0, 0.45) 0%,
-      rgba(0, 0, 0, 0.28) 45%,
-      rgba(0, 0, 0, 0.10) 75%,
+      rgb(0 0 0 / 45%) 0%,
+      rgb(0 0 0 / 28%) 45%,
+      rgb(0 0 0 / 10%) 75%,
       transparent 100%
     );
-
     backdrop-filter: blur(7px);
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Safari compatibility */
     -webkit-backdrop-filter: blur(20px);
   }
 
@@ -238,9 +250,8 @@
 
   .hero-features {
     display: flex;
-    flex-direction: row;
+    flex-flow: row wrap;
     gap: 2.5rem;
-    flex-wrap: wrap;
   }
 
   .feature-item {
@@ -325,19 +336,6 @@
     background: rgb(0 0 0 / 30%);
     border-radius: 16px;
     border: 1px solid rgb(255 255 255 / 15%);
-  }
-
-  &.theme-nbfc {
-    --md-sys-color-primary: #1074b9;
-    --brand-highlight: #b4d575;
-  }
-  &.theme-mfi {
-    --md-sys-color-primary: #2e7d32;
-    --brand-highlight: #a5d6a7;
-  }
-  &.theme-small-institution {
-    --md-sys-color-primary: #b5651d;
-    --brand-highlight: #ffb74d;
   }
 }
 
@@ -490,7 +488,7 @@
   background: var(--md-sys-color-surface-container-low, #fff);
   border-radius: 20px;
   padding: 2rem;
-   box-shadow:
+  box-shadow:
     0 4px 24px rgb(0 0 0 / 15%),
     0 12px 48px rgb(0 0 0 / 20%);
   display: flex;

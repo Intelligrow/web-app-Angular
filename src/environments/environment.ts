@@ -29,6 +29,8 @@ export const environment = {
   fineractPlatformTenantId: autoDetectedTenantId || loadedEnv.fineractPlatformTenantId || 'default',
   fineractPlatformTenantIds: loadedEnv.fineractPlatformTenantIds || autoDetectedTenantId || 'default',
   autoDetectedTenantId,
+  tenantOrganizationTypes:
+    typeof loadedEnv.tenantOrganizationTypes === 'string' ? loadedEnv.tenantOrganizationTypes : '',
   // For connecting to others servers running elsewhere update the base API URL
   baseApiUrls: loadedEnv.fineractApiUrls || 'https://localhost:8443,' + window.location.origin,
   // For connecting to server running elsewhere set the base API URL

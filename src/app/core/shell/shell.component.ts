@@ -74,8 +74,8 @@ export class ShellComponent implements OnInit, AfterViewInit {
   isHandset$: Observable<boolean> = this.breakpointObserver
     .observe(Breakpoints.Handset)
     .pipe(map((result) => result.matches));
-  /** Sets the initial state of sidenav as collapsed. Not collapsed if false. */
-  sidenavCollapsed = true;
+  /** Whether the desktop sidenav is in icon-only mode. */
+  sidenavCollapsed = false;
   /** Progress bar mode. */
   progressBarMode: string;
 
