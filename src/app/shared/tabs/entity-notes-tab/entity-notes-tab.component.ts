@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, ViewChild, inject } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ClientsService } from 'app/clients/clients.service';
@@ -41,6 +41,7 @@ export class EntityNotesTabComponent implements OnInit {
   private groupsService = inject(GroupsService);
   private dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
 
   @ViewChild('formRef', { static: true }) formRef: any;
 
@@ -69,6 +70,7 @@ export class EntityNotesTabComponent implements OnInit {
   addNote() {
     this.callbackAdd(this.noteForm.value);
     this.formRef.resetForm();
+    this.cdr.markForCheck();
   }
 
   editNote(noteId: string, noteContent: string, index: number) {
@@ -91,8 +93,9 @@ export class EntityNotesTabComponent implements OnInit {
       }
     });
     editNoteDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data && response.data.value.note !== noteContent) {
+      if (response?.data && response.data.value.note !== noteContent) {
         this.callbackEdit(noteId, response.data.value, index);
+        this.cdr.markForCheck();
       }
     });
   }
@@ -103,8 +106,9 @@ export class EntityNotesTabComponent implements OnInit {
       data: { deleteContext: `${noteLabel}: ${this.entityNotes[index].note}` }
     });
     deleteNoteDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
+      if (response?.delete) {
         this.callbackDelete(noteId, index);
+        this.cdr.markForCheck();
       }
     });
   }

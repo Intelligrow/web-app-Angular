@@ -64,7 +64,8 @@
               </span>
             }
             <span class="account-overview">
-              {{ 'labels.text.' + entityType | translate }} {{ 'labels.inputs.name' | translate }}:
+              {{ 'labels.text.' + (savingsAccountData.clientName ? 'Client' : entityType) | translate }}
+              {{ 'labels.inputs.name' | translate }}:
               {{ savingsAccountData.clientName || savingsAccountData.groupName }}
               @if (savingsAccountData.clientAccountNo) {
                 <span class="m-l-10">
