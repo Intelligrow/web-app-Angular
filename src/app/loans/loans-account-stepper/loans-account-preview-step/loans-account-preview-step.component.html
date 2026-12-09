@@ -12,7 +12,12 @@
   <div class="flex-fill">
     <span class="flex-30">{{ 'labels.inputs.Client' | translate }}:</span>
     <span class="flex-70">
-      {{ loansAccountProductTemplate.clientName || loansAccountProductTemplate.client.displayName }}
+      {{
+        loansAccountProductTemplate?.clientName ||
+          loansAccountProductTemplate?.client?.displayName ||
+          loansAccountProductTemplate?.groupName ||
+          loansAccountProductTemplate?.group?.name
+      }}
     </span>
   </div>
 
