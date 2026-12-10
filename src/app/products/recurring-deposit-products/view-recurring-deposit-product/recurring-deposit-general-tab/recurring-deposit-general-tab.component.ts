@@ -6,8 +6,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ProductsService } from '../../../products.service';
 import { trigger, state, transition, animate, style } from '@angular/animations';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MatDivider } from '@angular/material/divider';
@@ -66,6 +67,8 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 })
 export class RecurringDepositGeneralTabComponent {
   private route = inject(ActivatedRoute);
+  private productsService = inject(ProductsService);
+  private cdr = inject(ChangeDetectorRef);
 
   recurringDepositProduct: any;
   recurringDepositProductTemplate: any;
@@ -101,10 +104,18 @@ export class RecurringDepositGeneralTabComponent {
     'incomeAccountId'
   ];
 
-  constructor() {
-    this.route.data.subscribe((data: { recurringDepositProduct: any; recurringDepositProductsTemplate: any }) => {
+ constructor() {
+    this.route.data.subscribe((data: any) => {
       this.recurringDepositProduct = data.recurringDepositProduct;
-      this.recurringDepositProductTemplate = data.recurringDepositProductsTemplate;
+      this.recurringDepositProductTemplate =
+        data.recurringDepositProductsTemplate || data.recurringDepositProductTemplate || data.recurringDepositProduct;
+
+      if (!this.recurringDepositProductTemplate?.chartTemplate) {
+        this.productsService.getRecurringDepositProductsTemplate().subscribe((template: any) => {
+          this.recurringDepositProductTemplate = template;
+          this.cdr.markForCheck();
+        });
+      }
     });
   }
 }

@@ -16,6 +16,7 @@ import {
   ReactiveFormsModule
 } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
+import { DataReloadService } from 'app/core/services/data-reload.service';
 
 /** Custom Services */
 import { CentersService } from '../centers.service';
@@ -42,6 +43,7 @@ export class EditCenterComponent implements OnInit {
   private centersService = inject(CentersService);
   private settingsService = inject(SettingsService);
   private dateUtils = inject(Dates);
+  private dataReloadService = inject(DataReloadService);
 
   /** Center Data */
   centerData: any;
@@ -121,11 +123,11 @@ export class EditCenterComponent implements OnInit {
     }
     const data = {
       ...editCenterFormData,
-      name: this.centerData.name,
       dateFormat,
       locale
     };
     this.centersService.executeEditCenter(this.centerData.id, data).subscribe(() => {
+      this.dataReloadService.triggerReload(`center-${this.centerData.id}`);
       this.router.navigate(['../general'], { relativeTo: this.route });
     });
   }

@@ -1,0 +1,81 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.loan-information-table {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.loan-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(180px, 2fr) minmax(120px, 1fr) minmax(180px, 2fr);
+  align-items: center;
+  min-height: 36px;
+  column-gap: 16px;
+}
+
+.loan-summary-grid.currency-row {
+  grid-template-columns: minmax(120px, 1fr) minmax(180px, 5fr);
+}
+
+.loan-information-table tr:nth-child(even) .mat-mdc-cell {
+  background-color: var(--mat-sys-surface-container-low, #f5f5f5);
+}
+
+.loan-information-table .mat-mdc-cell {
+  padding: 8px 12px;
+}
+
+.transfer-form {
+  padding-top: 16px;
+}
+
+.transfer-form-row,
+.transfer-form-actions {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 370px);
+  column-gap: 16px;
+  align-items: start;
+}
+
+.transfer-form-row {
+  margin-bottom: 8px;
+}
+
+.transfer-field-label {
+  padding-top: 16px;
+  text-align: right;
+}
+
+.transfer-form-row mat-form-field {
+  width: 370px;
+  max-width: 100%;
+}
+
+.transfer-form-actions {
+  padding: 0;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .loan-summary-grid,
+  .loan-summary-grid.currency-row {
+    grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+    row-gap: 8px;
+  }
+
+  .transfer-form-row,
+  .transfer-form-actions {
+    grid-template-columns: minmax(112px, 38%) minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .transfer-form-row mat-form-field {
+    width: 100%;
+  }
+}

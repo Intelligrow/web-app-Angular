@@ -58,8 +58,20 @@ export class ViewAccountTransferComponent {
     return `/#/clients/${toClient.id}`;
   }
 
-  transferToAccount(toClient: any, toAccount: any): string {
-    return `/#/clients/${toClient.id}/savings-accounts/${toAccount.id}`;
+  transferToAccount(toClient: any, toAccount: any, accountType: any): string {
+    if (!toClient?.id || !toAccount?.id) {
+      return '#';
+    }
+    switch (accountType?.code) {
+      case 'accountType.savings':
+        return `/#/clients/${toClient.id}/savings-accounts/${toAccount.id}`;
+
+      case 'accountType.loan':
+        return `/#/clients/${toClient.id}/loans-accounts/${toAccount.id}`;
+
+      default:
+        return '#';
+    }
   }
 
   goBack(): void {

@@ -55,6 +55,7 @@ const routes: Routes = [
         {
           path: ':centerId',
           data: { title: 'Centers View', routeParamBreadcrumb: 'centerId' },
+          runGuardsAndResolvers: 'always',
           resolve: {
             centerViewData: CenterViewResolver
           },
