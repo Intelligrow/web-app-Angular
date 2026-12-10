@@ -187,16 +187,79 @@ export class CreateGsimAccountComponent {
   /**
    * Creates a new GSIM account.
    */
+  /**
+   * Creates a new GSIM account and redirects using its zero-padded GSIM account number.
+   */
   submit() {
     const data = this.buildRequestData();
     const gsimData = {
       clientArray: data
     };
     this.savingsService.createGsimAcccount(gsimData).subscribe((response: any) => {
+      const id = response?.resourceId ?? response?.savingsId;
+      const directAccountNo = response?.accountNo || response?.savingsAccountNumber || response?.gsimAccountNumber;
+
+      if (directAccountNo) {
+        this.router.navigate(
+          [
+            '../',
+            directAccountNo
+          ],
+          { relativeTo: this.route }
+        );
+        return;
+      }
+
+      const paddedFallback = id != null ? String(id).padStart(9, '0') : '';
+      const groupId = this.savingsAccountTemplate?.groupId || this.route.parent?.parent?.snapshot?.params?.['groupId'];
+
+      const serviceAny = this.savingsService as any;
+      const getGroupGsims =
+        serviceAny.getGSIMAccounts || serviceAny.getGroupGsimAccounts || serviceAny.getGSIMAccountList;
+
+      if (groupId && typeof getGroupGsims === 'function') {
+        getGroupGsims.call(this.savingsService, groupId).subscribe({
+          next: (gsims: any) => {
+            const list = Array.isArray(gsims) ? gsims : gsims?.content || gsims?.gsimAccounts || [];
+
+            const match =
+              list.find(
+                (item: any) =>
+                  item?.id === id ||
+                  item?.gsimId === id ||
+                  item?.parentGSIMAccountNo === paddedFallback ||
+                  item?.accountNo === paddedFallback ||
+                  item?.childGSIMAccounts?.some((child: any) => child?.id === id || child?.savingsId === id)
+              ) || list[list.length - 1];
+
+            const target =
+              match?.accountNo || match?.parentGSIMAccountNo || match?.gsimAccountNumber || paddedFallback || id;
+
+            this.router.navigate(
+              [
+                '../',
+                target
+              ],
+              { relativeTo: this.route }
+            );
+          },
+          error: () => {
+            this.router.navigate(
+              [
+                '../',
+                paddedFallback || id
+              ],
+              { relativeTo: this.route }
+            );
+          }
+        });
+        return;
+      }
+
       this.router.navigate(
         [
           '../',
-          response.resourceId
+          paddedFallback || id
         ],
         { relativeTo: this.route }
       );

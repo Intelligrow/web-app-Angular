@@ -10,7 +10,7 @@
   <mat-card>
     <form [formGroup]="activateGroupForm" (ngSubmit)="submit()">
       <mat-card-content>
-        <mat-form-field class="flex-fill" (click)="activationDatePicker.open()">
+        <mat-form-field class="flex-fill" style="width: 100%" (click)="activationDatePicker.open()">
           <mat-label>{{ 'labels.inputs.Activated On Date' | translate }}</mat-label>
           <input
             matInput
