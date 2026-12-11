@@ -46,7 +46,7 @@ const activities: any[] = [
   { activity: 'jobs', path: '/system/manage-jobs' },
   { activity: 'codes', path: '/system/codes' },
   { activity: 'reports', path: '/reports' },
-  { activity: 'create report', path: '/reports/create' },
+  { activity: 'create report', path: '/system/reports/create' },
   { activity: 'holidays', path: '/organization/holidays' },
   { activity: 'create holiday', path: '/organization/holidays/create' },
   { activity: 'add member', path: '/clients/:clientId/family-members/add' },
