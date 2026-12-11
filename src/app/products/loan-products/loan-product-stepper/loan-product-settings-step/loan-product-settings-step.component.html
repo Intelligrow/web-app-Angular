@@ -6,6 +6,28 @@
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 -->
 
+@let compoundingEnabled = loanProductSettingsForm.value.interestRecalculationCompoundingMethod !== 0;
+@let compFreqType = loanProductSettingsForm.value.recalculationCompoundingFrequencyType;
+@let compNthDay = loanProductSettingsForm.value.recalculationCompoundingFrequencyNthDayType;
+
+@let showCompInterval = compoundingEnabled && compFreqType !== 1;
+@let showCompNthDay = compoundingEnabled && compFreqType === 4;
+@let showCompDayOfWeek = compoundingEnabled && ((compFreqType === 4 && compNthDay !== -2) || compFreqType === 3);
+@let showCompOnDay = compoundingEnabled && compFreqType === 4 && compNthDay === -2;
+
+@let isDefaultUnselected = !compoundingEnabled || (compFreqType === 1 && !showCompInterval);
+@let isDailyMode = compoundingEnabled && compFreqType === 2;
+@let isWeeklyMode = compoundingEnabled && compFreqType === 3;
+@let isMonthlyMode = compoundingEnabled && compFreqType === 4;
+
+@let restFreqType = loanProductSettingsForm.value.recalculationRestFrequencyType;
+@let restNthDay = loanProductSettingsForm.value.recalculationRestFrequencyNthDayType;
+@let showRestInterval = restFreqType !== 1;
+@let showRestNthDay = restFreqType === 4;
+@let showRestDayOfWeek = (restFreqType === 4 && restNthDay !== -2) || restFreqType === 3;
+@let showRestOnDay = restFreqType === 4 && restNthDay === -2;
+@let hasRestSubFields = showRestInterval || showRestNthDay || showRestDayOfWeek || showRestOnDay;
+
 <form [formGroup]="loanProductSettingsForm">
   <div class="layout-row-wrap gap-2percent responsive-column align-start-center">
     @if (loanProductService.isWorkingCapital) {
@@ -681,35 +703,71 @@
             </mat-error>
           </mat-form-field>
           <span class="flex-48 hide-lt-md"></span>
-          <div class="flex-fill layout-row-wrap gap-2percent layout-lt-md-column">
-            @if (
-              loanProductSettingsForm.value.interestRecalculationCompoundingMethod !== 0 &&
-              loanProductSettingsForm.value.recalculationCompoundingFrequencyType !== 1
-            ) {
-              <mat-form-field class="flex-48">
-                <mat-label>{{ 'labels.inputs.Frequency Interval for compounding' | translate }}</mat-label>
-                <input type="number" matInput formControlName="recalculationCompoundingFrequencyInterval" required />
-                <mat-error>
-                  {{ 'labels.inputs.Frequency Interval for compounding' | translate }}
-                  {{ 'labels.commons.is' | translate }}
-                  <strong>{{ 'labels.commons.required' | translate }}</strong>
-                </mat-error>
-              </mat-form-field>
-            }
-            @if (loanProductSettingsForm.value.recalculationRestFrequencyType !== 1) {
-              <mat-form-field class="flex-48">
-                <mat-label>{{ 'labels.inputs.Frequency Interval for recalculation' | translate }}</mat-label>
-                <input type="number" matInput formControlName="recalculationRestFrequencyInterval" required />
-                <mat-error>
-                  {{ 'labels.inputs.Frequency Interval for recalculation' | translate }}
-                  {{ 'labels.commons.is' | translate }} <strong>{{ 'labels.commons.required' | translate }}</strong>
-                </mat-error>
-              </mat-form-field>
-            }
-          </div>
-          @if (loanProductSettingsForm.value.interestRecalculationCompoundingMethod !== 0) {
-            <div class="flex-fill layout-row-wrap gap-2percent responsive-column">
-              <mat-form-field class="flex-31">
+
+          <div class="flex-fill layout-row-wrap gap-2percent responsive-column align-start">
+            @let weeklyCompWithRestSubFields = isWeeklyMode && hasRestSubFields;
+            @let weeklyCompSameRestThreeColMode = isWeeklyMode && !hasRestSubFields && restFreqType === 1;
+            @let dailyCompWeeklyRestMode = isDailyMode && restFreqType === 3;
+            @let dailyCompMonthlyRestFourColMode = isDailyMode && restFreqType === 4;
+            @let dailyCompDailyRestFourColMode =
+              isDailyMode && restFreqType === 2 && !showRestNthDay && !showRestDayOfWeek && !showRestOnDay;
+            @let dailyCompSameRestThreeColMode = isDailyMode && restFreqType === 1 && !hasRestSubFields;
+            @let sameCompDailyRestThreeColMode =
+              compoundingEnabled &&
+              compFreqType === 1 &&
+              !showCompInterval &&
+              restFreqType === 2 &&
+              !showRestNthDay &&
+              !showRestDayOfWeek &&
+              !showRestOnDay;
+            @let sameCompMonthlyFourColMode =
+              compoundingEnabled && compFreqType === 1 && !showCompInterval && restFreqType === 4 && !restOnDayMode;
+            @let sameCompWeeklyThreeColMode =
+              compoundingEnabled && compFreqType === 1 && !showCompInterval && restFreqType === 3;
+            @let sameAsRepaymentWeeklyMode =
+              !sameCompWeeklyThreeColMode && compoundingEnabled && compFreqType === 1 && restFreqType === 3;
+            @let dailyRestTwoColMode =
+              !dailyCompDailyRestFourColMode &&
+              !sameCompDailyRestThreeColMode &&
+              restFreqType === 2 &&
+              !showRestNthDay &&
+              !showRestDayOfWeek &&
+              !showRestOnDay;
+            @let restOnDayMode = restFreqType === 4 && restNthDay === -2;
+            @let restSubTwoColMode = sameAsRepaymentWeeklyMode || dailyRestTwoColMode;
+            @let sameAsRepaymentMonthlyNthMode =
+              !sameCompMonthlyFourColMode &&
+              compoundingEnabled &&
+              compFreqType === 1 &&
+              restFreqType === 4 &&
+              !restOnDayMode;
+            @let restIsThreeCol =
+              !restSubTwoColMode && !sameAsRepaymentMonthlyNthMode && (restFreqType === 3 || restOnDayMode);
+
+            @let compTwoColMode =
+              !isDefaultUnselected &&
+              (dailyCompWeeklyRestMode || dailyCompDailyRestFourColMode || dailyCompMonthlyRestFourColMode);
+            @let compThreeColMode =
+              weeklyCompWithRestSubFields || weeklyCompSameRestThreeColMode || dailyCompSameRestThreeColMode;
+
+            @if (compoundingEnabled) {
+              <!-- Compounding Frequency Dropdown -->
+              <mat-form-field
+                class="flex-none"
+                [class.flex-48]="
+                  (isDefaultUnselected && !sameCompDailyRestThreeColMode) ||
+                  (!dailyCompDailyRestFourColMode && compTwoColMode)
+                "
+                [class.flex-31]="
+                  sameCompDailyRestThreeColMode || (!isDefaultUnselected && !compTwoColMode && compThreeColMode)
+                "
+                [class.flex-23]="
+                  !sameCompDailyRestThreeColMode &&
+                  !isDefaultUnselected &&
+                  ((!compTwoColMode && !compThreeColMode) || dailyCompDailyRestFourColMode)
+                "
+                style="height: auto; align-self: flex-start; min-width: 0"
+              >
                 <mat-label>{{ 'labels.inputs.Frequency for compounding' | translate }}</mat-label>
                 <mat-select formControlName="recalculationCompoundingFrequencyType" required>
                   @for (
@@ -722,135 +780,259 @@
                   }
                 </mat-select>
               </mat-form-field>
-              @if (loanProductSettingsForm.value.recalculationCompoundingFrequencyType === 4) {
-                <div class="flex-31 layout-row layout-lt-md-column">
-                  <mat-form-field class="flex-fill">
-                    <mat-select formControlName="recalculationCompoundingFrequencyNthDayType">
-                      @for (
-                        interestRecalculationNthDayType of interestRecalculationNthDayTypeData;
-                        track interestRecalculationNthDayType
-                      ) {
-                        <mat-option [value]="interestRecalculationNthDayType.id">
-                          {{ interestRecalculationNthDayType.value | translateKey: 'catalogs' }}
-                        </mat-option>
-                      }
-                    </mat-select>
-                  </mat-form-field>
-                </div>
+
+              <!-- Compounding Interval -->
+              @if (showCompInterval) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-48]="!dailyCompDailyRestFourColMode && compTwoColMode"
+                  [class.flex-31]="!compTwoColMode && compThreeColMode"
+                  [class.flex-23]="(!compTwoColMode && !compThreeColMode) || dailyCompDailyRestFourColMode"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-label>{{ 'labels.inputs.Frequency Interval for compounding' | translate }}</mat-label>
+                  <input type="number" matInput formControlName="recalculationCompoundingFrequencyInterval" required />
+                  <mat-error>
+                    {{ 'labels.inputs.Frequency Interval for compounding' | translate }}
+                    {{ 'labels.commons.is' | translate }}
+                    <strong>{{ 'labels.commons.required' | translate }}</strong>
+                  </mat-error>
+                </mat-form-field>
               }
-              @if (
-                (loanProductSettingsForm.value.recalculationCompoundingFrequencyType === 4 &&
-                  loanProductSettingsForm.value.recalculationCompoundingFrequencyNthDayType !== -2) ||
-                loanProductSettingsForm.value.recalculationCompoundingFrequencyType === 3
-              ) {
-                <div class="flex-31 layout-row layout-lt-md-column">
-                  <mat-form-field class="flex-fill">
-                    <mat-select formControlName="recalculationCompoundingFrequencyDayOfWeekType">
-                      @for (
-                        interestRecalculationDayOfWeekType of interestRecalculationDayOfWeekTypeData;
-                        track interestRecalculationDayOfWeekType
-                      ) {
-                        <mat-option [value]="interestRecalculationDayOfWeekType.id">
-                          {{ interestRecalculationDayOfWeekType.value | translateKey: 'catalogs' }}
-                        </mat-option>
-                      }
-                    </mat-select>
-                  </mat-form-field>
-                </div>
+
+              <!-- Compounding Nth Day -->
+              @if (showCompNthDay) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-31]="compThreeColMode"
+                  [class.flex-23]="!compThreeColMode"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-select formControlName="recalculationCompoundingFrequencyNthDayType">
+                    @for (
+                      interestRecalculationNthDayType of interestRecalculationNthDayTypeData;
+                      track interestRecalculationNthDayType
+                    ) {
+                      <mat-option [value]="interestRecalculationNthDayType.id">
+                        {{ interestRecalculationNthDayType.value | translateKey: 'catalogs' }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
               }
-              @if (
-                loanProductSettingsForm.value.recalculationCompoundingFrequencyType === 4 &&
-                loanProductSettingsForm.value.recalculationCompoundingFrequencyNthDayType === -2
-              ) {
-                <div class="flex-31 layout-row layout-lt-md-column">
-                  <mat-form-field class="flex-fill">
-                    <mat-select formControlName="recalculationCompoundingFrequencyOnDayType">
-                      @for (
-                        interestRecalculationOnDayType of interestRecalculationOnDayTypeData;
-                        track interestRecalculationOnDayType
-                      ) {
-                        <mat-option [value]="interestRecalculationOnDayType">
-                          {{ interestRecalculationOnDayType }}
-                        </mat-option>
-                      }
-                    </mat-select>
-                  </mat-form-field>
-                </div>
+
+              <!-- Compounding Day of Week -->
+              @if (showCompDayOfWeek) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-31]="compThreeColMode"
+                  [class.flex-23]="!compThreeColMode"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-select formControlName="recalculationCompoundingFrequencyDayOfWeekType">
+                    @for (
+                      interestRecalculationDayOfWeekType of interestRecalculationDayOfWeekTypeData;
+                      track interestRecalculationDayOfWeekType
+                    ) {
+                      <mat-option [value]="interestRecalculationDayOfWeekType.id">
+                        {{ interestRecalculationDayOfWeekType.value | translateKey: 'catalogs' }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
               }
-            </div>
-          }
-          <mat-form-field class="flex-31">
-            <mat-label>{{ 'labels.inputs.Frequency for recalculate Outstanding Principal' | translate }}</mat-label>
-            <mat-select formControlName="recalculationRestFrequencyType" required>
-              @for (
-                interestRecalculationFrequencyType of interestRecalculationFrequencyTypeData;
-                track interestRecalculationFrequencyType
-              ) {
-                <mat-option [value]="interestRecalculationFrequencyType.id">
-                  {{ interestRecalculationFrequencyType.value | translateKey: 'catalogs' }}
-                </mat-option>
+
+              <!-- Compounding On Day -->
+              @if (showCompOnDay) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-31]="compThreeColMode"
+                  [class.flex-23]="!compThreeColMode"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-select formControlName="recalculationCompoundingFrequencyOnDayType">
+                    @for (
+                      interestRecalculationOnDayType of interestRecalculationOnDayTypeData;
+                      track interestRecalculationOnDayType
+                    ) {
+                      <mat-option [value]="interestRecalculationOnDayType">
+                        {{ interestRecalculationOnDayType }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
               }
-            </mat-select>
-            <mat-error>
-              {{ 'labels.inputs.Frequency for recalculate Outstanding Principal' | translate }}
-              {{ 'labels.commons.is' | translate }} <strong>{{ 'labels.commons.required' | translate }}</strong>
-            </mat-error>
-          </mat-form-field>
-          @if (loanProductSettingsForm.value.recalculationRestFrequencyType === 4) {
-            <div class="flex-31 layout-row layout-lt-md-column">
-              <mat-form-field class="flex-fill">
-                <mat-select formControlName="recalculationRestFrequencyNthDayType">
-                  @for (
-                    interestRecalculationNthDayType of interestRecalculationNthDayTypeData;
-                    track interestRecalculationNthDayType
-                  ) {
-                    <mat-option [value]="interestRecalculationNthDayType.id">
-                      {{ interestRecalculationNthDayType.value | translateKey: 'catalogs' }}
-                    </mat-option>
-                  }
-                </mat-select>
-              </mat-form-field>
-            </div>
-          }
-          @if (
-            (loanProductSettingsForm.value.recalculationRestFrequencyType === 4 &&
-              loanProductSettingsForm.value.recalculationRestFrequencyNthDayType !== -2) ||
-            loanProductSettingsForm.value.recalculationRestFrequencyType === 3
-          ) {
-            <div class="flex-31 layout-row layout-lt-md-column">
-              <mat-form-field class="flex-fill">
-                <mat-select formControlName="recalculationRestFrequencyDayOfWeekType">
-                  @for (
-                    interestRecalculationDayOfWeekType of interestRecalculationDayOfWeekTypeData;
-                    track interestRecalculationDayOfWeekType
-                  ) {
-                    <mat-option [value]="interestRecalculationDayOfWeekType.id">
-                      {{ interestRecalculationDayOfWeekType.value | translateKey: 'catalogs' }}
-                    </mat-option>
-                  }
-                </mat-select>
-              </mat-form-field>
-            </div>
-          }
-          @if (
-            loanProductSettingsForm.value.recalculationRestFrequencyType === 4 &&
-            loanProductSettingsForm.value.recalculationRestFrequencyNthDayType === -2
-          ) {
-            <div class="flex-31 layout-row layout-lt-md-column">
-              <mat-form-field class="flex-fill">
-                <mat-select formControlName="recalculationRestFrequencyOnDayType">
-                  @for (
-                    interestRecalculationOnDayType of interestRecalculationOnDayTypeData;
-                    track interestRecalculationOnDayType
-                  ) {
-                    <mat-option [value]="interestRecalculationOnDayType">
-                      {{ interestRecalculationOnDayType }}
-                    </mat-option>
-                  }
-                </mat-select>
-              </mat-form-field>
-            </div>
-          }
+            }
+
+            @if (
+              weeklyCompWithRestSubFields ||
+              weeklyCompSameRestThreeColMode ||
+              dailyCompMonthlyRestFourColMode ||
+              sameCompMonthlyFourColMode ||
+              sameCompWeeklyThreeColMode ||
+              (!dailyCompDailyRestFourColMode && compTwoColMode)
+            ) {
+              <span class="flex-98" style="height: 0"></span>
+            }
+
+            @let restOnDaySelected = restFreqType === 4 && restNthDay === -2;
+            @let restFourColMode =
+              restOnDaySelected ||
+              dailyCompDailyRestFourColMode ||
+              dailyCompMonthlyRestFourColMode ||
+              sameCompMonthlyFourColMode;
+
+            @let restMainUse48 =
+              !restFourColMode &&
+              !dailyCompSameRestThreeColMode &&
+              !sameCompDailyRestThreeColMode &&
+              !sameCompWeeklyThreeColMode &&
+              (((isDefaultUnselected || isDailyMode || isMonthlyMode || weeklyCompSameRestThreeColMode) &&
+                restFreqType === 1 &&
+                !hasRestSubFields) ||
+                (!compoundingEnabled && restFreqType === 2) ||
+                sameAsRepaymentWeeklyMode ||
+                dailyRestTwoColMode);
+
+            <mat-form-field
+              class="flex-none"
+              [class.flex-48]="restMainUse48"
+              [class.flex-31]="
+                !restFourColMode &&
+                !restMainUse48 &&
+                (restIsThreeCol ||
+                  dailyCompWeeklyRestMode ||
+                  dailyCompSameRestThreeColMode ||
+                  sameCompDailyRestThreeColMode ||
+                  sameCompWeeklyThreeColMode)
+              "
+              [class.flex-23]="
+                restFourColMode ||
+                (!restMainUse48 &&
+                  !restIsThreeCol &&
+                  !dailyCompWeeklyRestMode &&
+                  !dailyCompSameRestThreeColMode &&
+                  !sameCompDailyRestThreeColMode &&
+                  !sameCompWeeklyThreeColMode)
+              "
+              style="height: auto; align-self: flex-start; min-width: 0"
+            >
+              <mat-label>{{ 'labels.inputs.Frequency for recalculate Outstanding Principal' | translate }}</mat-label>
+              <mat-select formControlName="recalculationRestFrequencyType" required>
+                @for (
+                  interestRecalculationFrequencyType of interestRecalculationFrequencyTypeData;
+                  track interestRecalculationFrequencyType
+                ) {
+                  <mat-option [value]="interestRecalculationFrequencyType.id">
+                    {{ interestRecalculationFrequencyType.value | translateKey: 'catalogs' }}
+                  </mat-option>
+                }
+              </mat-select>
+              <mat-error>
+                {{ 'labels.inputs.Frequency for recalculate Outstanding Principal' | translate }}
+                {{ 'labels.commons.is' | translate }} <strong>{{ 'labels.commons.required' | translate }}</strong>
+              </mat-error>
+            </mat-form-field>
+
+            @let restSubUse48 =
+              !restFourColMode &&
+              !sameCompDailyRestThreeColMode &&
+              !sameCompWeeklyThreeColMode &&
+              ((!compoundingEnabled && restFreqType === 2) || restSubTwoColMode);
+            @let restSubThreeColMode =
+              !restFourColMode &&
+              !restSubUse48 &&
+              (restIsThreeCol ||
+                dailyCompWeeklyRestMode ||
+                sameCompDailyRestThreeColMode ||
+                sameCompWeeklyThreeColMode);
+            @let restDayTwoColMode = !restFourColMode && (restSubTwoColMode || sameAsRepaymentMonthlyNthMode);
+            @let restDayThreeColMode =
+              !restFourColMode && !restDayTwoColMode && (restIsThreeCol || dailyCompWeeklyRestMode);
+
+            @if (hasRestSubFields) {
+              @if (showRestInterval) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-48]="restSubUse48"
+                  [class.flex-31]="restSubThreeColMode"
+                  [class.flex-23]="!restSubUse48 && !restSubThreeColMode"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-label>{{ 'labels.inputs.Frequency Interval for recalculation' | translate }}</mat-label>
+                  <input type="number" matInput formControlName="recalculationRestFrequencyInterval" required />
+                  <mat-error>
+                    {{ 'labels.inputs.Frequency Interval for recalculation' | translate }}
+                    {{ 'labels.commons.is' | translate }} <strong>{{ 'labels.commons.required' | translate }}</strong>
+                  </mat-error>
+                </mat-form-field>
+              }
+
+              @if (showRestNthDay) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-48]="restDayTwoColMode"
+                  [class.flex-31]="!restFourColMode && !restDayTwoColMode && restIsThreeCol"
+                  [class.flex-23]="restFourColMode || (!restDayTwoColMode && !restIsThreeCol)"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-select formControlName="recalculationRestFrequencyNthDayType">
+                    @for (
+                      interestRecalculationNthDayType of interestRecalculationNthDayTypeData;
+                      track interestRecalculationNthDayType
+                    ) {
+                      <mat-option [value]="interestRecalculationNthDayType.id">
+                        {{ interestRecalculationNthDayType.value | translateKey: 'catalogs' }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+
+              @if (showRestDayOfWeek) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-48]="restDayTwoColMode"
+                  [class.flex-31]="restDayThreeColMode"
+                  [class.flex-23]="!restDayTwoColMode && !restDayThreeColMode"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-select formControlName="recalculationRestFrequencyDayOfWeekType">
+                    @for (
+                      interestRecalculationDayOfWeekType of interestRecalculationDayOfWeekTypeData;
+                      track interestRecalculationDayOfWeekType
+                    ) {
+                      <mat-option [value]="interestRecalculationDayOfWeekType.id">
+                        {{ interestRecalculationDayOfWeekType.value | translateKey: 'catalogs' }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+
+              @if (showRestOnDay) {
+                <mat-form-field
+                  class="flex-none"
+                  [class.flex-48]="restDayTwoColMode"
+                  [class.flex-31]="!restFourColMode && !restDayTwoColMode && restIsThreeCol"
+                  [class.flex-23]="restFourColMode || (!restDayTwoColMode && !restIsThreeCol)"
+                  style="height: auto; align-self: flex-start; min-width: 0"
+                >
+                  <mat-select formControlName="recalculationRestFrequencyOnDayType">
+                    @for (
+                      interestRecalculationOnDayType of interestRecalculationOnDayTypeData;
+                      track interestRecalculationOnDayType
+                    ) {
+                      <mat-option [value]="interestRecalculationOnDayType">
+                        {{ interestRecalculationOnDayType }}
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+            }
+          </div>
+
           <mat-checkbox
             class="flex-98 margin-v"
             labelPosition="before"
