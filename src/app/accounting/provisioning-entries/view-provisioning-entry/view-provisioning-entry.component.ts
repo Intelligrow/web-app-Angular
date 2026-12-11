@@ -7,7 +7,15 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, ViewChild, AfterViewInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  ViewChild,
+  AfterViewInit,
+  inject
+} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntypedFormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatPaginator } from '@angular/material/paginator';
@@ -69,6 +77,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
   private accountingService = inject(AccountingService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Provisioning entry id. */
   provisioningEntryId: string;
@@ -79,19 +88,19 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
   /** Office name filter form control. */
   officeName = new UntypedFormControl();
   /** Office data. */
-  officeData: any;
+  officeData: any[] = [];
   /** Filtered office data for autocomplete. */
   filteredOfficeData: any;
   /** Loan product filter form control. */
   loanProduct = new UntypedFormControl();
   /** Loan product data. */
-  loanProductData: any;
+  loanProductData: any[] = [];
   /** Filtered loan product data for autocomplete. */
   filteredLoanProductData: any;
   /** Provisioning category filter form control. */
   provisioningCategory = new UntypedFormControl();
   /** Provisioning category data. */
-  provisioningCategoryData: any;
+  provisioningCategoryData: any[] = [];
   /** Filtered provisioning category data for autocomplete. */
   filteredProvisioningCategoryData: any;
   /** Columns to be displayed in provisioning entry entries table. */
@@ -121,25 +130,23 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
   /**
    * Retrieves the provisioning entry, provisioning entry entries, offices,
    * loan products, provisioning categories data from `resolve`.
-   * @param {AccountingService} accountingService Accounting Service.
-   * @param {ActivatedRoute} route Activated Route.
-   * @param {Router} router Router for navigation.
    */
   constructor() {
     this.route.data.subscribe(
       (data: {
         provisioningEntry: any;
         provisioningEntryEntries: any;
-        offices: any;
-        loanProducts: any;
-        provisiningCategories: any;
+        offices?: any;
+        loanProducts?: any;
+        provisioningCategories?: any;
       }) => {
-        this.provisioningEntryId = data.provisioningEntry.id;
+        this.provisioningEntryId = data.provisioningEntry?.id;
         this.provisioningEntry = data.provisioningEntry;
         this.provisioningEntryEntries = data.provisioningEntryEntries;
-        this.officeData = data.offices;
-        this.loanProductData = data.loanProducts;
-        this.provisioningCategoryData = data.provisiningCategories;
+        this.officeData = Array.isArray(data.offices) ? data.offices : [];
+        this.loanProductData = Array.isArray(data.loanProducts) ? data.loanProducts : [];
+        this.provisioningCategoryData = Array.isArray(data.provisioningCategories) ? data.provisioningCategories : [];
+        this.cdr.markForCheck();
       }
     );
   }
@@ -162,7 +169,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     this.officeName.valueChanges
       .pipe(
-        map((value) => value.toLowerCase()),
+        map((value) => (typeof value === 'string' ? value : (value?.name ?? '')).toLowerCase()),
         debounceTime(500),
         distinctUntilChanged(),
         tap((filterValue) => {
@@ -173,7 +180,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
 
     this.loanProduct.valueChanges
       .pipe(
-        map((value) => value.toLowerCase()),
+        map((value) => (typeof value === 'string' ? value : (value?.name ?? '')).toLowerCase()),
         debounceTime(500),
         distinctUntilChanged(),
         tap((filterValue) => {
@@ -184,7 +191,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
 
     this.provisioningCategory.valueChanges
       .pipe(
-        map((value) => value.toLowerCase()),
+        map((value) => (typeof value === 'string' ? value : (value?.categoryName ?? '')).toLowerCase()),
         debounceTime(500),
         distinctUntilChanged(),
         tap((filterValue) => {
@@ -201,9 +208,9 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
    */
   filterPredicate(data: any, filterValue: any) {
     return (
-      data.officeName.toLowerCase().indexOf(filterValue['officeName']) !== -1 &&
-      data.productName.toLowerCase().indexOf(filterValue['productName']) !== -1 &&
-      data.categoryName.toLowerCase().indexOf(filterValue['categoryName']) !== -1
+      (data.officeName ?? '').toLowerCase().indexOf(filterValue['officeName']) !== -1 &&
+      (data.productName ?? '').toLowerCase().indexOf(filterValue['productName']) !== -1 &&
+      (data.categoryName ?? '').toLowerCase().indexOf(filterValue['categoryName']) !== -1
     );
   }
 
@@ -212,7 +219,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
    * provisioning entry entries table.
    */
   setProvisioningEntryEntries() {
-    this.dataSource = new MatTableDataSource(this.provisioningEntryEntries.pageItems);
+    this.dataSource = new MatTableDataSource(this.provisioningEntryEntries?.pageItems ?? []);
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
     this.dataSource.filterPredicate = this.filterPredicate;
@@ -234,7 +241,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
   setFilteredOffices() {
     this.filteredOfficeData = this.officeName.valueChanges.pipe(
       startWith(''),
-      map((office: any) => (typeof office === 'string' ? office : office.name)),
+      map((office: any) => (typeof office === 'string' ? office : (office?.name ?? ''))),
       map((officeName: string) => (officeName ? this.filterOfficeAutocompleteData(officeName) : this.officeData))
     );
   }
@@ -245,7 +252,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
   setFilteredLoanProducts() {
     this.filteredLoanProductData = this.loanProduct.valueChanges.pipe(
       startWith(''),
-      map((loanProduct: any) => (typeof loanProduct === 'string' ? loanProduct : loanProduct.name)),
+      map((loanProduct: any) => (typeof loanProduct === 'string' ? loanProduct : (loanProduct?.name ?? ''))),
       map((loanProductName: string) =>
         loanProductName ? this.filterLoanProductAutocompleteData(loanProductName) : this.loanProductData
       )
@@ -259,7 +266,7 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
     this.filteredProvisioningCategoryData = this.provisioningCategory.valueChanges.pipe(
       startWith(''),
       map((provisioningCategory: any) =>
-        typeof provisioningCategory === 'string' ? provisioningCategory : provisioningCategory.categoryName
+        typeof provisioningCategory === 'string' ? provisioningCategory : (provisioningCategory?.categoryName ?? '')
       ),
       map((provisioningCategoryName: string) =>
         provisioningCategoryName
@@ -275,7 +282,12 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
    * @returns {any} Filtered offices.
    */
   private filterOfficeAutocompleteData(officeName: string): any {
-    return this.officeData.filter((office: any) => office.name.toLowerCase().includes(officeName.toLowerCase()));
+    if (!Array.isArray(this.officeData)) {
+      return [];
+    }
+    return this.officeData.filter((office: any) =>
+      (office?.name ?? '').toLowerCase().includes(officeName.toLowerCase())
+    );
   }
 
   /**
@@ -284,8 +296,11 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
    * @returns {any} Filtered loan products.
    */
   private filterLoanProductAutocompleteData(loanProductName: string): any {
+    if (!Array.isArray(this.loanProductData)) {
+      return [];
+    }
     return this.loanProductData.filter((loanProduct: any) =>
-      loanProduct.name.toLowerCase().includes(loanProductName.toLocaleLowerCase())
+      (loanProduct?.name ?? '').toLowerCase().includes(loanProductName.toLowerCase())
     );
   }
 
@@ -295,8 +310,11 @@ export class ViewProvisioningEntryComponent implements OnInit, AfterViewInit {
    * @returns {any} Filtered provisioning categories.
    */
   private filterProvisioningCategoryAutocompleteData(provisioningCategoryName: string): any {
+    if (!Array.isArray(this.provisioningCategoryData)) {
+      return [];
+    }
     return this.provisioningCategoryData.filter((provisioningCategory: any) =>
-      provisioningCategory.categoryName.toLowerCase().includes(provisioningCategoryName.toLocaleLowerCase())
+      (provisioningCategory?.categoryName ?? '').toLowerCase().includes(provisioningCategoryName.toLowerCase())
     );
   }
 
