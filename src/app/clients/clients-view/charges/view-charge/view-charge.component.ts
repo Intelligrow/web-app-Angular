@@ -10,7 +10,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 import { ClientsService } from 'app/clients/clients.service';
+import { ConfirmationDialogComponent } from 'app/shared/confirmation-dialog/confirmation-dialog.component';
+import { DeleteDialogComponent } from 'app/shared/delete-dialog/delete-dialog.component';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MatCard, MatCardTitle, MatCardContent, MatCardActions } from '@angular/material/card';
 import { NgClass } from '@angular/common';
@@ -33,7 +37,7 @@ import { FormatNumberPipe } from '../../../../pipes/format-number.pipe';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 
 /**
- * View Charge component.
+- View Charge component.
  */
 @Component({
   selector: 'mifosx-view-charge',
@@ -65,6 +69,8 @@ export class ViewChargeComponent {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private clientService = inject(ClientsService);
+  private dialog = inject(MatDialog);
+  private translateService = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   /** Charge Data. */
@@ -80,9 +86,9 @@ export class ViewChargeComponent {
   ];
 
   /**
-   * Retrieves the selected job data from `resolve`.
-   * @param {ActivatedRoute} route Activated Route.
-   * @param {Router} router Router for navigation.
+- Retrieves the selected job data from `resolve`.
+- @param {ActivatedRoute} route Activated Route.
+- @param {Router} router Router for navigation.
    */
   constructor() {
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data: { clientChargeData: any }) => {
@@ -91,17 +97,30 @@ export class ViewChargeComponent {
   }
 
   /**
-   * Waive Charge.
+- Waive Charge with confirmation.
    */
   waiveCharge() {
-    const waiveChargeObj = { clientId: this.chargeData.clientId, resourceType: this.chargeData.id };
-    this.clientService.waiveClientCharge(waiveChargeObj).subscribe(() => {
-      this.getChargeData();
+    const waiveChargeDialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      data: {
+        heading: this.translateService.instant('labels.buttons.Waive Charge'),
+        dialogContext:
+          this.translateService.instant('labels.dialogContext.Are you sure you want') +
+          ' ' +
+          this.translateService.instant('labels.buttons.Waive Charge').toLowerCase()
+      }
+    });
+    waiveChargeDialogRef.afterClosed().subscribe((response: any) => {
+      if (response?.confirm) {
+        const waiveChargeObj = { clientId: this.chargeData.clientId, resourceType: this.chargeData.id };
+        this.clientService.waiveClientCharge(waiveChargeObj).subscribe(() => {
+          this.getChargeData();
+        });
+      }
     });
   }
 
   /**
-   * Undo Transaction.
+- Undo Transaction.
    */
   undoTransaction(transactionId: any) {
     const transactionData = { clientId: this.chargeData.clientId.toString(), transactionId: transactionId };
@@ -111,7 +130,7 @@ export class ViewChargeComponent {
   }
 
   /**
-   * Get Charge Data.
+- Get Charge Data.
    */
   getChargeData() {
     this.clientService.getSelectedChargeData(this.chargeData.clientId, this.chargeData.id).subscribe((data: any) => {
@@ -120,15 +139,22 @@ export class ViewChargeComponent {
   }
 
   /**
-   * Delete Charge.
+- Delete Charge with confirmation.
    */
   deleteCharge() {
-    this.clientService.deleteCharge(this.chargeData.clientId, this.chargeData.id).subscribe(() => {
-      this.router.navigate([
-        '../../clients',
-        this.chargeData.clientId,
-        'general'
-      ]);
+    const deleteChargeDialogRef = this.dialog.open(DeleteDialogComponent, {
+      data: { deleteContext: `charge with id: ${this.chargeData.id}` }
+    });
+    deleteChargeDialogRef.afterClosed().subscribe((response: any) => {
+      if (response?.delete) {
+        this.clientService.deleteCharge(this.chargeData.clientId, this.chargeData.id).subscribe(() => {
+          this.router.navigate([
+            '../../clients',
+            this.chargeData.clientId,
+            'general'
+          ]);
+        });
+      }
     });
   }
 }
