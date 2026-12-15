@@ -208,7 +208,7 @@
             </mat-form-field>
           }
 
-          @if (addFeeFrequency) {
+          @if (addFeeFrequency && isOverdueFeesSelected) {
             <div class="password-never-expires-wrapper checkbox flex-48">
               <mat-checkbox
                 labelPosition="before"
@@ -220,7 +220,7 @@
             </div>
           }
 
-          @if (addFeeFrequency && showFeeOptions) {
+          @if (addFeeFrequency && showFeeOptions && isOverdueFeesSelected) {
             <mat-form-field class="flex-48">
               <mat-label>{{ 'labels.inputs.Frequency Interval' | translate }}</mat-label>
               <input matInput required autofocus type="text" formControlName="feeInterval" />
@@ -233,14 +233,16 @@
             </mat-form-field>
           }
 
-          @if (addFeeFrequency && showFeeOptions) {
+          @if (addFeeFrequency && showFeeOptions && isOverdueFeesSelected) {
             <mat-form-field class="flex-48">
               <mat-label>{{ 'labels.inputs.Charge Frequency' | translate }}</mat-label>
               <mat-select required formControlName="feeFrequency">
                 @for (chargeFrequency of chargeData.feeFrequencyOptions; track chargeFrequency) {
-                  <mat-option [value]="chargeFrequency.id">
-                    {{ chargeFrequency.value | translateKey: 'catalogs' }}
-                  </mat-option>
+                  @if (chargeFrequency.value !== 'Invalid') {
+                    <mat-option [value]="chargeFrequency.id">
+                      {{ chargeFrequency.value | translateKey: 'catalogs' }}
+                    </mat-option>
+                  }
                 }
               </mat-select>
               @if (chargeForm.controls.feeFrequency.hasError('required')) {

@@ -218,6 +218,13 @@ export class EditChargeComponent implements OnInit {
     }
   }
 
+  get isOverdueFeesSelected(): boolean {
+    const selectedChargeTime = this.chargeTimeTypeOptions?.find(
+      (option: any) => option.id === this.chargeForm.controls.chargeTimeType.value
+    );
+    return selectedChargeTime?.code === 'chargeTimeType.overdueInstallment';
+  }
+
   /**
    * Submits Edit Charge form.
    */
