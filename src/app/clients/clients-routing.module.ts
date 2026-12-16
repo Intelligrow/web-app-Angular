@@ -219,7 +219,7 @@ const routes: Routes = [
             },
             {
               path: 'actions/:name',
-              data: { title: 'Client Actions', routeParamBreadcrumb: 'name' },
+              data: { title: 'Client Actions', routeParamBreadcrumb: false },
               component: ClientActionsComponent,
               resolve: {
                 clientActionData: ClientActionsResolver
@@ -227,6 +227,7 @@ const routes: Routes = [
             },
             {
               path: 'charges',
+              data: { breadcrumb: false, routeParamBreadcrumb: false },
               children: [
                 {
                   path: 'overview',
@@ -249,7 +250,7 @@ const routes: Routes = [
                     },
                     {
                       path: 'pay',
-                      data: { title: 'Pay Charge', routeParamBreadcrumb: false },
+                      data: { title: 'Pay Charge', breadcrumb: 'Make Payment', routeParamBreadcrumb: false },
                       component: ClientPayChargesComponent,
                       resolve: {
                         transactionData: ClientTransactionPayResolver
