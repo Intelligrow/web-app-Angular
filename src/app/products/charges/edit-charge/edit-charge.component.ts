@@ -178,6 +178,22 @@ export class EditChargeComponent implements OnInit {
         this.showPenalty = true;
         break;
       }
+      case 'Client': {
+        this.chargeTimeTypeOptions = this.chargeData.clientChargeTimeTypeOptions;
+
+        this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
+
+        this.showGLAccount = true;
+        this.addFeeFrequency = false;
+
+        this.chargeForm.addControl(
+          'incomeAccountId',
+          this.formBuilder.control(this.chargeData.incomeOrLiabilityAccount?.id)
+        );
+
+        break;
+      }
+
       default: {
         this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
         this.chargeCalculationTypeOptions = this.chargeData.loanChargeCalculationTypeOptions.filter(
@@ -221,7 +237,7 @@ export class EditChargeComponent implements OnInit {
   submit() {
     const charges = this.chargeForm.getRawValue();
     charges.locale = this.settingsService.language.code;
-    if (charges.taxGroupId.value === '') {
+    if (charges.tdefaaxGroupId.value === '') {
       delete charges.taxGroupId;
     }
     if (!charges.minCap) {
