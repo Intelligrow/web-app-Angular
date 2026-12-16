@@ -314,22 +314,40 @@ export class GeneralTabComponent implements OnDestroy {
       'shareAccountStatusType.rejected'
     ]);
 
-    const isOpenLoan = (a: any) => !CLOSED_LOAN_CODES.has(a?.status?.code);
-    const isOpenSaving = (a: any) => !CLOSED_SAVING_CODES.has(a?.status?.code);
-    const isOpenShare = (a: any) => !CLOSED_SHARE_CODES.has(a?.status?.code);
-    const depositType = (a: any) => a?.depositType?.value;
+    const isOpen = (account: any, closedCodes: Set<string>): boolean => {
+      return !closedCodes.has(account?.status?.code);
+    };
 
-    this.accountCounts.loan = this.loanAccounts.filter(isOpenLoan).length;
-    this.accountCounts.savings = this.savingAccounts.filter(
-      (a) => depositType(a) === 'Savings' && isOpenSaving(a)
+    const isClosed = (account: any, closedCodes: Set<string>): boolean => {
+      return closedCodes.has(account?.status?.code);
+    };
+
+    const filterAccounts = (accounts: any[], closedCodes: Set<string>): any[] => {
+      return accounts.filter((account) =>
+        this.showClosedAccounts ? isClosed(account, closedCodes) : isOpen(account, closedCodes)
+      );
+    };
+
+    const filteredLoans = filterAccounts(this.loanAccounts, CLOSED_LOAN_CODES);
+
+    const filteredSavings = filterAccounts(this.savingAccounts, CLOSED_SAVING_CODES);
+
+    const filteredShares = filterAccounts(this.shareAccounts, CLOSED_SHARE_CODES);
+
+    this.accountCounts.loan = filteredLoans.length;
+
+    this.accountCounts.savings = filteredSavings.filter((account) => account?.depositType?.value === 'Savings').length;
+
+    this.accountCounts.fixed = filteredSavings.filter(
+      (account) => account?.depositType?.value === 'Fixed Deposit'
     ).length;
-    this.accountCounts.fixed = this.savingAccounts.filter(
-      (a) => depositType(a) === 'Fixed Deposit' && isOpenSaving(a)
+
+    this.accountCounts.recurring = filteredSavings.filter(
+      (account) => account?.depositType?.value === 'Recurring Deposit'
     ).length;
-    this.accountCounts.recurring = this.savingAccounts.filter(
-      (a) => depositType(a) === 'Recurring Deposit' && isOpenSaving(a)
-    ).length;
-    this.accountCounts.shares = this.shareAccounts.filter(isOpenShare).length;
+
+    this.accountCounts.shares = filteredShares.length;
+
     this.accountCounts.total =
       this.accountCounts.loan +
       this.accountCounts.savings +
@@ -344,6 +362,7 @@ export class GeneralTabComponent implements OnDestroy {
 
   toggleShowClosedAccounts(): void {
     this.showClosedAccounts = !this.showClosedAccounts;
+    this.computeAccountCounts();
   }
 
   /**
