@@ -179,14 +179,12 @@ export class EditChargeComponent implements OnInit {
         break;
       }
       default: {
+        // Client charge time types are limited by the server to specified due date.
+        this.chargeTimeTypeOptions = this.chargeData.clientChargeTimeTypeOptions;
         this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
-        this.chargeCalculationTypeOptions = this.chargeData.loanChargeCalculationTypeOptions.filter(
-          (calculationType: any) => {
-            return [1].includes(calculationType.id); // Only Flat
-          }
-        );
         this.showGLAccount = true;
         this.addFeeFrequency = false;
+
         this.chargeForm.addControl(
           'incomeAccountId',
           this.formBuilder.control(this.chargeData.incomeOrLiabilityAccount?.id, Validators.required)
