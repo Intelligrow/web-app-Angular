@@ -7,5 +7,38 @@
  */
 
 .container {
+  width: 100%;
   max-width: 37rem;
+  margin: 24px auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+mat-card {
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layout-column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.layout-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
 }
