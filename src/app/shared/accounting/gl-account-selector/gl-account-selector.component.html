@@ -10,7 +10,7 @@
   @if (required) {
     <mat-form-field class="flex-100">
       <mat-label>{{ 'labels.inputs.' + inputLabel | translate }}</mat-label>
-      <mat-select required [formControl]="inputFormControl">
+      <mat-select [formControl]="inputFormControl">
         <mat-option>
           <ngx-mat-select-search
             placeholderLabel="{{ placeHolderLabel }}"
@@ -24,7 +24,7 @@
           </mat-option>
         }
       </mat-select>
-      @if (inputFormControl.hasError('required')) {
+      @if (inputFormControl?.hasError('required')) {
         <mat-error>
           {{ 'labels.inputs.Account' | translate }} {{ 'labels.commons.is' | translate }}
           <strong>{{ 'labels.commons.required' | translate }}</strong>

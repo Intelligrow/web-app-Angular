@@ -636,12 +636,17 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       }
       return value;
     };
+    const emptyToNull = (value: any) => (value === '' || value === undefined ? null : value);
 
     return {
       ...formValue,
-      minInterestRatePerPeriod: normalizeDecimal(formValue.minInterestRatePerPeriod),
+      minPrincipal: emptyToNull(formValue.minPrincipal),
+      maxPrincipal: emptyToNull(formValue.maxPrincipal),
+      minNumberOfRepayments: emptyToNull(formValue.minNumberOfRepayments),
+      maxNumberOfRepayments: emptyToNull(formValue.maxNumberOfRepayments),
+      minInterestRatePerPeriod: emptyToNull(normalizeDecimal(formValue.minInterestRatePerPeriod)),
       interestRatePerPeriod: normalizeDecimal(formValue.interestRatePerPeriod),
-      maxInterestRatePerPeriod: normalizeDecimal(formValue.maxInterestRatePerPeriod)
+      maxInterestRatePerPeriod: emptyToNull(normalizeDecimal(formValue.maxInterestRatePerPeriod))
     };
   }
 

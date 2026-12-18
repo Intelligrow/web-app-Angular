@@ -169,10 +169,7 @@
             [inputLabel]="'Income from Goodwill Credit Penalty'"
           >
           </mifosx-gl-account-selector>
-         @if (
-  isAccountingAccrualBased &&
-  deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization
-) {
+          @if (isAccountingAccrualBased && deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.incomeFromCapitalizationAccountId"
@@ -182,10 +179,7 @@
             >
             </mifosx-gl-account-selector>
           }
-         @if (
-  isAccountingAccrualBased &&
-  deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee
-) {
+          @if (isAccountingAccrualBased && deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.incomeFromBuyDownAccountId"
@@ -229,11 +223,11 @@
             [inputLabel]="'ChargeOff Fraud Expense'"
           >
           </mifosx-gl-account-selector>
-         @if (
-  isAccountingAccrualBased &&
-  deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee &&
-  deferredIncomeRecognition?.buyDownFee?.merchantBuyDownFee
-) {
+          @if (
+            isAccountingAccrualBased &&
+            deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee &&
+            deferredIncomeRecognition?.buyDownFee?.merchantBuyDownFee
+          ) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.buyDownExpenseAccountId"
@@ -254,12 +248,10 @@
           >
           </mifosx-gl-account-selector>
           @if (
-  isAccountingAccrualBased &&
-  (
-    deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization ||
-    deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee
-  )
-) { 
+            isAccountingAccrualBased &&
+            (deferredIncomeRecognition?.capitalizedIncome?.enableIncomeCapitalization ||
+              deferredIncomeRecognition?.buyDownFee?.enableBuyDownFee)
+          ) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="loanProductAccountingForm.controls.deferredIncomeLiabilityAccountId"
@@ -275,59 +267,66 @@
           }}</mat-checkbox>
 
           @if (loanProductAccountingForm.value.advancedAccountingRules) {
-            <mifosx-advanced-accounting-mapping-rule
-              class="flex-100 m-t-10"
-              [textField]="'Fund Sources'"
-              [formType]="'PaymentFundSource'"
-              [formArray]="paymentChannelToFundSourceMappings"
-              [textHeading]="'Configure Fund Sources for Payment Channels'"
-              [paymentTypeData]="paymentTypeData"
-              [assetAccountData]="assetAccountData"
-              [accountingMappingOptions]="paymentTypeData"
-              (formChangeEvent)="formChangeEvent($event)"
-            ></mifosx-advanced-accounting-mapping-rule>
-            <mifosx-advanced-accounting-mapping-rule
-              class="flex-100 m-t-10"
-              [textField]="'Fees'"
-              [formType]="'FeesIncome'"
-              [formArray]="feeToIncomeAccountMappings"
-              [textHeading]="'Map Fees to Specific Income Accounts'"
-              [chargeData]="chargeData"
-              [incomeAndLiabilityAccountData]="incomeAndLiabilityAccountData"
-              [accountingMappingOptions]="chargeData"
-              (formChangeEvent)="formChangeEvent($event)"
-            ></mifosx-advanced-accounting-mapping-rule>
-            <mifosx-advanced-accounting-mapping-rule
-              class="flex-100 m-t-10"
-              [textField]="'Penalty'"
-              [formType]="'PenaltyIncome'"
-              [formArray]="penaltyToIncomeAccountMappings"
-              [textHeading]="'Map Penalties to Specific Income Accounts'"
-              [penaltyData]="penaltyData"
-              [incomeAccountData]="incomeAccountData"
-              [accountingMappingOptions]="penaltyData"
-              (formChangeEvent)="formChangeEvent($event)"
-            ></mifosx-advanced-accounting-mapping-rule>
-            <mifosx-advanced-accounting-mapping-rule
-              class="flex-100 m-t-10"
-              [textField]="'Charge-off reason'"
-              [formType]="'ChargeOffReasonExpense'"
-              [formArray]="chargeOffReasonToExpenseAccountMappings"
-              [textHeading]="'Map Charge-off reasons to Expense accounts'"
-              [expenseAccountData]="expenseAccountData"
-              [accountingMappingOptions]="chargeOffReasonOptions"
-              (formChangeEvent)="formChangeEvent($event)"
-            ></mifosx-advanced-accounting-mapping-rule>
-            <mifosx-advanced-accounting-mapping-rule
-              class="flex-100 m-t-10"
-              [textField]="'WriteOff Reason'"
-              [formType]="'WriteOffReasonToExpense'"
-              [formArray]="writeOffReasonsToExpenseMappings"
-              [textHeading]="'WriteOff reasons to Expense accounts'"
-              [expenseAccountData]="expenseAccountData"
-              [accountingMappingOptions]="writeOffReasonOptions"
-              (formChangeEvent)="formChangeEvent($event)"
-            ></mifosx-advanced-accounting-mapping-rule>
+            <div class="flex-100 layout-row-wrap responsive-column" style="width: 100%">
+              <mifosx-advanced-accounting-mapping-rule
+                class="flex-100 m-t-10"
+                style="width: 100%"
+                [textField]="'Fund Sources'"
+                [formType]="'PaymentFundSource'"
+                [formArray]="paymentChannelToFundSourceMappings"
+                [textHeading]="'Configure Fund Sources for Payment Channels'"
+                [paymentTypeData]="paymentTypeData"
+                [assetAccountData]="assetAccountData"
+                [accountingMappingOptions]="paymentTypeData"
+                (formChangeEvent)="formChangeEvent($event)"
+              ></mifosx-advanced-accounting-mapping-rule>
+              <mifosx-advanced-accounting-mapping-rule
+                class="flex-100 m-t-10"
+                style="width: 100%"
+                [textField]="'Fees'"
+                [formType]="'FeesIncome'"
+                [formArray]="feeToIncomeAccountMappings"
+                [textHeading]="'Map Fees to Specific Income Accounts'"
+                [chargeData]="chargeData"
+                [incomeAndLiabilityAccountData]="incomeAndLiabilityAccountData"
+                [accountingMappingOptions]="chargeData"
+                (formChangeEvent)="formChangeEvent($event)"
+              ></mifosx-advanced-accounting-mapping-rule>
+              <mifosx-advanced-accounting-mapping-rule
+                class="flex-100 m-t-10"
+                style="width: 100%"
+                [textField]="'Penalty'"
+                [formType]="'PenaltyIncome'"
+                [formArray]="penaltyToIncomeAccountMappings"
+                [textHeading]="'Map Penalties to Specific Income Accounts'"
+                [penaltyData]="penaltyData"
+                [incomeAccountData]="incomeAccountData"
+                [accountingMappingOptions]="penaltyData"
+                (formChangeEvent)="formChangeEvent($event)"
+              ></mifosx-advanced-accounting-mapping-rule>
+              <mifosx-advanced-accounting-mapping-rule
+                class="flex-100 m-t-10"
+                style="width: 100%"
+                [textField]="'Charge-off reason'"
+                [formType]="'ChargeOffReasonExpense'"
+                [formArray]="chargeOffReasonToExpenseAccountMappings"
+                [textHeading]="'Map Charge-off reasons to Expense accounts'"
+                [expenseAccountData]="expenseAccountData"
+                [accountingMappingOptions]="chargeOffReasonOptions"
+                (formChangeEvent)="formChangeEvent($event)"
+              ></mifosx-advanced-accounting-mapping-rule>
+              <mifosx-advanced-accounting-mapping-rule
+                class="flex-100 m-t-10"
+                style="width: 100%"
+                [textField]="'WriteOff Reason'"
+                [formType]="'WriteOffReasonToExpense'"
+                [formArray]="writeOffReasonsToExpenseMappings"
+                [textHeading]="'WriteOff reasons to Expense accounts'"
+                [expenseAccountData]="expenseAccountData"
+                [accountingMappingOptions]="writeOffReasonOptions"
+                (formChangeEvent)="formChangeEvent($event)"
+              ></mifosx-advanced-accounting-mapping-rule>
+            </div>
           }
         </div>
       }

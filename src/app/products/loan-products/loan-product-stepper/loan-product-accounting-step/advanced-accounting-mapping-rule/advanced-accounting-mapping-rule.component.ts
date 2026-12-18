@@ -93,9 +93,13 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
 
   fillCurrentFormValues(): void {
     this.currentFormValues = [];
-    this.allowAddAccountingMapping = true;
-    this.tableData.forEach((item: any) => this.currentFormValues.push(item.value.id));
-    this.allowAddAccountingMapping = !(this.accountingMappingOptions.length == this.currentFormValues.length);
+    this.tableData.forEach((item: any) => {
+      if (item?.value?.id !== undefined) {
+        this.currentFormValues.push(item.value.id);
+      }
+    });
+    const optionsLength = this.accountingMappingOptions?.length ?? 0;
+    this.allowAddAccountingMapping = optionsLength === 0 || optionsLength !== this.currentFormValues.length;
   }
 
   add() {
@@ -107,7 +111,7 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
     const data = { ...this.getData('add', this.formType), pristine: false };
     const dialogRef = this.dialog.open(FormDialogComponent, { data });
     dialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         if ([
             'ChargeOffReasonExpense',
             'WriteOffReasonToExpense'
@@ -284,15 +288,17 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
   }
 
   getPaymentFundSourceFormfields(action: string, values?: any) {
+    const optionsList = this.accountingMappingOptions || [];
     const paymentTypeOptions =
       action === 'edit'
-        ? this.paymentTypeData
-        : this.accountingMappingOptions.filter((item: any) => !this.currentFormValues.includes(item.id));
+        ? this.paymentTypeData || []
+        : optionsList.filter((item: any) => !this.currentFormValues.includes(item.id));
+    const assetAccounts = this.assetAccountData || [];
     const formfields: FormfieldBase[] = [
       new SelectBase({
         controlName: 'paymentTypeId',
         label: 'Payment Type',
-        value: values ? values.value.id : paymentTypeOptions[0].id,
+        value: values ? values.value.id : (paymentTypeOptions[0]?.id ?? null),
         options: { label: 'name', value: 'id', data: paymentTypeOptions },
         required: true,
         order: 1
@@ -300,8 +306,8 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
       new SelectBase({
         controlName: 'fundSourceAccountId',
         label: 'Fund Source',
-        value: values ? values.glAccount.id : this.assetAccountData[0].id,
-        options: { label: 'name', value: 'id', data: this.assetAccountData },
+        value: values ? values.glAccount.id : (assetAccounts[0]?.id ?? null),
+        options: { label: 'name', value: 'id', data: assetAccounts },
         required: true,
         order: 2
       })
@@ -310,20 +316,22 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
   }
 
   getFeesIncomeFormfields(values?: any) {
+    const charges = this.chargeData || [];
+    const accounts = this.incomeAndLiabilityAccountData || [];
     const formfields: FormfieldBase[] = [
       new SelectBase({
         controlName: 'chargeId',
         label: 'Fees',
-        value: values ? values.value.id : this.chargeData[0].id,
-        options: { label: 'name', value: 'id', data: this.chargeData },
+        value: values ? values.value.id : (charges[0]?.id ?? null),
+        options: { label: 'name', value: 'id', data: charges },
         required: true,
         order: 1
       }),
       new SelectBase({
         controlName: 'incomeAccountId',
         label: 'Income Account',
-        value: values ? values.glAccount.id : this.incomeAndLiabilityAccountData[0].id,
-        options: { label: 'name', value: 'id', data: this.incomeAndLiabilityAccountData },
+        value: values ? values.glAccount.id : (accounts[0]?.id ?? null),
+        options: { label: 'name', value: 'id', data: accounts },
         required: true,
         order: 2
       })
@@ -332,20 +340,22 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
   }
 
   getPenaltyIncomeFormfields(values?: any) {
+    const penalties = this.penaltyData || [];
+    const accounts = this.incomeAccountData || [];
     const formfields: FormfieldBase[] = [
       new SelectBase({
         controlName: 'chargeId',
         label: 'Penalty',
-        value: values ? values.value.id : this.penaltyData[0].id,
-        options: { label: 'name', value: 'id', data: this.penaltyData },
+        value: values ? values.value.id : (penalties[0]?.id ?? null),
+        options: { label: 'name', value: 'id', data: penalties },
         required: true,
         order: 1
       }),
       new SelectBase({
         controlName: 'incomeAccountId',
         label: 'Income Account',
-        value: values ? values.glAccount.id : this.incomeAccountData[0].id,
-        options: { label: 'name', value: 'id', data: this.incomeAccountData },
+        value: values ? values.glAccount.id : (accounts[0]?.id ?? null),
+        options: { label: 'name', value: 'id', data: accounts },
         required: true,
         order: 2
       })
@@ -354,15 +364,15 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
   }
 
   getReasonsExpenseFormfields(action: string, values?: any) {
+    const optionsList = this.accountingMappingOptions || [];
     const reasonOptions =
-      action === 'edit'
-        ? this.accountingMappingOptions
-        : this.accountingMappingOptions.filter((item: any) => !this.currentFormValues.includes(item.id));
+      action === 'edit' ? optionsList : optionsList.filter((item: any) => !this.currentFormValues.includes(item.id));
+    const accounts = this.expenseAccountData || [];
     const formfields: FormfieldBase[] = [
       new SelectBase({
         controlName: 'reasonCodeValueId',
         label: this.formType === 'ChargeOffReasonExpense' ? 'Charge-off reason' : 'Write-off reason',
-        value: values ? values.value.id : reasonOptions[0].id,
+        value: values ? values.value.id : (reasonOptions[0]?.id ?? null),
         options: { label: 'name', value: 'id', data: reasonOptions },
         required: true,
         order: 1
@@ -370,8 +380,8 @@ export class AdvancedAccountingMappingRuleComponent implements OnInit {
       new SelectBase({
         controlName: 'expenseAccountId',
         label: 'Expense Account',
-        value: values ? values.glAccount.id : this.expenseAccountData[0].id,
-        options: { label: 'name', value: 'id', data: this.expenseAccountData },
+        value: values ? values.glAccount.id : (accounts[0]?.id ?? null),
+        options: { label: 'name', value: 'id', data: accounts },
         required: true,
         order: 2
       })
