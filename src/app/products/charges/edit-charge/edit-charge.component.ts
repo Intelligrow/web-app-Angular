@@ -49,6 +49,9 @@ export class EditChargeComponent implements OnInit {
   chargeForm: UntypedFormGroup;
   /** Select Income. */
   selectedIncome: any;
+
+  /** Income and Liability Account Options. */
+  incomeOrLiabilityAccountOptions: any[] = [];
   /** Select Time Type. */
   selectedTime: any;
   /** Select Currency Type. */
@@ -93,6 +96,11 @@ export class EditChargeComponent implements OnInit {
    */
   editChargeForm() {
     this.showFeeOptions = this.chargeData.feeInterval && this.chargeData.feeInterval > 0;
+
+    this.incomeOrLiabilityAccountOptions = [
+      ...(this.chargeData.incomeOrLiabilityAccountOptions?.incomeAccountOptions || []),
+      ...(this.chargeData.incomeOrLiabilityAccountOptions?.liabilityAccountOptions || [])
+    ];
 
     this.chargeForm = this.formBuilder.group({
       name: [
@@ -220,6 +228,7 @@ export class EditChargeComponent implements OnInit {
    */
   submit() {
     const charges = this.chargeForm.getRawValue();
+    console.log('EDIT CHARGE FORM VALUE:', charges);
     charges.locale = this.settingsService.language.code;
     if (charges.taxGroupId.value === '') {
       delete charges.taxGroupId;

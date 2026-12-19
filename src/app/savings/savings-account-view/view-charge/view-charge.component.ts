@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -55,6 +55,7 @@ export class ViewChargeComponent {
   dialog = inject(MatDialog);
   private settingsService = inject(SettingsService);
   private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Charge data. */
   chargeData: any;
@@ -106,7 +107,7 @@ export class ViewChargeComponent {
     };
     const payChargeDialogRef = this.dialog.open(FormDialogComponent, { data });
     payChargeDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
+      if (response?.data) {
         const locale = this.settingsService.language.code;
         const dateFormat = this.settingsService.dateFormat;
         const dataObject = {
@@ -116,7 +117,7 @@ export class ViewChargeComponent {
           locale
         };
         this.savingsService
-          .executeSavingsAccountChargesCommand(this.chargeData.accountId, 'pay', dataObject, this.chargeData.id)
+          .executeSavingsAccountChargesCommand(this.chargeData.accountId, 'paycharge', dataObject, this.chargeData.id)
           .subscribe(() => {
             this.reload();
           });
@@ -224,11 +225,22 @@ export class ViewChargeComponent {
    * TODO: Replace by a custom reload component instead of hard-coded back-routing.
    */
   private reload() {
-    const url: string = this.router.url.replace(`/${this.chargeData.id}`, '');
-    const refreshUrl: string = this.router.url.slice(
-      0,
-      this.router.url.indexOf('savings-accounts') + 'savings-accounts'.length
-    );
-    this.router.navigateByUrl(refreshUrl, { skipLocationChange: true }).then(() => this.router.navigate([url]));
+    const clientId = this.savingsAccountData?.clientId ?? this.chargeData?.clientId;
+    const accountId = this.chargeData?.accountId ?? this.savingsAccountData?.id;
+
+    const targetCommands = clientId && accountId ? [
+            '/clients',
+            clientId,
+            'savings-accounts',
+            accountId,
+            'charges'
+          ] : ['../'];
+
+    const navigationPromise =
+      clientId && accountId
+        ? this.router.navigate(targetCommands)
+        : this.router.navigate(targetCommands, { relativeTo: this.route });
+
+    navigationPromise.then(() => this.cdr.markForCheck());
   }
 }
