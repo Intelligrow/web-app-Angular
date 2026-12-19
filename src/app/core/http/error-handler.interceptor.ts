@@ -92,21 +92,29 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
         : nestedMessage
       : topLevelMessage;
     let parameterName: string | null = null;
-    if (response.error.errors) {
-      if (response.error.errors[0]) {
-        if (
-          response.error.errors[0].userMessageGlobalisationCode &&
-          this.databaseErrorCodes.indexOf(response.error.errors[0].userMessageGlobalisationCode) > -1
-        ) {
-          errorMessage = this.translate.instant('errors.error.msg.data.integrity.issue');
-        } else {
-          errorMessage =
-            response.error.errors[0].defaultUserMessage.replace(/\\./g, ' ') ||
-            response.error.errors[0].developerMessage.replace(/\\./g, ' ');
-        }
+    const errorsList = errorBody?.errors ?? response.error?.errors;
+    if (Array.isArray(errorsList) && errorsList.length > 0) {
+      const firstError = errorsList[0];
+      const isChargeAmountExceeded =
+        firstError.userMessageGlobalisationCode ===
+          'validation.msg.savingsaccount.transaction.invalid.charge.amount.paid.in.access' ||
+        firstError.defaultUserMessage?.includes('transaction.invalid.charge.amount.paid.in.access');
+
+      if (isChargeAmountExceeded) {
+        errorMessage = 'Paid amount should not be more than outstanding payable amount';
+      } else if (
+        firstError.userMessageGlobalisationCode &&
+        this.databaseErrorCodes.indexOf(firstError.userMessageGlobalisationCode) > -1
+      ) {
+        errorMessage = this.translate.instant('errors.error.msg.data.integrity.issue');
+      } else {
+        errorMessage =
+          firstError.defaultUserMessage?.replace(/\\./g, ' ') ||
+          firstError.developerMessage?.replace(/\\./g, ' ') ||
+          errorMessage;
       }
-      if ('parameterName' in errorBody.errors[0]) {
-        parameterName = errorBody.errors[0].parameterName;
+      if ('parameterName' in firstError) {
+        parameterName = firstError.parameterName;
       }
     }
     const isClientImage404 = status === 404 && request.url.includes('/clients/') && request.url.includes('/images');

@@ -172,11 +172,11 @@
             </mat-form-field>
           }
 
-          @if (showGLAccount) {
+          @if (showGLAccount && chargeForm.controls.incomeAccountId) {
             <mifosx-gl-account-selector
               class="flex-48"
               [inputFormControl]="chargeForm.controls.incomeAccountId"
-              [glAccountList]="chargeData.incomeOrLiabilityAccountOptions.incomeAccountOptions"
+              [glAccountList]="incomeOrLiabilityAccountOptions"
               [required]="true"
               [inputLabel]="'Income from Charge'"
             >
