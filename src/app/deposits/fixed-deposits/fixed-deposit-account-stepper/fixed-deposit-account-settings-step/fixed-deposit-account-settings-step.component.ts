@@ -68,6 +68,8 @@ export class FixedDepositAccountSettingsStepComponent implements OnInit, OnChang
 
   maturityInstructionOptions!: OptionData[];
 
+  autoRenewalEnabled = false;
+
   /**
    * @param {FormBuilder} formBuilder Form Builder
    * @param {SettingsService} settingsService Settings Service
@@ -99,6 +101,14 @@ export class FixedDepositAccountSettingsStepComponent implements OnInit, OnChang
           : '',
         maturityInstructionId: this.fixedDepositsAccountProductTemplate.maturityInstructionId
       });
+      this.autoRenewalEnabled = this.fixedDepositsAccountProductTemplate.autoRenewal;
+      this.fixedDepositAccountSettingsForm.patchValue({
+        autoRenewal:
+          this.fixedDepositsAccountProductTemplate.autoRenewal ??
+          this.fixedDepositsAccountTemplate?.autoRenewal ??
+          false
+      });
+      this.fixedDepositAccountSettingsForm.get('autoRenewal')!.disable();
       if (this.fixedDepositsAccountProductTemplate.withHoldTax) {
         this.fixedDepositAccountSettingsForm.addControl('withHoldTax', new UntypedFormControl(false));
         this.fixedDepositAccountSettingsForm.get('withHoldTax')!.valueChanges.subscribe((value: boolean) => {
@@ -139,7 +149,8 @@ export class FixedDepositAccountSettingsStepComponent implements OnInit, OnChang
       });
       if (this.fixedDepositsAccountTemplate.transferInterestToSavings) {
         this.fixedDepositAccountSettingsForm.patchValue({
-          linkAccountId: this.fixedDepositsAccountTemplate.linkedAccount && this.fixedDepositsAccountTemplate.linkedAccount.id
+          linkAccountId:
+            this.fixedDepositsAccountTemplate.linkedAccount && this.fixedDepositsAccountTemplate.linkedAccount.id
         });
       }
     }
@@ -159,6 +170,7 @@ export class FixedDepositAccountSettingsStepComponent implements OnInit, OnChang
       maxDepositTerm: [{ value: '', disabled: true }],
       maxDepositTermTypeId: [{ value: '', disabled: true }],
       transferInterestToSavings: [false],
+      autoRenewal: [false],
       preClosurePenalApplicable: [{ value: '', disabled: true }],
       preClosurePenalInterest: [{ value: '', disabled: true }],
       preClosurePenalInterestOnTypeId: [{ value: '', disabled: true }],

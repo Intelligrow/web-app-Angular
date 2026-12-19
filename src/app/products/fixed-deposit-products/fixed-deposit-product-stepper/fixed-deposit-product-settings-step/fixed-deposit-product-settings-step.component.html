@@ -147,6 +147,10 @@
       {{ 'labels.inputs.Is Withhold Tax Applicable' | translate }}
     </mat-checkbox>
 
+    <mat-checkbox class="flex-48 margin-v" labelPosition="before" formControlName="autoRenewal">
+      {{ 'labels.inputs.Auto Renewal' | translate }}
+    </mat-checkbox>
+
     @if (fixedDepositProductSettingsForm.value.withHoldTax) {
       <mat-form-field class="flex-48">
         <mat-label>{{ 'labels.inputs.Tax Group' | translate }}</mat-label>

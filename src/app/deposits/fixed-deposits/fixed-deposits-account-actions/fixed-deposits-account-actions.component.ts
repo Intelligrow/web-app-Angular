@@ -18,6 +18,7 @@ import { AddChargeFixedDepositsAccountComponent } from './add-charge-fixed-depos
 import { PrematureCloseFixedDepositsAccountComponent } from './premature-close-fixed-deposits-account/premature-close-fixed-deposits-account.component';
 import { CloseFixedDepositsAccountComponent } from './close-fixed-deposits-account/close-fixed-deposits-account.component';
 import { FixedDepositsCashTransactionComponent } from './fixed-deposits-cash-transaction/fixed-deposits-cash-transaction.component';
+import { FixedDepositRenewComponent } from './renew-fixed-deposit-account/fixed-deposit-renew.component';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 
 /**
@@ -37,7 +38,8 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
     AddChargeFixedDepositsAccountComponent,
     PrematureCloseFixedDepositsAccountComponent,
     CloseFixedDepositsAccountComponent,
-    FixedDepositsCashTransactionComponent
+    FixedDepositsCashTransactionComponent,
+    FixedDepositRenewComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -56,6 +58,7 @@ export class FixedDepositsAccountActionsComponent {
     'Premature Close': boolean;
     'Withdrawn by Client': boolean;
     Withdrawal: boolean;
+    'Renew Account': boolean;
   } = {
     Approve: false,
     Reject: false,
@@ -66,7 +69,8 @@ export class FixedDepositsAccountActionsComponent {
     'Add Charge': false,
     'Premature Close': false,
     'Withdrawn by Client': false,
-    Withdrawal: false
+    Withdrawal: false,
+    'Renew Account': false
   };
 
   /**

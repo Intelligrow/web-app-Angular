@@ -85,7 +85,8 @@ export class FixedDepositProductSettingsStepComponent implements OnInit {
         preClosurePenalInterestOnTypeId: this.fixedDepositProductsTemplate.preClosurePenalInterestOnType
           ? this.fixedDepositProductsTemplate.preClosurePenalInterestOnType.id
           : '',
-        withHoldTax: this.fixedDepositProductsTemplate.withHoldTax
+        withHoldTax: this.fixedDepositProductsTemplate.withHoldTax,
+        autoRenewal: this.fixedDepositProductsTemplate.autoRenewal
       });
     }
 
@@ -130,7 +131,8 @@ export class FixedDepositProductSettingsStepComponent implements OnInit {
         Validators.min(0)
       ],
       preClosurePenalInterestOnTypeId: [''],
-      withHoldTax: [false]
+      withHoldTax: [false],
+      autoRenewal: [false]
     });
   }
 

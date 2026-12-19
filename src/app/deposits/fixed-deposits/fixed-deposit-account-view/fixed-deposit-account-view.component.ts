@@ -93,6 +93,16 @@ export class FixedDepositAccountViewComponent implements OnInit {
   currency: Currency;
   showTransactions = false;
 
+  get hasRenewalHistory(): boolean {
+    return Boolean(this.fixedDepositsAccountData?.autoRenewal && this.fixedDepositsAccountData?.history?.length);
+  }
+
+  get hasFdRenewalHistory(): boolean {
+    return Boolean(
+      this.fixedDepositsAccountData?.autoRenewal && this.fixedDepositsAccountData?.fixedDepositRenewelData?.length
+    );
+  }
+
   /**
    * Fetches fixed deposits account data from `resolve`
    * @param {ActivatedRoute} route Activated Route
@@ -168,6 +178,7 @@ export class FixedDepositAccountViewComponent implements OnInit {
       case 'Add Charge':
       case 'Withdrawn by Client':
       case 'Premature Close':
+      case 'Renew Account':
         this.router.navigate([`actions/${name}`], { relativeTo: this.route });
         break;
       case 'Modify Application':

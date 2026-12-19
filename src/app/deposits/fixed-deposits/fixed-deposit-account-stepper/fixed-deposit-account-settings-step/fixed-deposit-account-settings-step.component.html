@@ -88,7 +88,14 @@
       </mat-select>
     </mat-form-field>
 
-    <mat-divider class="flex-98"></mat-divider>
+    @if (autoRenewalEnabled) {
+      <mat-divider class="flex-98"></mat-divider>
+      <mat-checkbox class="flex-48 margin-v" labelPosition="before" formControlName="autoRenewal" [disabled]="true">
+        {{ 'labels.inputs.Auto Renewal' | translate }}
+      </mat-checkbox>
+
+      <mat-divider class="flex-98"></mat-divider>
+    }
 
     <h3 class="mat-h3 flex-23">{{ 'labels.heading.Interest Transfer' | translate }}</h3>
 
