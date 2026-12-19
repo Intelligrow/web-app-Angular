@@ -70,6 +70,22 @@
               }}
             </td>
           </tr>
+          @if (fixedDepositsAccountData.autoRenewal && currentRenewalCycle !== null) {
+            <tr>
+              <td>{{ 'labels.inputs.Current Renewal Cycle' | translate }}</td>
+              <td>{{ currentRenewalCycle }}</td>
+            </tr>
+          }
+          @if (
+            fixedDepositsAccountData.autoRenewal &&
+            fixedDepositsAccountData.oldFdId !== null &&
+            fixedDepositsAccountData.oldFdId !== undefined
+          ) {
+            <tr>
+              <td>{{ 'labels.inputs.Old FD ID' | translate }}</td>
+              <td>{{ fixedDepositsAccountData.oldFdId }}</td>
+            </tr>
+          }
           @if (fixedDepositsAccountData.withHoldTax) {
             <tr>
               <td>{{ 'labels.inputs.Tax Group' | translate }}</td>

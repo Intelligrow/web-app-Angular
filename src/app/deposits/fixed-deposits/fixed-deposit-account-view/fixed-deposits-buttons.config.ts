@@ -57,6 +57,10 @@ export class FixedDepositsButtonsConfiguration {
           {
             name: 'Calculate Interest',
             icon: 'fa fa-table'
+          },
+          {
+            name: 'Renew Account',
+            icon: 'fa fa-refresh'
           }
         ];
         break;

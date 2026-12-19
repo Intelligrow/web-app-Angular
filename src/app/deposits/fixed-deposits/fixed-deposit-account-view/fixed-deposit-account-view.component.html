@@ -94,9 +94,15 @@
 
       <mat-menu #accountMenu="matMenu">
         @for (button of buttonConfig.singleButtons; track button) {
-          <button mat-menu-item (click)="doAction(button.name)">
-            <i ngClass="{{ button.icon }}"></i> {{ button.name | translateKey: 'menus' }}
-          </button>
+          @if (button.name === 'Renew Account') {
+            <button mat-menu-item *mifosxHasPermission="'RENEWAL_FIXEDDEPOSITACCOUNT'" (click)="doAction(button.name)">
+              <i ngClass="{{ button.icon }}"></i> {{ button.name | translateKey: 'menus' }}
+            </button>
+          } @else {
+            <button mat-menu-item (click)="doAction(button.name)">
+              <i ngClass="{{ button.icon }}"></i> {{ button.name | translateKey: 'menus' }}
+            </button>
+          }
         }
 
         @if (buttonConfig.options.length) {
@@ -145,6 +151,28 @@
             {{ 'labels.inputs.Transactions' | translate }}
           </a>
         </span>
+      }
+      @if (hasRenewalHistory) {
+        <a
+          mat-tab-link
+          [routerLink]="['./renewal-history']"
+          routerLinkActive
+          #renewalHistory="routerLinkActive"
+          [active]="renewalHistory.isActive"
+        >
+          {{ 'labels.inputs.Renewal History' | translate }}
+        </a>
+      }
+      @if (hasFdRenewalHistory) {
+        <a
+          mat-tab-link
+          [routerLink]="['./fd-renewal-history']"
+          routerLinkActive
+          #fdRenewalHistory="routerLinkActive"
+          [active]="fdRenewalHistory.isActive"
+        >
+          {{ 'labels.inputs.FD Renewal History' | translate }}
+        </a>
       }
       <a
         mat-tab-link
