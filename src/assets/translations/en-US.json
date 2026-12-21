@@ -539,6 +539,9 @@
       "Home": "Home"
     },
     "buttons": {
+      "Create Data Dump": "Create Data Dump",
+      "Creating Data Dump": "Creating Data Dump...",
+      "Downloading": "Downloading...",
       "Accept Transfer": "Accept Transfer",
       "Actions": "Actions",
       "Activate": "Activate",
@@ -1182,6 +1185,7 @@
       "NotEqual": "Not equal"
     },
     "heading": {
+      "Data Dump": "Data Dump",
       "Breach Actions": "Breach Actions",
       "Delinquency & Breach": "Delinquency & Breach",
       "Interest": "Interest",
@@ -3516,6 +3520,14 @@
       "the Transaction Type": "the Transaction Type"
     },
     "text": {
+      "Data dumps for tenant": "Data dumps for tenant",
+      "Loading data dumps": "Loading data dumps...",
+      "No data dumps available": "No data dumps are available for this tenant yet.",
+      "Unable to load data dumps": "Unable to load data dumps. Please try again.",
+      "Unable to create data dump": "Unable to create the data dump. Please try again.",
+      "Unable to download data dump": "Unable to download the data dump. Please try again.",
+      "Create and download data dump": "Create and download data dump",
+      "Data Dump": "Data Dump",
       "Max": "Max",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "No Breach Actions",

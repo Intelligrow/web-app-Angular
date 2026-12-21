@@ -568,6 +568,39 @@
               </div>
             </div>
           </mat-list-item> -->
+          <mat-list-item [routerLink]="['data-dump']" *mifosxHasPermission="'ALL_FUNCTIONS'">
+            <div class="menu-list-item-content">
+              <div class="menu-left-section" [routerLink]="['data-dump']">
+                <mat-icon matListIcon>
+                  <fa-icon icon="archive" size="sm"></fa-icon>
+                </mat-icon>
+                <div matLine>
+                  {{ 'labels.heading.Data Dump' | translate }}
+                  @if (arrowBooleans[16]) {
+                    <p matLine [routerLink]="['data-tables']" class="menu-explanation">
+                      {{ 'labels.text.Create and download data dump' | translate }}
+                    </p>
+                  }
+                </div>
+              </div>
+              <div class="menu-right-section">
+                @if (!arrowBooleans[16]) {
+                  <fa-icon
+                    (click)="arrowBooleansToggle(16); $event.stopPropagation()"
+                    icon="arrow-down"
+                    size="md"
+                  ></fa-icon>
+                }
+                @if (arrowBooleans[16]) {
+                  <fa-icon
+                    (click)="arrowBooleansToggle(16); $event.stopPropagation()"
+                    icon="arrow-up"
+                    size="md"
+                  ></fa-icon>
+                }
+              </div>
+            </div>
+          </mat-list-item>
         </mat-nav-list>
       </div>
     </div>

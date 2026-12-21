@@ -14,6 +14,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { RunJobWithParamPayloadType } from './manage-jobs/scheduler-jobs/custom-parameters-popover/custom-parameters-popover.component';
 
+export interface DataDumpFileData {
+  fileName: string;
+  createdOn: string;
+  displayName: string;
+}
+
 /**
  * System service.
  */
@@ -32,6 +38,21 @@ export class SystemService {
    */
   getDataTables(): Observable<any> {
     return this.http.get('/datatables');
+  }
+
+  /** Creates a database dump for the active tenant. */
+  createDataDump(tenantId: string): Observable<{ fileName: string }> {
+    return this.http.post<{ fileName: string }>(`/datadump/createdump/${encodeURIComponent(tenantId)}`, {});
+  }
+
+  /** Lists database dumps available to the active tenant. */
+  getDataDumps(tenantId: string): Observable<DataDumpFileData[]> {
+    return this.http.get<DataDumpFileData[]>(`/datadump/listdump/${encodeURIComponent(tenantId)}`);
+  }
+
+  /** Downloads a tenant database dump. */
+  downloadDataDump(fileName: string): Observable<Blob> {
+    return this.http.get(`/datadump/downloaddump/${encodeURIComponent(fileName)}`, { responseType: 'blob' });
   }
 
   /**
