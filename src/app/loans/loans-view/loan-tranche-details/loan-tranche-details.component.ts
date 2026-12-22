@@ -230,7 +230,8 @@ export class LoanTrancheDetailsComponent extends LoanAccountTabBaseComponent imp
 
     const data = {
       title: 'Edit Disbursement Details',
-      layout: { addButtonText: 'Save' },
+
+      layout: { addButtonText: 'Save Changes' },
       formfields: this.buildForm(expectedDisbursementDate, principal)
     };
     const disbursementDialogRef = this.dialog.open(FormDialogComponent, { data });
