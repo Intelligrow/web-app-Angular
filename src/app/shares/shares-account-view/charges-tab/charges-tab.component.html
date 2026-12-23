@@ -89,28 +89,30 @@
             </span>
           }
           @if (sharesAccountData.status.value === 'Active') {
-            <span>
-              <button
-                class="account-action-button"
-                mat-raised-button
-                color="primary"
-                matTooltip="{{ 'tooltips.Pay Charge' | translate }}"
-                *mifosxHasPermission="'PAY_SHARESACCOUNTCHARGE'"
-                (click)="routeEdit($event); payCharge(charge.id)"
-              >
-                <i class="fa fa-dollar"></i>
-              </button>
-              <button
-                class="account-action-button"
-                mat-raised-button
-                color="primary"
-                matTooltip="{{ 'tooltips.Waive Charge' | translate }}"
-                *mifosxHasPermission="'WAIVE_SHARESACCOUNTCHARGE'"
-                (click)="routeEdit($event); waiveCharge(charge.id)"
-              >
-                <i class="fa fa-flag"></i>
-              </button>
-            </span>
+            @if (charge.amountOutstanding > 0) {
+              <span>
+                <button
+                  class="account-action-button"
+                  mat-raised-button
+                  color="primary"
+                  matTooltip="{{ 'tooltips.Pay Charge' | translate }}"
+                  *mifosxHasPermission="'PAY_SHARESACCOUNTCHARGE'"
+                  (click)="routeEdit($event); payCharge(charge.id)"
+                >
+                  <i class="fa fa-dollar"></i>
+                </button>
+                <button
+                  class="account-action-button"
+                  mat-raised-button
+                  color="primary"
+                  matTooltip="{{ 'tooltips.Waive Charge' | translate }}"
+                  *mifosxHasPermission="'WAIVE_SHARESACCOUNTCHARGE'"
+                  (click)="routeEdit($event); waiveCharge(charge.id)"
+                >
+                  <i class="fa fa-flag"></i>
+                </button>
+              </span>
+            }
           }
         </td>
       </ng-container>

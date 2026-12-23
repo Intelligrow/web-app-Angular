@@ -338,6 +338,7 @@
               </div>
             </div>
             <div class="acc-actions" (click)="$event.stopPropagation()">
+              <!-- Active Account: Deposit and Withdraw -->
               @if (saving.status?.active) {
                 <button
                   class="row-action primary"
@@ -347,6 +348,7 @@
                 >
                   <i class="fa fa-arrow-up"></i>
                 </button>
+
                 <button
                   class="row-action"
                   matTooltip="{{ 'tooltips.Withdraw' | translate }}"
@@ -356,14 +358,39 @@
                   <i class="fa fa-arrow-down"></i>
                 </button>
               }
+              <!-- Pending Approval: Approve -->
               @if (saving.status?.submittedAndPendingApproval) {
                 <button
                   class="row-action primary"
+                  *mifosxHasPermission="'APPROVE_SAVINGSACCOUNT'"
                   matTooltip="{{ 'tooltips.Approve' | translate }}"
                   (click)="routeEdit($event)"
                   [routerLink]="['../', 'savings-accounts', saving.id, 'actions', 'Approve']"
                 >
                   <i class="fa fa-check"></i>
+                </button>
+              }
+
+              <!-- Approved: Activate and Undo Approval -->
+              @if (saving.status?.approved) {
+                <button
+                  class="row-action primary"
+                  *mifosxHasPermission="'ACTIVATE_SAVINGSACCOUNT'"
+                  matTooltip="Activate"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'savings-accounts', saving.id, 'actions', 'Activate']"
+                >
+                  <i class="fa fa-check"></i>
+                </button>
+
+                <button
+                  class="row-action"
+                  *mifosxHasPermission="'UNDOAPPROVAL_SAVINGSACCOUNT'"
+                  matTooltip="Undo Approval"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'savings-accounts', saving.id, 'actions', 'Undo Approval']"
+                >
+                  <i class="fa fa-undo"></i>
                 </button>
               }
             </div>
@@ -432,6 +459,28 @@
                   [routerLink]="['../', 'fixed-deposits-accounts', fixed.id, 'actions', 'Approve']"
                 >
                   <i class="fa fa-check"></i>
+                </button>
+              }
+
+              @if (fixed.status?.approved) {
+                <button
+                  class="row-action primary"
+                  *mifosxHasPermission="'ACTIVATE_FIXEDDEPOSITACCOUNT'"
+                  matTooltip="Activate"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'fixed-deposits-accounts', fixed.id, 'actions', 'Activate']"
+                >
+                  <i class="fa fa-check"></i>
+                </button>
+
+                <button
+                  class="row-action"
+                  *mifosxHasPermission="'APPROVALUNDO_FIXEDDEPOSITACCOUNT'"
+                  matTooltip="Undo Approval"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'fixed-deposits-accounts', fixed.id, 'actions', 'Undo Approval']"
+                >
+                  <i class="fa fa-undo"></i>
                 </button>
               }
             </div>
@@ -507,6 +556,28 @@
                   <i class="fa fa-check"></i>
                 </button>
               }
+
+              @if (recurring.status?.approved) {
+                <button
+                  class="row-action primary"
+                  *mifosxHasPermission="'ACTIVATE_RECURRINGDEPOSITACCOUNT'"
+                  matTooltip="Activate"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'recurring-deposits-accounts', recurring.id, 'actions', 'Activate']"
+                >
+                  <i class="fa fa-check"></i>
+                </button>
+
+                <button
+                  class="row-action"
+                  *mifosxHasPermission="'APPROVALUNDO_RECURRINGDEPOSITACCOUNT'"
+                  matTooltip="Undo Approval"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'recurring-deposits-accounts', recurring.id, 'actions', 'Undo Approval']"
+                >
+                  <i class="fa fa-undo"></i>
+                </button>
+              }
             </div>
           </div>
         } @empty {
@@ -566,11 +637,34 @@
               @if (share.status?.submittedAndPendingApproval) {
                 <button
                   class="row-action primary"
+                  *mifosxHasPermission="'APPROVE_SHAREACCOUNT'"
                   matTooltip="{{ 'tooltips.Approve' | translate }}"
                   (click)="routeEdit($event)"
                   [routerLink]="['../', 'shares-accounts', share.id, 'actions', 'Approve']"
                 >
                   <i class="fa fa-check"></i>
+                </button>
+              }
+
+              @if (share.status?.approved) {
+                <button
+                  class="row-action primary"
+                  *mifosxHasPermission="'ACTIVATE_SHAREACCOUNT'"
+                  matTooltip="Activate"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'shares-accounts', share.id, 'actions', 'Activate']"
+                >
+                  <i class="fa fa-check"></i>
+                </button>
+
+                <button
+                  class="row-action"
+                  *mifosxHasPermission="'UNDOAPPROVAL_SHAREACCOUNT'"
+                  matTooltip="Undo Approval"
+                  (click)="routeEdit($event)"
+                  [routerLink]="['../', 'shares-accounts', share.id, 'actions', 'Undo Approval']"
+                >
+                  <i class="fa fa-undo"></i>
                 </button>
               }
             </div>
