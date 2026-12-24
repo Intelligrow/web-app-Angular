@@ -30,16 +30,23 @@
                   [ngClass]="sharesAccountData.status.code | statusLookup"
                   [matTooltip]="sharesAccountData.status.value"
                 ></i>
-                <span class="m-r-5">{{ 'labels.inputs.Share Product' | translate }} :</span>
-                <span class="m-r-5"
-                  ><mifosx-long-text textValue="{{ sharesAccountData.productName }}"></mifosx-long-text
-                ></span>
-                <mifosx-account-number
-                  accountNo="{{ sharesAccountData.accountNo }}"
-                  display="left"
-                ></mifosx-account-number>
               </h3>
-              <span class="shares-overview">
+              <span class="product-row">
+                <span class="m-r-5">{{ 'labels.inputs.Share Product' | translate }} :</span>
+                <span class="m-r-5">
+                  <mifosx-long-text textValue="{{ sharesAccountData.productName }}"></mifosx-long-text>
+                </span>
+              </span>
+              <span class="account-number-row">
+                <span class="m-r-5">{{ 'labels.inputs.Account Number' | translate }} :</span>
+                <span class="m-r-5">
+                  <mifosx-account-number
+                    accountNo="{{ sharesAccountData.accountNo }}"
+                    display="left"
+                  ></mifosx-account-number>
+                </span>
+              </span>
+              <span class="shares-overview client-name-row">
                 <span class="m-r-10"
                   >{{ 'labels.text.' + entityType | translate }} {{ 'labels.inputs.name' | translate }} :</span
                 >{{ sharesAccountData.clientName || sharesAccountData.groupName }}
@@ -49,29 +56,22 @@
                   </span>
                 }
               </span>
-              <div>
-                <table class="account-overview">
-                  <tbody>
-                    <tr>
-                      <td>{{ 'labels.inputs.Current Market Price' | translate }} :</td>
-                      <td>{{ sharesAccountData.currentMarketPrice | formatNumber }}</td>
-                    </tr>
-                    @if (sharesAccountData.lockinPeriod) {
-                      <tr>
-                        <td>{{ 'labels.inputs.Lockin Period' | translate }} :</td>
-                        <td>
-                          {{ sharesAccountData.lockinPeriod }}
-                          {{ sharesAccountData.lockPeriodTypeEnum.value | translateKey: 'catalogs' }}
-                        </td>
-                      </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
+              <span class="market-price-row">
+                <span class="m-r-5">{{ 'labels.inputs.Current Market Price' | translate }} :</span>
+                <span>{{ sharesAccountData.currentMarketPrice | formatNumber }}</span>
+              </span>
+              @if (sharesAccountData.lockinPeriod) {
+                <span class="lockin-period-row">
+                  <span class="m-r-5">{{ 'labels.inputs.Lockin Period' | translate }} :</span>
+                  <span>
+                    {{ sharesAccountData.lockinPeriod }}
+                    {{ sharesAccountData.lockPeriodTypeEnum.value | translateKey: 'catalogs' }}
+                  </span>
+                </span>
+              }
             </div>
 
-            <span class="flex-auto"></span>
-            <div class="flex-40">
+            <div class="flex-40 share-account-actions">
               @if (buttonConfig.singleButtons.length > 0) {
                 <button
                   mat-icon-button

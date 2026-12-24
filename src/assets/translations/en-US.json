@@ -3478,6 +3478,8 @@
       "Overpaid": "Overpaid",
       "Pending": "Pending",
       "Rejected": "Rejected",
+      "Dividend Posted": "Dividend Posted",
+      "Dividend Initiated": "Dividend Initiated",
       "Submitted and pending approval": "Submitted and pending approval",
       "Transfer in progress": "Transfer in progress",
       "Transfer on hold": "Transfer on hold",

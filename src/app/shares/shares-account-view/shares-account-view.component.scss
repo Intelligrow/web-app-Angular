@@ -10,7 +10,22 @@
   font-size: 14px;
 }
 
-.account-overview {
-  min-width: 60%;
-  font-weight: 400;
+.header {
+  position: relative;
+}
+
+.product-row,
+.account-number-row,
+.client-name-row,
+.market-price-row,
+.lockin-period-row {
+  display: block;
+}
+
+.share-account-actions {
+  display: flex;
+  justify-content: flex-end;
+  position: absolute;
+  top: 16px;
+  right: 16px;
 }
