@@ -32,11 +32,21 @@
                 ></i>
                 {{ 'labels.inputs.Fixed Deposit Product' | translate }} :
                 {{ fixedDepositsAccountData.depositProductName }}
-                <mifosx-account-number accountNo="{{ fixedDepositsAccountData.accountNo }}"></mifosx-account-number>
               </h3>
+              <span class="account-number-row">
+                <span class="m-r-5">{{ 'labels.inputs.Account Number' | translate }} :</span>
+                <mifosx-account-number
+                  accountNo="{{ fixedDepositsAccountData.accountNo }}"
+                  display="left"
+                ></mifosx-account-number>
+              </span>
+              <br />
               <span class="account-overview">
                 <span class="m-r-10">{{ 'labels.text.' + entityType | translate }} :</span>
                 {{ fixedDepositsAccountData.clientName || fixedDepositsAccountData.groupName }}
+                @if (fixedDepositsAccountData.clientId) {
+                  <span class="m-l-10">({{ fixedDepositsAccountData.clientId }})</span>
+                }
                 @if (fixedDepositsAccountData.clientAccountNo) {
                   <span class="m-l-10">
                     <mifosx-account-number

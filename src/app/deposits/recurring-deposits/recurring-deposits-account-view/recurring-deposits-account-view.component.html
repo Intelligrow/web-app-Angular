@@ -32,8 +32,11 @@
                 ></i>
                 {{ 'labels.inputs.Recurring Deposit' | translate }} :
                 {{ recurringDepositsAccountData.depositProductName }}
-                <mifosx-account-number accountNo="{{ recurringDepositsAccountData.accountNo }}"></mifosx-account-number>
               </h3>
+              <div class="account-overview">
+                <span class="m-r-5">{{ 'labels.inputs.Account Number' | translate }}:</span>
+                <mifosx-account-number accountNo="{{ recurringDepositsAccountData.accountNo }}"></mifosx-account-number>
+              </div>
               <span class="account-overview">
                 {{ 'labels.text.' + entityType | translate }} {{ 'labels.inputs.name' | translate }}:
                 {{ recurringDepositsAccountData.clientName || recurringDepositsAccountData.groupName }}
