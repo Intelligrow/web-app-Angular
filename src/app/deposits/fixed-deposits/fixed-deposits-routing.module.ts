@@ -31,6 +31,8 @@ import { FixedDepositsAccountActionsResolver } from './common-resolvers/fixed-de
 import { FixedDepositsAccountTemplateResolver } from './common-resolvers/fixed-deposit-account-template.resolver';
 import { FixedDepositsAccountAndTemplateResolver } from './common-resolvers/fixed-deposit-account-and-template.resolver';
 import { GeneralTabComponent } from './fixed-deposit-account-view/general-tab/general-tab.component';
+import { RenewalHistoryTabComponent } from './fixed-deposit-account-view/renewal-history-tab/renewal-history-tab.component';
+import { FdRenewalHistoryTabComponent } from './fixed-deposit-account-view/fd-renewal-history-tab/fd-renewal-history-tab.component';
 
 const routes: Routes = [
   {
@@ -87,6 +89,16 @@ const routes: Routes = [
                   breadcrumb: 'Transactions',
                   routeParamBreadcrumb: false
                 }
+              },
+              {
+                path: 'renewal-history',
+                component: RenewalHistoryTabComponent,
+                data: { title: 'Renewal History', breadcrumb: 'Renewal History', routeParamBreadcrumb: false }
+              },
+              {
+                path: 'fd-renewal-history',
+                component: FdRenewalHistoryTabComponent,
+                data: { title: 'FD Renewal History', breadcrumb: 'FD Renewal History', routeParamBreadcrumb: false }
               },
               {
                 path: 'charges',

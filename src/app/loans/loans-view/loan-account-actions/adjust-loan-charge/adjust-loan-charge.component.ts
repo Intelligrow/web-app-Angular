@@ -81,7 +81,7 @@ export class AdjustLoanChargeComponent extends LoanAccountActionsBaseComponent i
   createAdjustLoanChargeForm() {
     this.adjustLoanChargeForm = this.formBuilder.group({
       amount: [
-        this.chargeData.amount,
+        this.chargeData.amountOutstanding,
         Validators.required
       ],
       externalId: '',

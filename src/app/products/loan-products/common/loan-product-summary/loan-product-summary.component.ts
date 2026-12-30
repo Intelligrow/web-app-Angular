@@ -551,6 +551,18 @@ export class LoanProductSummaryComponent extends LoanProductBaseComponent implem
     }
   }
 
+  getBorrowerCycleCondition(condition: any): string {
+    if (condition && typeof condition === 'object') {
+      return condition.value;
+    }
+
+    const conditionOption = this.loanProductsTemplate?.valueConditionTypeOptions?.find(
+      (option: OptionData) => option.id === condition
+    );
+
+    return conditionOption?.value ?? String(condition ?? '');
+  }
+
   optionDataLookUp(itemId: any, optionsData: any[]): OptionData {
     let optionData: OptionData | null = null;
     optionsData.some((o: any) => {
@@ -723,6 +735,17 @@ export class LoanProductSummaryComponent extends LoanProductBaseComponent implem
 
   enableNearBreach(): boolean {
     return this.loanProductService.isWorkingCapital && this.getNearBreach() !== null;
+  }
+
+  hasMinMax(minValue: unknown, maxValue: unknown): boolean {
+    if (this.isViewAction) {
+      return minValue != null || maxValue != null;
+    }
+    return true;
+  }
+
+  hasValue(value: unknown): boolean {
+    return value != null;
   }
 
   getAccountingRuleName(value: string): string {

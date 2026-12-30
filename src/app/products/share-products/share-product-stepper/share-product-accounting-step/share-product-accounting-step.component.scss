@@ -19,18 +19,43 @@ mat-divider {
   margin: 1em 0 2em;
 }
 
-.margin-t {
-  margin-top: 1em;
-}
-
 .radio-group-spacing {
   display: flex;
   gap: 2rem;
   flex-direction: row;
 }
 
+.accounting-fields {
+  display: flex;
+  flex: 0 0 98%;
+  flex-direction: column;
+  width: 98%;
+}
+
+.accounting-fields mifosx-gl-account-selector,
+.accounting-fields mat-divider {
+  width: 100%;
+}
+
+/* Center Previous and Next buttons */
+.accounting-step-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 40px;
+  padding: 12px 0;
+}
+
 @media (width <= 768px) {
   .radio-group-spacing {
     flex-direction: column;
+  }
+
+  .accounting-step-actions {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }

@@ -157,6 +157,13 @@
     <span class="flex-60">{{ fixedDepositAccountData.transferInterestToSavings | yesNo }}</span>
   </div>
 
+  @if (fixedDepositAccountData.autoRenewal) {
+    <div class="layout-row flex-100">
+      <span class="flex-40">{{ 'labels.inputs.Auto Renewal' | translate }}:</span>
+      <span class="flex-60">{{ fixedDepositAccountData.autoRenewal | yesNo }}</span>
+    </div>
+  }
+
   <div class="layout-row flex-100" *ngIf="fixedDepositAccountData.transferInterestToSavings">
     <span class="flex-40">{{ 'labels.inputs.Linked Savings Account' | translate }}</span>
     <span class="flex-60">{{

@@ -51,6 +51,16 @@ export class FixedDepositsService {
   }
 
   /**
+   * Renews a fixed deposit account.
+   * @param accountId Account Id
+   * @param data Renewal data
+   * @returns {Observable<any>} Renewal response.
+   */
+  renewFixedDepositAccount(accountId: string, data: any): Observable<any> {
+    return this.http.post(`/fixeddepositaccounts/${accountId}/renewAccount`, data);
+  }
+
+  /**
    * @param {string} accountId Fixed Deposits Account Id
    * @param {string} transactionId Transaction Id
    * @returns {Observable<any>}

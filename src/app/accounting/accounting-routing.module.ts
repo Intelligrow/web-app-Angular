@@ -209,10 +209,13 @@ const routes: Routes = [
                 },
                 {
                   path: 'view/:id',
-                  data: { title: 'View GL Account', routeResolveBreadcrumb: [
+                  data: {
+                    title: 'View GL Account',
+                    routeResolveBreadcrumb: [
                       'glAccountAndChartOfAccountsTemplate',
                       'name'
-                    ] },
+                    ]
+                  },
                   resolve: {
                     glAccountAndChartOfAccountsTemplate: GlAccountAndChartOfAccountsTemplateResolver
                   },
@@ -295,10 +298,13 @@ const routes: Routes = [
             },
             {
               path: 'view/:id',
-              data: { title: 'View Accounting Rule', routeResolveBreadcrumb: [
+              data: {
+                title: 'View Accounting Rule',
+                routeResolveBreadcrumb: [
                   'accountingRule',
                   'name'
-                ] },
+                ]
+              },
               resolve: {
                 accountingRule: AccountingRuleResolver
               },
@@ -348,7 +354,7 @@ const routes: Routes = [
               resolve: {
                 provisioningEntry: ProvisioningEntryResolver,
                 provisioningEntryEntries: ProvisioningEntryEntriesResolver,
-                office: OfficesResolver,
+                offices: OfficesResolver,
                 loanProducts: LoanProductsResolver,
                 provisioningCategories: ProvisioningCategoriesResolver
               }

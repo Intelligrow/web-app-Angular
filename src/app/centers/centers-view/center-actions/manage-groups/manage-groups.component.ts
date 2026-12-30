@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, AfterViewInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, AfterViewInit, ChangeDetectorRef, inject } from '@angular/core';
 import { UntypedFormControl, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
@@ -45,6 +45,7 @@ export class ManageGroupsComponent implements AfterViewInit {
   private route = inject(ActivatedRoute);
   private centersService = inject(CentersService);
   private groupsService = inject(GroupsService);
+  private cdr = inject(ChangeDetectorRef);
   dialog = inject(MatDialog);
 
   /** Center Data */
@@ -89,25 +90,27 @@ export class ManageGroupsComponent implements AfterViewInit {
    * Add group.
    */
   addGroup() {
-    if (this.groupMembers !== null && this.groupMembers !== undefined) {
-      if (!this.groupMembers.includes(this.groupChoice.value)) {
-        this.centersService
-          .executeCenterActionCommand(this.centerData.id, 'associateGroups', {
-            groupMembers: [this.groupChoice.value.id]
-          })
-          .subscribe(() => {
-            this.groupMembers.push(this.groupChoice.value);
-          });
-      }
-    } else {
-      this.centersService
-        .executeCenterActionCommand(this.centerData.id, 'associateGroups', {
-          groupMembers: [this.groupChoice.value.id]
-        })
-        .subscribe(() => {
-          this.groupMembers.push(this.groupChoice.value);
-        });
+    const selectedGroup = this.groupChoice.value;
+
+    if (!selectedGroup?.id) {
+      return;
     }
+
+    if (this.groupMembers.some((member) => member.id === selectedGroup.id)) {
+      return;
+    }
+
+    this.centersService
+      .executeCenterActionCommand(this.centerData.id, 'associateGroups', {
+        groupMembers: [selectedGroup.id]
+      })
+      .subscribe(() => {
+        this.groupMembers = [
+          ...this.groupMembers,
+          selectedGroup
+        ];
+        this.cdr.markForCheck();
+      });
   }
 
   /**
@@ -118,12 +121,16 @@ export class ManageGroupsComponent implements AfterViewInit {
     const removeMemberDialogRef = this.dialog.open(DeleteDialogComponent, {
       data: { deleteContext: `group member: ${group.name}` }
     });
+
     removeMemberDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
+      if (response?.delete) {
         this.centersService
-          .executeCenterActionCommand(this.centerData.id, 'disassociateGroups', { groupMembers: [group.id] })
+          .executeCenterActionCommand(this.centerData.id, 'disassociateGroups', {
+            groupMembers: [group.id]
+          })
           .subscribe(() => {
-            this.groupMembers.splice(index, 1);
+            this.groupMembers = this.groupMembers.filter((_, memberIndex) => memberIndex !== index);
+            this.cdr.markForCheck();
           });
       }
     });
