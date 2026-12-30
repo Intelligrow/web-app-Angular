@@ -78,7 +78,7 @@
           mat-cell
           *matCellDef="let loan"
           class="view-details"
-          [routerLink]="['../../clients', loan.clientId, 'loans', loan.loanId, 'general']"
+          [routerLink]="['/clients', loan.clientId, 'loans-accounts', loan.loanId, 'general']"
         >
           {{ loan.loanAccountNumber }}
         </td>
