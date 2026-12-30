@@ -115,10 +115,10 @@
   </div>
 
   @if (shareProduct.marketPricePeriods.length) {
-    <div class="layout-row-wrap responsive-column flex-fill">
-      <h3 class="mat-h3 flex-fill">{{ 'labels.inputs.Market Price Period' | translate }}</h3>
-      <mat-divider class="flex-fill"></mat-divider>
-      <table class="flex-fill mat-elevation-z1" mat-table [dataSource]="shareProduct.marketPricePeriods">
+    <div class="flex-fill margin-t chargesMp-section">
+      <h3 class="flex-fill">{{ 'labels.inputs.Market Price Period' | translate }}</h3>
+      <mat-divider></mat-divider>
+      <table class="mat-elevation-z1 chargesMp-table" mat-table [dataSource]="shareProduct.marketPricePeriods">
         <ng-container matColumnDef="fromDate">
           <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.From Date' | translate }}</th>
           <td mat-cell *matCellDef="let marketPricePeriod">
@@ -138,10 +138,10 @@
   }
 
   @if (shareProduct.chargesSelected.length) {
-    <div class="layout-row-wrap responsive-column flex-fill">
-      <h3 class="mat-h3 flex-fill">{{ 'labels.heading.Charges' | translate }}</h3>
-      <mat-divider class="flex-fill"></mat-divider>
-      <table class="flex-fill mat-elevation-z1" mat-table [dataSource]="shareProduct.chargesSelected">
+    <div class="flex-fill margin-t chargesMp-section">
+      <h3 class="flex-fill">{{ 'labels.heading.Charges' | translate }}</h3>
+      <mat-divider></mat-divider>
+      <table class="mat-elevation-z1 chargesMp-table" mat-table [dataSource]="shareProduct.chargesSelected">
         <ng-container matColumnDef="name">
           <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Name' | translate }}</th>
           <td mat-cell *matCellDef="let charge">

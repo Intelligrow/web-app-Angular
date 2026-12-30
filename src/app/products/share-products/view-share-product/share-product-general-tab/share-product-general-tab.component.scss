@@ -19,3 +19,16 @@
   font-weight: 300;
   color: $status-approved;
 }
+
+.chargesMp-section {
+  display: block;
+  width: 100%;
+}
+
+.chargesMp-section mat-divider {
+  width: 100%;
+}
+
+.chargesMp-table {
+  table-layout: auto;
+}
