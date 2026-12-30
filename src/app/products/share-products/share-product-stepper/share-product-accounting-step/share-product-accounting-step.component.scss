@@ -19,10 +19,6 @@ mat-divider {
   margin: 1em 0 2em;
 }
 
-.margin-t {
-  margin-top: 1em;
-}
-
 .radio-group-spacing {
   display: flex;
   gap: 2rem;
@@ -56,5 +52,10 @@ mat-divider {
 @media (width <= 768px) {
   .radio-group-spacing {
     flex-direction: column;
+  }
+
+  .accounting-step-actions {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }

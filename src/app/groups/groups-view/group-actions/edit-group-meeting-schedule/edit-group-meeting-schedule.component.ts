@@ -73,7 +73,7 @@ export class EditGroupMeetingScheduleComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.maxDate = this.settingsService.businessDate;
+    this.maxDate = new Date(2100, 0, 1);
     this.createEditMeetingScheduleForm();
   }
 
@@ -101,12 +101,14 @@ export class EditGroupMeetingScheduleComponent implements OnInit {
     const locale = this.settingsService.language.code;
     const dateFormat = this.settingsService.dateFormat;
     const reschedulebasedOnMeetingDates = true;
-    const prevOldDate: Date = new Date(this.groupEditMeetingScheduleForm.value.presentMeetingDate);
-    const prevNewDate: Date = this.groupEditMeetingScheduleForm.value.newMeetingDate;
-    if (groupEditMeetingScheduleFormData.presentMeetingDate instanceof Date) {
+    const rawOld = this.groupEditMeetingScheduleForm.value.presentMeetingDate;
+    const rawNew = this.groupEditMeetingScheduleForm.value.newMeetingDate;
+    const prevOldDate: Date = Array.isArray(rawOld) ? new Date(rawOld[0], rawOld[1] - 1, rawOld[2]) : new Date(rawOld);
+    const prevNewDate: Date = Array.isArray(rawNew) ? new Date(rawNew[0], rawNew[1] - 1, rawNew[2]) : new Date(rawNew);
+    if (rawOld) {
       groupEditMeetingScheduleFormData.presentMeetingDate = this.dateUtils.formatDate(prevOldDate, dateFormat);
     }
-    if (groupEditMeetingScheduleFormData.newMeetingDate instanceof Date) {
+    if (rawNew) {
       groupEditMeetingScheduleFormData.newMeetingDate = this.dateUtils.formatDate(prevNewDate, dateFormat);
     }
     const data = {

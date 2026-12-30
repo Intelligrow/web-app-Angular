@@ -1,0 +1,37 @@
+<!--
+  Copyright since 2025 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+<div class="tab-container mat-typography">
+  <div class="mat-elevation-z1 m-b-25">
+    <h3>{{ 'labels.inputs.FD Renewal History' | translate }}</h3>
+    <table mat-table [dataSource]="renewalHistory">
+      <ng-container matColumnDef="fdtype">
+        <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.FD ID' | translate }}</th>
+        <td mat-cell *matCellDef="let record">{{ record.fdtype }}</td>
+      </ng-container>
+      <ng-container matColumnDef="reneweltype">
+        <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Renewal ID' | translate }}</th>
+        <td mat-cell *matCellDef="let record">{{ record.reneweltype }}</td>
+      </ng-container>
+      <ng-container matColumnDef="withdrawamount">
+        <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Withdraw Amount' | translate }}</th>
+        <td mat-cell *matCellDef="let record">{{ record.withdrawamount | formatNumber }}</td>
+      </ng-container>
+      <ng-container matColumnDef="transactionamount">
+        <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Renewal Amount' | translate }}</th>
+        <td mat-cell *matCellDef="let record">{{ record.transactionamount | formatNumber }}</td>
+      </ng-container>
+      <ng-container matColumnDef="fullrenewal">
+        <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Full Renewal' | translate }}</th>
+        <td mat-cell *matCellDef="let record">{{ record.fullrenewal }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+</div>

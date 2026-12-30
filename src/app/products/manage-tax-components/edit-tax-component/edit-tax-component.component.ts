@@ -76,10 +76,14 @@ export class EditTaxComponentComponent implements OnInit {
    * Edit tax component form.
    */
   editTaxComponent() {
-    const creditAccountTypeValue = this.taxComponentData?.creditAccountType?.value
-      ? this.translateService.instant(`labels.inputs.accounting.${this.taxComponentData.creditAccountType.value}`)
-      : null;
+    const accountTypeLabel = (value?: string) => {
+      const type = value?.split('.')[1]?.toUpperCase();
+      return type ? this.translateService.instant(`labels.inputs.accounting.${type}`) : null;
+    };
 
+    const debitAccountTypeValue = accountTypeLabel(this.taxComponentData?.debitAccountType?.value);
+    const debitAccountName = this.taxComponentData?.debitAccount?.name ?? null;
+    const creditAccountTypeValue = accountTypeLabel(this.taxComponentData?.creditAccountType?.value);
     const creditAccountName = this.taxComponentData?.creditAccount?.name ?? null;
 
     this.taxComponentForm = this.formBuilder.group({
@@ -102,7 +106,9 @@ export class EditTaxComponentComponent implements OnInit {
           disabled: true
         }
       ],
-      creditAccount: [{ value: creditAccountName, disabled: true }]
+      creditAccount: [{ value: creditAccountName, disabled: true }],
+      debitAccountType: [{ value: debitAccountTypeValue, disabled: true }],
+      debitAccount: [{ value: debitAccountName, disabled: true }]
     });
   }
 

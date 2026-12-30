@@ -725,6 +725,17 @@ export class LoanProductSummaryComponent extends LoanProductBaseComponent implem
     return this.loanProductService.isWorkingCapital && this.getNearBreach() !== null;
   }
 
+  hasMinMax(minValue: unknown, maxValue: unknown): boolean {
+    if (this.isViewAction) {
+      return minValue != null || maxValue != null;
+    }
+    return true;
+  }
+
+  hasValue(value: unknown): boolean {
+    return value != null;
+  }
+
   getAccountingRuleName(value: string): string {
     return this.accounting.getAccountRuleName(value.toUpperCase());
   }

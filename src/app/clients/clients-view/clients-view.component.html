@@ -129,7 +129,7 @@
           </table>
         </div>
         <div class="flex-50">
-          <table class="account-overview">
+          <table class="account-overview client-metadata-right">
             <tbody>
               @if (clientViewData.groups.length > 0) {
                 <tr>
@@ -139,7 +139,9 @@
                   <td>
                     @for (group of clientViewData.groups; track group) {
                       <span>
-                        <span class="m-r-3">{{ group.name }}</span>
+                        <a class="m-r-3" [routerLink]="['/groups', group.id, 'general']">
+                          {{ group.name }}
+                        </a>
                       </span>
                     }
                   </td>

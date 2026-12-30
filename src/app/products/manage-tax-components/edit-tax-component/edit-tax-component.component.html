@@ -46,7 +46,19 @@
               <input matInput formControlName="creditAccount" />
             </mat-form-field>
           }
+          @if (taxComponentData?.debitAccountType?.value) {
+            <mat-form-field>
+              <mat-label>{{ 'labels.inputs.Debit Account Type' | translate }}</mat-label>
+              <input matInput formControlName="debitAccountType" />
+            </mat-form-field>
+          }
 
+          @if (taxComponentData?.debitAccount?.name) {
+            <mat-form-field>
+              <mat-label>{{ 'labels.inputs.Debit Account' | translate }}</mat-label>
+              <input matInput formControlName="debitAccount" />
+            </mat-form-field>
+          }
           <mat-form-field (click)="startDatePicker.open()">
             <mat-label>{{ 'labels.inputs.Start Date' | translate }}</mat-label>
             <input
