@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, AfterViewInit, ChangeDetectorRef, inject } from '@angular/core';
 import { FormGroup, FormBuilder, UntypedFormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 
@@ -50,6 +50,7 @@ export class ManageGroupMembersComponent implements AfterViewInit {
   private route = inject(ActivatedRoute);
   private groupsService = inject(GroupsService);
   private clientsService = inject(ClientsService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
   dialog = inject(MatDialog);
 
   /** Group Data */
@@ -94,13 +95,25 @@ export class ManageGroupMembersComponent implements AfterViewInit {
    * Add client.
    */
   addClient() {
-    if (!this.clientMembers.includes(this.clientChoice.value)) {
-      this.groupsService
-        .executeGroupCommand(this.groupData.id, 'associateClients', { clientMembers: [this.clientChoice.value.id] })
-        .subscribe(() => {
-          this.clientMembers.push(this.clientChoice.value);
-        });
+    const selectedClient = this.clientChoice.value;
+
+    if (!selectedClient || this.clientMembers.some((member) => member.id === selectedClient.id)) {
+      return;
     }
+
+    this.groupsService
+      .executeGroupCommand(this.groupData.id, 'associateClients', {
+        clientMembers: [selectedClient.id]
+      })
+      .subscribe(() => {
+        this.clientMembers = [
+          ...this.clientMembers,
+          selectedClient
+        ];
+        this.clientChoice.reset('');
+        this.clientsData = [];
+        this.changeDetectorRef.markForCheck();
+      });
   }
 
   /**
@@ -112,12 +125,16 @@ export class ManageGroupMembersComponent implements AfterViewInit {
     const removeMemberDialogRef = this.dialog.open(DeleteDialogComponent, {
       data: { deleteContext: `client member: ${client.displayName}` }
     });
+
     removeMemberDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
+      if (response?.delete) {
         this.groupsService
-          .executeGroupCommand(this.groupData.id, 'disassociateClients', { clientMembers: [client.id] })
+          .executeGroupCommand(this.groupData.id, 'disassociateClients', {
+            clientMembers: [client.id]
+          })
           .subscribe(() => {
-            this.clientMembers.splice(index, 1);
+            this.clientMembers = this.clientMembers.filter((member) => member.id !== client.id);
+            this.changeDetectorRef.markForCheck();
           });
       }
     });

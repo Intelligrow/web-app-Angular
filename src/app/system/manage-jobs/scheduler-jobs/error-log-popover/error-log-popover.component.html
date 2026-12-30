@@ -20,10 +20,10 @@
       </tr>
       <tr>
         <td colspan="4" class="message">
-          <div #content class="note-field" [class.show]="show" [class.note-text]="content.scrollHeight > 18">
+          <div #content class="note-field note-text" [class.show]="show">
             <span>{{ job.lastRunHistory.jobRunErrorLog }}</span>
           </div>
-          @if (content.scrollHeight > 18) {
+          @if (content.scrollHeight > content.clientHeight || show) {
             <button mat-flat-button class="show-button" (click)="show = !show">
               {{ buttonLabel() }}
             </button>

@@ -49,6 +49,9 @@ export class EditChargeComponent implements OnInit {
   chargeForm: UntypedFormGroup;
   /** Select Income. */
   selectedIncome: any;
+
+  /** Income and Liability Account Options. */
+  incomeOrLiabilityAccountOptions: any[] = [];
   /** Select Time Type. */
   selectedTime: any;
   /** Select Currency Type. */
@@ -93,6 +96,11 @@ export class EditChargeComponent implements OnInit {
    */
   editChargeForm() {
     this.showFeeOptions = this.chargeData.feeInterval && this.chargeData.feeInterval > 0;
+
+    this.incomeOrLiabilityAccountOptions = [
+      ...(this.chargeData.incomeOrLiabilityAccountOptions?.incomeAccountOptions || []),
+      ...(this.chargeData.incomeOrLiabilityAccountOptions?.liabilityAccountOptions || [])
+    ];
 
     this.chargeForm = this.formBuilder.group({
       name: [
@@ -178,15 +186,29 @@ export class EditChargeComponent implements OnInit {
         this.showPenalty = true;
         break;
       }
-      default: {
+      case 'Client': {
+        this.chargeTimeTypeOptions = this.chargeData.clientChargeTimeTypeOptions;
+
         this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
-        this.chargeCalculationTypeOptions = this.chargeData.loanChargeCalculationTypeOptions.filter(
-          (calculationType: any) => {
-            return [1].includes(calculationType.id); // Only Flat
-          }
-        );
+
         this.showGLAccount = true;
         this.addFeeFrequency = false;
+
+        this.chargeForm.addControl(
+          'incomeAccountId',
+          this.formBuilder.control(this.chargeData.incomeOrLiabilityAccount?.id)
+        );
+
+        break;
+      }
+
+      default: {
+        // Client charge time types are limited by the server to specified due date.
+        this.chargeTimeTypeOptions = this.chargeData.clientChargeTimeTypeOptions;
+        this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
+        this.showGLAccount = true;
+        this.addFeeFrequency = false;
+
         this.chargeForm.addControl(
           'incomeAccountId',
           this.formBuilder.control(this.chargeData.incomeOrLiabilityAccount?.id, Validators.required)
@@ -220,8 +242,9 @@ export class EditChargeComponent implements OnInit {
    */
   submit() {
     const charges = this.chargeForm.getRawValue();
+    console.log('EDIT CHARGE FORM VALUE:', charges);
     charges.locale = this.settingsService.language.code;
-    if (charges.taxGroupId.value === '') {
+    if (charges.tdefaaxGroupId.value === '') {
       delete charges.taxGroupId;
     }
     if (!charges.minCap) {
