@@ -81,26 +81,41 @@
     <mat-divider [inset]="true"></mat-divider>
     <div class="flex-fill layout-row">
       <span class="flex-40">{{ 'labels.inputs.Principal' | translate }}:</span>
-      <span class="flex-60"
-        >{{ loanProduct.principal | formatNumber }} (Min
-        {{ (loanProduct.minPrincipal ? loanProduct.minPrincipal : loanProduct.principal) | formatNumber }} : Max
-        {{ (loanProduct.maxPrincipal ? loanProduct.maxPrincipal : loanProduct.principal) | formatNumber }})
+      <span class="flex-60">
+        {{ loanProduct.principal | formatNumber }}
+        @if (hasMinMax(loanProduct.minPrincipal, loanProduct.maxPrincipal)) {
+          (
+          @if (hasValue(loanProduct.minPrincipal)) {
+            Min {{ loanProduct.minPrincipal | formatNumber }}
+          }
+          @if (hasValue(loanProduct.minPrincipal) && hasValue(loanProduct.maxPrincipal)) {
+            :
+          }
+          @if (hasValue(loanProduct.maxPrincipal)) {
+            Max {{ loanProduct.maxPrincipal | formatNumber }}
+          }
+          )
+        }
       </span>
     </div>
     @if (loanProductService.isWorkingCapital) {
       <div class="flex-fill layout-row">
         <span class="flex-40">{{ 'labels.inputs.Period Payment Rate' | translate }}:</span>
-        <span class="flex-60"
-          >{{ loanProduct.periodPaymentRate | formatNumber }} (Min
-          {{
-            (loanProduct.minPeriodPaymentRate ? loanProduct.minPeriodPaymentRate : loanProduct.periodPaymentRate)
-              | formatNumber
-          }}
-          : Max
-          {{
-            (loanProduct.maxPeriodPaymentRate ? loanProduct.maxPeriodPaymentRate : loanProduct.periodPaymentRate)
-              | formatNumber
-          }})
+        <span class="flex-60">
+          {{ loanProduct.periodPaymentRate | formatNumber }}
+          @if (hasMinMax(loanProduct.minPeriodPaymentRate, loanProduct.maxPeriodPaymentRate)) {
+            (
+            @if (hasValue(loanProduct.minPeriodPaymentRate)) {
+              Min {{ loanProduct.minPeriodPaymentRate | formatNumber }}
+            }
+            @if (hasValue(loanProduct.minPeriodPaymentRate) && hasValue(loanProduct.maxPeriodPaymentRate)) {
+              :
+            }
+            @if (hasValue(loanProduct.maxPeriodPaymentRate)) {
+              Max {{ loanProduct.maxPeriodPaymentRate | formatNumber }}
+            }
+            )
+          }
         </span>
       </div>
       <div class="flex-fill layout-row">
@@ -154,14 +169,22 @@
       </div>
       <div class="flex-fill layout-row">
         <span class="flex-40">{{ 'labels.inputs.Number of Repayments' | translate }}:</span>
-        <span class="flex-60">{{
-          loanProduct.numberOfRepayments +
-            ' (Min: ' +
-            (loanProduct.minNumberOfRepayments ? loanProduct.minNumberOfRepayments : loanProduct.numberOfRepayments) +
-            ', Max: ' +
-            (loanProduct.maxNumberOfRepayments ? loanProduct.maxNumberOfRepayments : loanProduct.numberOfRepayments) +
-            ')'
-        }}</span>
+        <span class="flex-60">
+          {{ loanProduct.numberOfRepayments }}
+          @if (hasMinMax(loanProduct.minNumberOfRepayments, loanProduct.maxNumberOfRepayments)) {
+            (
+            @if (hasValue(loanProduct.minNumberOfRepayments)) {
+              Min: {{ loanProduct.minNumberOfRepayments }}
+            }
+            @if (hasValue(loanProduct.minNumberOfRepayments) && hasValue(loanProduct.maxNumberOfRepayments)) {
+              ,
+            }
+            @if (hasValue(loanProduct.maxNumberOfRepayments)) {
+              Max: {{ loanProduct.maxNumberOfRepayments }}
+            }
+            )
+          }
+        </span>
       </div>
       @if (!hideToggleInView(loanProduct.isLinkedToFloatingInterestRates)) {
         <div class="flex-fill layout-row">
@@ -172,21 +195,23 @@
       @if (!loanProduct.isLinkedToFloatingInterestRates) {
         <div class="flex-fill layout-row">
           <span class="flex-40">{{ 'labels.inputs.Annual interest rate' | translate }}:</span>
-          <span class="flex-60"
-            >{{
-              loanProduct.interestRatePerPeriod +
-                ' % (Min: ' +
-                (loanProduct.minInterestRatePerPeriod
-                  ? loanProduct.minInterestRatePerPeriod
-                  : loanProduct.interestRatePerPeriod) +
-                ', Max: ' +
-                (loanProduct.maxInterestRatePerPeriod
-                  ? loanProduct.maxInterestRatePerPeriod
-                  : loanProduct.interestRatePerPeriod) +
-                ')'
-            }}
-            {{ loanProduct.interestRateFrequencyType?.value | translateKey: 'catalogs' }}</span
-          >
+          <span class="flex-60">
+            {{ loanProduct.interestRatePerPeriod }} %
+            @if (hasMinMax(loanProduct.minInterestRatePerPeriod, loanProduct.maxInterestRatePerPeriod)) {
+              (
+              @if (hasValue(loanProduct.minInterestRatePerPeriod)) {
+                Min: {{ loanProduct.minInterestRatePerPeriod }}
+              }
+              @if (hasValue(loanProduct.minInterestRatePerPeriod) && hasValue(loanProduct.maxInterestRatePerPeriod)) {
+                ,
+              }
+              @if (hasValue(loanProduct.maxInterestRatePerPeriod)) {
+                Max: {{ loanProduct.maxInterestRatePerPeriod }}
+              }
+              )
+            }
+            {{ loanProduct.interestRateFrequencyType?.value | translateKey: 'catalogs' }}
+          </span>
         </div>
       }
       @if (loanProduct.isLinkedToFloatingInterestRates) {
@@ -205,18 +230,24 @@
           </div>
           <div class="flex-fill layout-row-wrap responsive-column">
             <span class="flex-40">{{ 'labels.inputs.Floating Interest Rate' | translate }}:</span>
-            <span class="flex-60">{{
-              loanProduct.defaultDifferentialLendingRate +
-                ' (Min: ' +
-                (loanProduct.minDifferentialLendingRate
-                  ? loanProduct.minDifferentialLendingRate
-                  : loanProduct.defaultDifferentialLendingRate) +
-                ', Max: ' +
-                (loanProduct.maxDifferentialLendingRate
-                  ? loanProduct.maxDifferentialLendingRate
-                  : loanProduct.defaultDifferentialLendingRate) +
-                ')'
-            }}</span>
+            <span class="flex-60">
+              {{ loanProduct.defaultDifferentialLendingRate }}
+              @if (hasMinMax(loanProduct.minDifferentialLendingRate, loanProduct.maxDifferentialLendingRate)) {
+                (
+                @if (hasValue(loanProduct.minDifferentialLendingRate)) {
+                  Min: {{ loanProduct.minDifferentialLendingRate }}
+                }
+                @if (
+                  hasValue(loanProduct.minDifferentialLendingRate) && hasValue(loanProduct.maxDifferentialLendingRate)
+                ) {
+                  ,
+                }
+                @if (hasValue(loanProduct.maxDifferentialLendingRate)) {
+                  Max: {{ loanProduct.maxDifferentialLendingRate }}
+                }
+                )
+              }
+            </span>
           </div>
         </div>
       }

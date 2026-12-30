@@ -186,15 +186,29 @@ export class EditChargeComponent implements OnInit {
         this.showPenalty = true;
         break;
       }
-      default: {
+      case 'Client': {
+        this.chargeTimeTypeOptions = this.chargeData.clientChargeTimeTypeOptions;
+
         this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
-        this.chargeCalculationTypeOptions = this.chargeData.loanChargeCalculationTypeOptions.filter(
-          (calculationType: any) => {
-            return [1].includes(calculationType.id); // Only Flat
-          }
-        );
+
         this.showGLAccount = true;
         this.addFeeFrequency = false;
+
+        this.chargeForm.addControl(
+          'incomeAccountId',
+          this.formBuilder.control(this.chargeData.incomeOrLiabilityAccount?.id)
+        );
+
+        break;
+      }
+
+      default: {
+        // Client charge time types are limited by the server to specified due date.
+        this.chargeTimeTypeOptions = this.chargeData.clientChargeTimeTypeOptions;
+        this.chargeCalculationTypeOptions = this.chargeData.clientChargeCalculationTypeOptions;
+        this.showGLAccount = true;
+        this.addFeeFrequency = false;
+
         this.chargeForm.addControl(
           'incomeAccountId',
           this.formBuilder.control(this.chargeData.incomeOrLiabilityAccount?.id, Validators.required)
@@ -230,7 +244,7 @@ export class EditChargeComponent implements OnInit {
     const charges = this.chargeForm.getRawValue();
     console.log('EDIT CHARGE FORM VALUE:', charges);
     charges.locale = this.settingsService.language.code;
-    if (charges.taxGroupId.value === '') {
+    if (charges.tdefaaxGroupId.value === '') {
       delete charges.taxGroupId;
     }
     if (!charges.minCap) {

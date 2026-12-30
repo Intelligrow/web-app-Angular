@@ -125,6 +125,17 @@ export class SavingsAccountViewComponent implements OnInit {
           this.entityType = 'Center';
         }
       });
+    if (
+      this.savingsAccountData?.clientName ||
+      this.savingsAccountData?.clientId ||
+      this.router.url.includes('clients')
+    ) {
+      this.entityType = 'Client';
+    } else if (this.router.url.includes('groups')) {
+      this.entityType = 'Group';
+    } else if (this.router.url.includes('centers')) {
+      this.entityType = 'Center';
+    }
   }
 
   ngOnInit() {
