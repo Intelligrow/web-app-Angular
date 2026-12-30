@@ -48,7 +48,7 @@ import { StatusLookupPipe } from '../../pipes/status-lookup.pipe';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 
 /**
- * Savings Account View Component
+- Savings Account View Component
  */
 @Component({
   selector: 'mifosx-savings-account-view',
@@ -97,14 +97,13 @@ export class SavingsAccountViewComponent implements OnInit {
   /** Entity Type */
   entityType: string;
 
-  isActive = false;
   currency: Currency;
 
   /**
-   * Fetches savings account data from `resolve`
-   * @param {ActivatedRoute} route Activated Route
-   * @param {Router} router Router
-   * @param {SavingsService} savingsService Savings Service
+- Fetches savings account data from `resolve`
+- @param {ActivatedRoute} route Activated Route
+- @param {Router} router Router
+- @param {SavingsService} savingsService Savings Service
    */
   constructor() {
     this.route.data
@@ -113,6 +112,18 @@ export class SavingsAccountViewComponent implements OnInit {
         this.savingsAccountData = data.savingsAccountData;
         this.currency = this.savingsAccountData.currency;
         this.savingsDatatables = data.savingsDatatables;
+
+        if (this.savingsAccountData?.clientName) {
+          this.entityType = 'Client';
+        } else if (this.savingsAccountData?.groupName) {
+          this.entityType = 'Group';
+        } else if (this.router.url.includes('clients')) {
+          this.entityType = 'Client';
+        } else if (this.router.url.includes('groups')) {
+          this.entityType = 'Group';
+        } else if (this.router.url.includes('centers')) {
+          this.entityType = 'Center';
+        }
       });
     if (
       this.savingsAccountData?.clientName ||
@@ -132,11 +143,10 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Adds options to button config. conditionaly.
+- Adds options to button config. conditionaly.
    */
   setConditionalButtons() {
     const status = this.savingsAccountData.status.value;
-    this.isActive = status === 'Active';
     const subStatus = this.savingsAccountData.subStatus;
     this.buttonConfig = new SavingsButtonsConfiguration(status, subStatus);
     if (this.savingsAccountData.clientId) {
@@ -189,8 +199,8 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Refetches data foe the component
-   * TODO: Replace by a custom reload component instead of hard-coded back-routing.
+- Refetches data foe the component
+- TODO: Replace by a custom reload component instead of hard-coded back-routing.
    */
   private reload() {
     const url: string = this.router.url;
@@ -202,8 +212,8 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Performs action button/option action.
-   * @param {string} name action name.
+- Performs action button/option action.
+- @param {string} name action name.
    */
   doAction(name: string) {
     switch (name) {
@@ -283,7 +293,7 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Deletes Savings Account.
+- Deletes Savings Account.
    */
   private deleteSavingsAccount() {
     const deleteSavingsAccountDialogRef = this.dialog.open(DeleteDialogComponent, {
@@ -302,7 +312,7 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Calculates savings account's interest
+- Calculates savings account's interest
    */
   private calculateInterest() {
     const calculateInterestAccountDialogRef = this.dialog.open(CalculateInterestDialogComponent);
@@ -321,7 +331,7 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Posts savings account's interest
+- Posts savings account's interest
    */
   private postInterest() {
     const postInterestAccountDialogRef = this.dialog.open(PostInterestDialogComponent);
@@ -340,7 +350,7 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Enables withhold tax for savings account.
+- Enables withhold tax for savings account.
    */
   private enableWithHoldTax() {
     const deleteSavingsAccountDialogRef = this.dialog.open(ToggleWithholdTaxDialogComponent, {
@@ -361,7 +371,7 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Disables withhold tac for savings account
+- Disables withhold tac for savings account
    */
   private disableWithHoldTax() {
     const disableWithHoldTaxDialogRef = this.dialog.open(ToggleWithholdTaxDialogComponent, {
@@ -382,7 +392,7 @@ export class SavingsAccountViewComponent implements OnInit {
   }
 
   /**
-   * Unblock Savings Account.
+- Unblock Savings Account.
    */
   private unblockSavingsAccount(action: string) {
     const unblockSavingsAccountDialogRef = this.dialog.open(ConfirmationDialogComponent, {
