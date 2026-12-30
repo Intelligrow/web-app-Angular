@@ -7,7 +7,16 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, OnChanges, Input, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  OnChanges,
+  Input,
+  ViewChild,
+  inject
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { UntypedFormControl } from '@angular/forms';
 
@@ -67,6 +76,13 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class SharesAccountChargesStepComponent implements OnInit, OnChanges {
   private dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly displayedShareFeeNames = new Set([
+    'membership share fee',
+    'share fees'
+  ]);
+
+  @ViewChild(MatTable) chargesTable: MatTable<any>;
 
   /** Shares Account Product Template */
   @Input() sharesAccountProductTemplate: any;
@@ -93,20 +109,32 @@ export class SharesAccountChargesStepComponent implements OnInit, OnChanges {
   ];
 
   ngOnInit() {
-    this.currencyCode.valueChanges.subscribe(() => {
-      if (!this.isChargesPatched && this.sharesAccountTemplate.charges) {
-        this.chargesDataSource = this.sharesAccountTemplate.charges;
-        this.isChargesPatched = true;
-      } else {
-        this.chargesDataSource = [];
-      }
-    });
+    this.currencyCode?.valueChanges.subscribe(() => this.changeDetectorRef.markForCheck());
   }
 
   ngOnChanges() {
-    if (this.sharesAccountProductTemplate) {
-      this.chargeData = this.sharesAccountTemplate.chargeOptions;
-      this.chargesDataSource = this.sharesAccountProductTemplate.charges;
+    if (this.sharesAccountTemplate || this.sharesAccountProductTemplate) {
+      const availableCharges =
+        this.sharesAccountTemplate?.chargeOptions || this.sharesAccountProductTemplate?.chargeOptions || [];
+      this.chargeData = availableCharges.filter((charge: any) =>
+        this.displayedShareFeeNames.has(charge.name?.trim().toLowerCase())
+      );
+
+      if (!this.isChargesPatched) {
+        if (Array.isArray(this.sharesAccountTemplate?.charges)) {
+          this.chargesDataSource = this.sharesAccountTemplate.charges.filter((charge: any) =>
+            this.displayedShareFeeNames.has(charge.name?.trim().toLowerCase())
+          );
+          this.isChargesPatched = true;
+        } else if (Array.isArray(this.sharesAccountProductTemplate?.charges)) {
+          this.chargesDataSource = this.sharesAccountProductTemplate.charges.filter((charge: any) =>
+            this.displayedShareFeeNames.has(charge.name?.trim().toLowerCase())
+          );
+          this.isChargesPatched = true;
+        }
+      }
+
+      this.changeDetectorRef.markForCheck();
     }
   }
 
@@ -129,7 +157,7 @@ export class SharesAccountChargesStepComponent implements OnInit, OnChanges {
       new InputBase({
         controlName: 'amount',
         label: this.translateService.instant('labels.inputs.Amount'),
-        value: charge.amount || charge.amountOrPercentage,
+        value: charge.amount ?? charge.amountOrPercentage,
         type: 'number',
         required: false
       })
@@ -141,10 +169,15 @@ export class SharesAccountChargesStepComponent implements OnInit, OnChanges {
     };
     const editNoteDialogRef = this.dialog.open(FormDialogComponent, { data });
     editNoteDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.data) {
-        const newCharge = { ...charge, amount: response.data.value.amount };
-        this.chargesDataSource.splice(this.chargesDataSource.indexOf(charge), 1, newCharge);
-        this.chargesDataSource = this.chargesDataSource.concat([]);
+      const updatedAmount = response?.data?.value?.amount;
+      if (updatedAmount !== undefined && updatedAmount !== null) {
+        this.chargesDataSource = this.chargesDataSource.map((currentCharge: any) =>
+          currentCharge === charge || currentCharge.id === charge.id
+            ? { ...currentCharge, amount: updatedAmount }
+            : currentCharge
+        );
+        this.changeDetectorRef.detectChanges();
+        this.chargesTable?.renderRows();
       }
     });
     this.pristine = false;
