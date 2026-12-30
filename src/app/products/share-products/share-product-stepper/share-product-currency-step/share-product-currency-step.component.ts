@@ -48,9 +48,11 @@ export class ShareProductCurrencyStepComponent implements OnInit {
 
     this.shareProductCurrencyForm.patchValue({
       currencyCode: this.shareProductsTemplate.currency?.code || this.currencyData[0].code,
-      digitsAfterDecimal: this.shareProductsTemplate.digitsAfterDecimal ?? '',
-      setMultiples: !!this.shareProductsTemplate.inMultiplesOf,
-      inMultiplesOf: this.shareProductsTemplate.inMultiplesOf ?? ''
+      digitsAfterDecimal:
+        this.shareProductsTemplate.currency?.decimalPlaces ?? this.shareProductsTemplate.digitsAfterDecimal ?? '',
+      setMultiples: !!(this.shareProductsTemplate.currency?.inMultiplesOf ?? this.shareProductsTemplate.inMultiplesOf),
+      inMultiplesOf:
+        this.shareProductsTemplate.currency?.inMultiplesOf ?? this.shareProductsTemplate.inMultiplesOf ?? ''
     });
 
     this.setupConditionalValidation();
