@@ -172,6 +172,11 @@
     <span class="flex-60">{{ fixedDepositProduct.withHoldTax | yesNo }}</span>
   </div>
 
+  <div class="layout-row flex-100">
+    <span class="flex-40">{{ 'labels.inputs.Auto Renewal' | translate }}:</span>
+    <span class="flex-60">{{ fixedDepositProduct.autoRenewal | yesNo }}</span>
+  </div>
+
   @if (fixedDepositProduct.withHoldTax) {
     <div class="layout-row flex-100">
       <span class="flex-40">{{ 'labels.inputs.Tax Group' | translate }}:</span>
