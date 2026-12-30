@@ -25,6 +25,18 @@ mat-divider {
   flex-direction: row;
 }
 
+.accounting-fields {
+  display: flex;
+  flex: 0 0 98%;
+  flex-direction: column;
+  width: 98%;
+}
+
+.accounting-fields mifosx-gl-account-selector,
+.accounting-fields mat-divider {
+  width: 100%;
+}
+
 /* Center Previous and Next buttons */
 .accounting-step-actions {
   display: flex;
