@@ -143,14 +143,14 @@ export class ChargesTabComponent implements OnInit {
 
   /**
    * Pays the charge.
-   * @param {any} chargeId Charge Id
+   * @param {any} charge Charge
    */
-  payCharge(chargeId: any) {
+  payCharge(charge: any) {
     const formfields: FormfieldBase[] = [
       new InputBase({
         controlName: 'amount',
         label: 'Amount',
-        value: '',
+        value: charge.amount || charge.amountOrPercentage,
         type: 'number',
         required: true
       }),
@@ -163,7 +163,7 @@ export class ChargesTabComponent implements OnInit {
       })
     ];
     const data = {
-      title: `Pay Charge ${chargeId}`,
+      title: `Pay Charge ${charge.id}`,
       layout: { addButtonText: 'Confirm' },
       formfields: formfields
     };
@@ -179,7 +179,7 @@ export class ChargesTabComponent implements OnInit {
           locale
         };
         this.savingsService
-          .executeSavingsAccountChargesCommand(this.savingsAccountData.id, 'paycharge', dataObject, chargeId)
+          .executeSavingsAccountChargesCommand(this.savingsAccountData.id, 'paycharge', dataObject, charge.id)
           .subscribe(() => {
             this.reload();
           });
