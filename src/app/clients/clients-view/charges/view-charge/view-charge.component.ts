@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
@@ -72,6 +72,7 @@ export class ViewChargeComponent {
   private dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
+  private cdr = inject(ChangeDetectorRef);
 
   /** Charge Data. */
   chargeData: any;
@@ -123,21 +124,33 @@ export class ViewChargeComponent {
 - Undo Transaction.
    */
   undoTransaction(transactionId: any) {
-    const transactionData = { clientId: this.chargeData.clientId.toString(), transactionId: transactionId };
-    this.clientService.undoTransaction(transactionData).subscribe(() => {
-      this.getChargeData();
-    });
+    const transactionData = {
+      clientId: this.chargeData.clientId.toString(),
+      transactionId: transactionId
+    };
+
+    this.clientService
+      .undoTransaction(transactionData)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.getChargeData();
+      });
   }
 
   /**
 - Get Charge Data.
    */
   getChargeData() {
-    this.clientService.getSelectedChargeData(this.chargeData.clientId, this.chargeData.id).subscribe((data: any) => {
-      this.chargeData = data;
-    });
-  }
+    this.clientService
+      .getSelectedChargeData(this.chargeData.clientId, this.chargeData.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data: any) => {
+        this.chargeData = data;
 
+        // Trigger change detection for OnPush component
+        this.cdr.markForCheck();
+      });
+  }
   /**
 - Delete Charge with confirmation.
    */

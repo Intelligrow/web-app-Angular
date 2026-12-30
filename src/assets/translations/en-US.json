@@ -4893,6 +4893,7 @@
     "May be entered to override": "May be entered to override the date the system would schedule",
     "May be entered to override the date": "May be entered to override the date the system would start charging interest",
     "Minimum active period to consider for dividend calculations": "Minimum active period to consider for dividend calculations",
+    "Make Payment": "Make Payment",
     "NPA (non performing asset) once the number of days": "A loan is a NPA (non performing asset) once the number of days entered into this field is exceeded. If this field is blank, the loan will be an NPA the day after a scheduled payment is missed.",
     "Name of the loan product": "The name of the loan product that the loan account is based upon",
     "Navigation": "Navigation",
