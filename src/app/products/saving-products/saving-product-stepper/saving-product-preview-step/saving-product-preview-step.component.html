@@ -185,11 +185,15 @@
   </div>
 
   @if (savingProduct.isDormancyTrackingActive) {
-    <div class="layout-row-wrap responsive-column flex-100">
+    <div class="flex-100 layout-row">
       <span class="flex-40">{{ 'labels.inputs.Number of Days to Inactive sub-status' | translate }}:</span>
       <span class="flex-60">{{ savingProduct.daysToInactive }}</span>
+    </div>
+    <div class="flex-100 layout-row">
       <span class="flex-40">{{ 'labels.inputs.Number of Days to Dormant sub-status' | translate }}:</span>
       <span class="flex-60">{{ savingProduct.daysToDormancy }}</span>
+    </div>
+    <div class="flex-100 layout-row">
       <span class="flex-40">{{ 'labels.inputs.Number of Days to Escheat' | translate }}:</span>
       <span class="flex-60">{{ savingProduct.daysToEscheat }}</span>
     </div>
