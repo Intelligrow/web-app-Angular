@@ -176,6 +176,7 @@ export class ClientApprovalComponent implements AfterViewInit {
     const data = {
       title: 'Enter Clients Activation Date',
       layout: { addButtonText: 'Confirm' },
+      pristine: false,
       formfields: formfields
     };
     const clientApprovalDialogRef = this.dialog.open(FormDialogComponent, { data });

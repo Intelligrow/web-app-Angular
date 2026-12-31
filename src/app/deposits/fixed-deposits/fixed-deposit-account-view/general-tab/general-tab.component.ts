@@ -34,6 +34,13 @@ export class GeneralTabComponent {
   entityType: string;
   currency: Currency;
 
+  get currentRenewalCycle(): number | null {
+    const cycles = (this.fixedDepositsAccountData?.history ?? [])
+      .map((record: any) => record.renewalCycle)
+      .filter((cycle: number) => typeof cycle === 'number');
+    return cycles.length ? Math.max(...cycles) : null;
+  }
+
   constructor() {
     this.route.parent.data.subscribe((data: { fixedDepositsAccountData: any }) => {
       this.fixedDepositsAccountData = data.fixedDepositsAccountData;

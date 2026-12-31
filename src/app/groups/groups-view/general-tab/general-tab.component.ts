@@ -144,7 +144,7 @@ export class GeneralTabComponent {
         this.groupAccountData = data.groupAccountsData;
         this.savingAccounts = data.groupAccountsData.savingsAccounts;
         this.loanAccounts = data.groupAccountsData.loanAccounts;
-        this.groupSummary = data.groupSummary[0];
+        this.groupSummary = normalizeGroupSummary(data.groupSummary);
       }
     );
     this.route.parent.data.subscribe((data: { groupViewData: any }) => {
@@ -185,4 +185,62 @@ export class GeneralTabComponent {
   routeEdit($event: MouseEvent) {
     $event.stopPropagation();
   }
+}
+
+function normalizeGroupSummary(raw: any): any {
+  if (!raw) {
+    return null;
+  }
+
+  let item: any = Array.isArray(raw) ? raw[0] : raw;
+
+  if (Array.isArray(item?.columnHeaders) && Array.isArray(item?.row) && item.row[0]?.row) {
+    const mapped: Record<string, any> = {};
+    item.columnHeaders.forEach((col: any, idx: number) => {
+      const key = col?.columnName || col?.name;
+      if (key) {
+        mapped[key] = item.row[0].row[idx];
+      }
+    });
+    item = mapped;
+  }
+
+  if (!item || typeof item !== 'object') {
+    return null;
+  }
+
+  return {
+    ...item,
+    activeClientLoans:
+      item.activeClientLoans ?? item.activeclientloans ?? item.ActiveClientLoans ?? item.active_client_loans ?? 0,
+    activeClientBorrowers:
+      item.activeClientBorrowers ??
+      item.activeclientborrowers ??
+      item.ActiveClientBorrowers ??
+      item.active_client_borrowers ??
+      0,
+    overdueClientLoans:
+      item.overdueClientLoans ??
+      item.overdueclientloans ??
+      item.activeOverdueClientLoans ??
+      item.OverdueClientLoans ??
+      item.overdue_client_loans ??
+      0,
+    activeGroupLoans:
+      item.activeGroupLoans ?? item.activegrouploans ?? item.ActiveGroupLoans ?? item.active_group_loans ?? 0,
+    activeGroupBorrowers:
+      item.activeGroupBorrowers ??
+      item.activegroupborrowers ??
+      item.ActiveGroupBorrowers ??
+      item.active_group_borrowers ??
+      0,
+    overdueGroupLoans:
+      item.overdueGroupLoans ??
+      item.overduegrouploans ??
+      item.activeOverdueGroupLoans ??
+      item.OverdueGroupLoans ??
+      item.overdue_group_loans ??
+      0,
+    activeClients: item.activeClients ?? item.activeclients ?? item.ActiveClients ?? item.active_clients ?? 0
+  };
 }

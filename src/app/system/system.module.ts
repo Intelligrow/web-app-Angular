@@ -86,6 +86,7 @@ import { RunSelectedJobsPopoverComponent } from './manage-jobs/scheduler-jobs/ru
 import { RunSelectedJobsTableComponent } from './manage-jobs/scheduler-jobs/run-selected-jobs-popover/run-selected-jobs-table/run-selected-jobs-table.component';
 import { SystemInformationComponent } from './system-information/system-information.component';
 import { AboutUsComponent } from './about-us/about-us.component';
+import { DataDumpComponent } from './data-dump/data-dump.component';
 
 @NgModule({
   imports: [
@@ -161,7 +162,8 @@ import { AboutUsComponent } from './about-us/about-us.component';
     RunSelectedJobsPopoverComponent,
     RunSelectedJobsTableComponent,
     SystemInformationComponent,
-    AboutUsComponent
+    AboutUsComponent,
+    DataDumpComponent
   ]
 })
 export class SystemModule {}

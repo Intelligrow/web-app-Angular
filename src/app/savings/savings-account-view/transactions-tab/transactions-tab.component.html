@@ -148,18 +148,7 @@
                 </button>
               </span>
             }
-            @if (!transaction.reversed && transaction.transfer) {
-              <span>
-                <button
-                  mat-menu-item
-                  *mifosxHasPermission="'ADJUST_ACCOUNTTRANSFER'"
-                  (click)="undoTransfer(transaction, $event)"
-                >
-                  <mat-icon><fa-icon icon="undo" size="sm"></fa-icon></mat-icon>
-                  <span>{{ 'buttons.undo_account_transfer' | translate }}</span>
-                </button>
-              </span>
-            }
+            <!-- removed undo account transfer menu item -->
             <button
               mat-menu-item
               class="account-action-button"
