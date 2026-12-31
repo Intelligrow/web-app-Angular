@@ -30,9 +30,11 @@ import { FixedDepositsAccountTransactionResolver } from './common-resolvers/fixe
 import { FixedDepositsAccountActionsResolver } from './common-resolvers/fixed-deposit-account-actions.resolver';
 import { FixedDepositsAccountTemplateResolver } from './common-resolvers/fixed-deposit-account-template.resolver';
 import { FixedDepositsAccountAndTemplateResolver } from './common-resolvers/fixed-deposit-account-and-template.resolver';
+import { FixedDepositAccountChargeResolver } from './common-resolvers/fixed-deposit-account-charge.resolver';
 import { GeneralTabComponent } from './fixed-deposit-account-view/general-tab/general-tab.component';
 import { RenewalHistoryTabComponent } from './fixed-deposit-account-view/renewal-history-tab/renewal-history-tab.component';
 import { FdRenewalHistoryTabComponent } from './fixed-deposit-account-view/fd-renewal-history-tab/fd-renewal-history-tab.component';
+import { ViewChargeComponent } from './fixed-deposit-account-view/view-charge/view-charge.component';
 
 const routes: Routes = [
   {
@@ -179,6 +181,14 @@ const routes: Routes = [
             }
           }
         ]
+      },
+      {
+        path: ':fixedDepositAccountId/charges/:id',
+        data: { title: 'Fixed Deposit Account Charge', routeParamBreadcrumb: 'id' },
+        component: ViewChargeComponent,
+        resolve: {
+          fixedDepositsAccountCharge: FixedDepositAccountChargeResolver
+        }
       }
     ]
   }
@@ -194,7 +204,8 @@ const routes: Routes = [
     FixedDepositsAccountTransactionResolver,
     FixedDepositsAccountActionsResolver,
     FixedDepositsAccountTemplateResolver,
-    FixedDepositsAccountAndTemplateResolver
+    FixedDepositsAccountAndTemplateResolver,
+    FixedDepositAccountChargeResolver
   ]
 })
 export class FixedDepositsRoutingModule {}

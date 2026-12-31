@@ -162,7 +162,7 @@ export class ChargesTabComponent implements OnInit {
       })
     ];
     const data = {
-      title: `Pay Charge ${chargeId}`,
+      title: 'Pay Charge',
       layout: { addButtonText: 'Confirm' },
       formfields: formfields
     };
@@ -293,6 +293,18 @@ export class ChargesTabComponent implements OnInit {
    */
   routeEdit($event: MouseEvent) {
     $event.stopPropagation();
+  }
+
+  /** Opens the selected fixed deposit charge detail page. */
+  viewCharge(charge: any) {
+    this.router.navigate([
+      '/clients',
+      this.fixedDepositsAccountData.clientId,
+      'fixed-deposits-accounts',
+      this.fixedDepositsAccountData.id,
+      'charges',
+      charge.id
+    ]);
   }
 
   /**
