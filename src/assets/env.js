@@ -10,7 +10,7 @@
   window['env'] = window['env'] || {};
 
   // BackEnd Environment variables
-  window['env']['fineractApiUrls'] = 'https://localhost:8443,https://fineract.intelligrow.co';
+  window['env']['fineractApiUrls'] = 'https://localhost:8443,https://fineract.intelligrow.co, https://demo.intelligrow.co';
 
   window['env']['fineractApiUrl'] = 'https://fineract.intelligrow.co';
 
@@ -22,7 +22,7 @@
 
   window['env']['fineractPlatformTenantId'] = '';
 
-  window['env']['fineractPlatformTenantIds'] = 'default,fineract';
+  window['env']['fineractPlatformTenantIds'] = 'default,fineract,demo';
 
   window['env']['tenantLogoUrl'] = 'assets/images/intelligrow-logo.png';
   window['env']['tenantLogoUrlDark'] = 'assets/images/intelligrow-logo-dark.jpg';
@@ -41,7 +41,7 @@
   window['env']['defaultCharDelimiter'] = '';
 
   // Display or not the Server Selector
-  window['env']['allowServerSwitch'] = 'false';
+  window['env']['allowServerSwitch'] = 'true';
 
   // Display or not the BackEnd Info
   window['env']['displayBackEndInfo'] = 'true';
@@ -50,7 +50,7 @@
   window['env']['productionMode'] = 'false';
 
   // Display or not the Tenant Selector
-  window['env']['displayTenantSelector'] = 'false';
+  window['env']['displayTenantSelector'] = 'true';
 
   // Documentation base URL for in-app help links
   window['env']['documentationBaseUrl'] = '';

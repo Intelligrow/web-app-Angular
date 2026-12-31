@@ -47,6 +47,7 @@ import { FixedDepositAccountPreviewStepComponent } from './fixed-deposit-account
 import { EditFixedDepositAccountComponent } from './edit-fixed-deposit-account/edit-fixed-deposit-account.component';
 import { GeneralTabComponent } from './fixed-deposit-account-view/general-tab/general-tab.component';
 import { FixedDepositsCashTransactionComponent } from './fixed-deposits-account-actions/fixed-deposits-cash-transaction/fixed-deposits-cash-transaction.component';
+import { ViewChargeComponent } from './fixed-deposit-account-view/view-charge/view-charge.component';
 
 /**
  * Fixed Deposits Module
@@ -59,6 +60,7 @@ import { FixedDepositsCashTransactionComponent } from './fixed-deposits-account-
     PipesModule,
     DirectivesModule,
     FixedDepositsRoutingModule,
+    ViewChargeComponent,
     FixedDepositAccountViewComponent,
     TransactionsTabComponent,
     ChargesTabComponent,

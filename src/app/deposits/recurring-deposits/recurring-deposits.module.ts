@@ -42,6 +42,7 @@ import { CloseRecurringDepositsAccountComponent } from './recurring-deposits-acc
 import { DepositRecurringDepositsAccountComponent } from './recurring-deposits-account-actions/deposit-recurring-deposits-account/deposit-recurring-deposits-account.component';
 import { ViewTransactionComponent } from './recurring-deposits-account-view/transactions-tab/view-transaction/view-transaction.component';
 import { EditTransactionComponent } from './recurring-deposits-account-view/transactions-tab/edit-transaction/edit-transaction.component';
+import { ViewChargeComponent } from './recurring-deposits-account-view/view-charge/view-charge.component';
 
 /* Dialog Components */
 import { RecurringDepositConfirmationDialogComponent } from './recurring-deposits-account-view/custom-dialogs/recurring-deposit-confirmation-dialog/recurring-deposit-confirmation-dialog.component';
@@ -85,6 +86,7 @@ import { GeneralTabComponent } from './recurring-deposits-account-view/general-t
     DepositRecurringDepositsAccountComponent,
     ViewTransactionComponent,
     EditTransactionComponent,
+    ViewChargeComponent,
     GeneralTabComponent
   ],
   providers: []

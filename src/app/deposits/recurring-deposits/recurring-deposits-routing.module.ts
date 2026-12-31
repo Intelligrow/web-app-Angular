@@ -21,6 +21,9 @@ import { CreateRecurringDepositsAccountComponent } from './create-recurring-depo
 import { RecurringDepositsAccountActionsComponent } from './recurring-deposits-account-actions/recurring-deposits-account-actions.component';
 import { ViewTransactionComponent } from './recurring-deposits-account-view/transactions-tab/view-transaction/view-transaction.component';
 import { EditTransactionComponent } from './recurring-deposits-account-view/transactions-tab/edit-transaction/edit-transaction.component';
+import { EditRecurringDepositAccountComponent } from './edit-recurring-deposit-account/edit-recurring-deposit-account.component';
+import { GeneralTabComponent } from './recurring-deposits-account-view/general-tab/general-tab.component';
+import { ViewChargeComponent } from './recurring-deposits-account-view/view-charge/view-charge.component';
 
 /** Custom Resolvers */
 import { RecurringDepositsAccountViewResolver } from './common-resolvers/recurring-deposits-account-view.resolver';
@@ -29,11 +32,10 @@ import { SavingsDatatableResolver } from 'app/savings/common-resolvers/savings-d
 import { SavingsDatatablesResolver } from 'app/savings/common-resolvers/savings-datatables.resolver';
 import { RecurringDepositsAccountTemplateResolver } from './common-resolvers/recurring-deposits-account-template.resolver';
 import { RecurringDepositsAccountActionsResolver } from './common-resolvers/recurring-deposit-account-actions.resolver';
-import { EditRecurringDepositAccountComponent } from './edit-recurring-deposit-account/edit-recurring-deposit-account.component';
 import { RecurringDepositsAccountAndTemplateResolver } from './common-resolvers/recurring-deposit-account-and-template.resolver';
 import { RecurringDepositsAccountTransactionResolver } from './common-resolvers/recurring-deposit-account-transaction.resolver';
 import { RecurringDepositsAccountTransactionTemplateResolver } from './common-resolvers/recurring-deposit-account-transaction-template.resolver';
-import { GeneralTabComponent } from './recurring-deposits-account-view/general-tab/general-tab.component';
+import { RecurringDepositAccountChargeResolver } from './common-resolvers/recurring-deposit-account-charge.resolver';
 
 const routes: Routes = [
   {
@@ -171,6 +173,14 @@ const routes: Routes = [
         ]
       },
       {
+        path: ':recurringDepositAccountId/charges/:id',
+        data: { title: 'Recurring Deposit Account Charge', routeParamBreadcrumb: 'id' },
+        component: ViewChargeComponent,
+        resolve: {
+          recurringDepositsAccountCharge: RecurringDepositAccountChargeResolver
+        }
+      },
+      {
         path: ':recurringDepositAccountId/transfer-funds',
         loadChildren: () =>
           import('../../account-transfers/account-transfers.module').then((m) => m.AccountTransfersModule)
@@ -195,6 +205,7 @@ const routes: Routes = [
     ]
   }
 ];
+
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
@@ -208,7 +219,8 @@ const routes: Routes = [
     RecurringDepositsAccountActionsResolver,
     RecurringDepositsAccountAndTemplateResolver,
     RecurringDepositsAccountTransactionResolver,
-    RecurringDepositsAccountTransactionTemplateResolver
+    RecurringDepositsAccountTransactionTemplateResolver,
+    RecurringDepositAccountChargeResolver
   ]
 })
 export class RecurringDepositsRoutingModule {}
