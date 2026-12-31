@@ -41,7 +41,6 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
     MatHeaderCell,
     MatCellDef,
     MatCell,
-    MatTooltip,
     MatHeaderRowDef,
     MatHeaderRow,
     MatRowDef,
@@ -68,8 +67,7 @@ export class ChargesTabComponent implements OnInit {
     'due',
     'paid',
     'waived',
-    'outstanding',
-    'actions'
+    'outstanding'
   ];
 
   /**
