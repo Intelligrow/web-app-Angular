@@ -34,6 +34,8 @@ import {
 import { StatusLookupPipe } from '../../../../pipes/status-lookup.pipe';
 import { DateFormatPipe } from '../../../../pipes/date-format.pipe';
 import { FormatNumberPipe } from '../../../../pipes/format-number.pipe';
+import { catchError, finalize } from 'rxjs/operators';
+import { EMPTY } from 'rxjs';
 import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 
 /**
@@ -85,7 +87,7 @@ export class ViewChargeComponent {
     'amount',
     'actions'
   ];
-
+  undoingTransactionIds = new Set<string>();
   /**
 - Retrieves the selected job data from `resolve`.
 - @param {ActivatedRoute} route Activated Route.
@@ -104,10 +106,7 @@ export class ViewChargeComponent {
     const waiveChargeDialogRef = this.dialog.open(ConfirmationDialogComponent, {
       data: {
         heading: this.translateService.instant('labels.buttons.Waive Charge'),
-        dialogContext:
-          this.translateService.instant('labels.dialogContext.Are you sure you want') +
-          ' ' +
-          this.translateService.instant('labels.buttons.Waive Charge').toLowerCase()
+        dialogContext: 'Are you sure you want to waive this charge'
       }
     });
     waiveChargeDialogRef.afterClosed().subscribe((response: any) => {
@@ -124,16 +123,45 @@ export class ViewChargeComponent {
 - Undo Transaction.
    */
   undoTransaction(transactionId: any) {
-    const transactionData = {
-      clientId: this.chargeData.clientId.toString(),
-      transactionId: transactionId
-    };
+    const idStr = transactionId?.toString();
+    if (!idStr || this.undoingTransactionIds.has(idStr)) {
+      return;
+    }
 
-    this.clientService
-      .undoTransaction(transactionData)
+    const undoDialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      data: {
+        heading: this.translateService.instant('labels.buttons.Undo'),
+        dialogContext: 'Are you sure you want to undo this transaction?'
+      }
+    });
+
+    undoDialogRef
+      .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.getChargeData();
+      .subscribe((response: any) => {
+        if (response?.confirm) {
+          this.undoingTransactionIds.add(idStr);
+          this.cdr.markForCheck();
+
+          const transactionData = {
+            clientId: this.chargeData.clientId.toString(),
+            transactionId
+          };
+
+          this.clientService
+            .undoTransaction(transactionData)
+            .pipe(
+              catchError(() => EMPTY),
+              finalize(() => {
+                this.undoingTransactionIds.delete(idStr);
+                this.cdr.markForCheck();
+              }),
+              takeUntilDestroyed(this.destroyRef)
+            )
+            .subscribe(() => {
+              this.getChargeData();
+            });
+        }
       });
   }
 

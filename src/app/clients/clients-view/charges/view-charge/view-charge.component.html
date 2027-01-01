@@ -115,7 +115,13 @@
           <ng-container matColumnDef="actions">
             <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Actions' | translate }}</th>
             <td mat-cell *matCellDef="let element" [ngClass]="{ strikeoff: element.reversed }">
-              <button mat-raised-button color="primary" (click)="undoTransaction(element.id)" class="del-btn">
+              <button
+                mat-raised-button
+                color="primary"
+                [disabled]="element.reversed || undoingTransactionIds.has(element.id?.toString())"
+                (click)="undoTransaction(element.id)"
+                class="del-btn"
+              >
                 <fa-icon icon="trash" class="m-r-10"></fa-icon>
               </button>
             </td>

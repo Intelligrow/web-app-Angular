@@ -7,10 +7,12 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, DestroyRef, OnDestroy, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnDestroy, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { MatDialog } from '@angular/material/dialog';
+import { TranslateService } from '@ngx-translate/core';
 
 /** Custom Services. */
 import { ClientsService } from 'app/clients/clients.service';
@@ -42,6 +44,7 @@ import { catchError } from 'rxjs/operators';
 import { AlertService } from 'app/core/alert/alert.service';
 import { EMPTY } from 'rxjs';
 import { LoanProductService } from 'app/products/loan-products/services/loan-product.service';
+import { ConfirmationDialogComponent } from 'app/shared/confirmation-dialog/confirmation-dialog.component';
 
 /**
  * General Tab component.
@@ -78,9 +81,14 @@ export class GeneralTabComponent implements OnDestroy {
   private alertService = inject(AlertService);
   private sanitizer = inject(DomSanitizer);
   private destroyRef = inject(DestroyRef);
+  private dialog = inject(MatDialog);
+  private cdr = inject(ChangeDetectorRef);
+  private translateService = inject(TranslateService);
+
   pdfUrl: SafeResourceUrl | null = null;
   rawPdfUrl: string | null = null;
   showPdf: boolean = false;
+  waivingChargeIds = new Set<string>();
 
   openLoanApplicationReport(event: MouseEvent, loanId: string) {
     event.stopPropagation();
@@ -479,15 +487,57 @@ export class GeneralTabComponent implements OnDestroy {
   }
 
   /**
-   * Waive Charge.
+   * Waive Charge with confirmation.
    * @param chargeId Selected Charge Id.
    * @param clientId Selected Client Id.
    */
-  waiveCharge(chargeId: string, clientId: string) {
-    const charge = { clientId: clientId.toString(), resourceType: chargeId };
-    this.clientService.waiveClientCharge(charge).subscribe(() => {
-      this.getChargeData(clientId);
+  waiveCharge(chargeId: string | number, clientId: string | number) {
+    const idStr = chargeId?.toString();
+    const clientIdStr = (clientId ?? this.clientid)?.toString();
+    if (!idStr || !clientIdStr || this.waivingChargeIds.has(idStr)) {
+      return;
+    }
+
+    const waiveChargeDialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      data: {
+        heading: this.translateService.instant('labels.buttons.Waive Charge'),
+        dialogContext: 'Are you sure you want to waive this charge '
+      }
     });
+
+    waiveChargeDialogRef
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((response: any) => {
+        if (response?.confirm) {
+          this.waivingChargeIds.add(idStr);
+          this.cdr.markForCheck();
+          const waiveChargeObj = { clientId: clientIdStr, resourceType: idStr };
+          this.clientService
+            .waiveClientCharge(waiveChargeObj)
+            .pipe(
+              catchError(() => {
+                this.waivingChargeIds.delete(idStr);
+                this.alertService.alert({
+                  type: 'error',
+                  message: 'Failed to waive charge.'
+                });
+                this.cdr.markForCheck();
+                return EMPTY;
+              }),
+              takeUntilDestroyed(this.destroyRef)
+            )
+            .subscribe(() => {
+              this.waivingChargeIds.delete(idStr);
+              this.getChargeData(clientIdStr);
+              this.alertService.alert({
+                type: 'success',
+                message: 'Charge waived successfully.'
+              });
+              this.cdr.markForCheck();
+            });
+        }
+      });
   }
 
   /**
@@ -497,6 +547,7 @@ export class GeneralTabComponent implements OnDestroy {
   getChargeData(clientId: string) {
     this.clientService.getClientChargesData(clientId).subscribe((data: any) => {
       this.upcomingCharges = data.pageItems;
+      this.cdr.markForCheck();
     });
   }
 

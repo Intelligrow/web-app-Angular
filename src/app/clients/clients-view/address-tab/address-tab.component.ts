@@ -314,9 +314,12 @@ export class AddressTabComponent {
    * @param {any} fieldName Field Name
    */
   isFieldEnabled(fieldName: any) {
-    return this.clientAddressFieldConfig.find((fieldObj: any) => fieldObj.field === fieldName)?.isEnabled;
+    const fieldObj = this.clientAddressFieldConfig?.find((fieldObj: any) => fieldObj.field === fieldName);
+    if (!fieldObj) {
+      return fieldName === 'street';
+    }
+    return fieldObj.isEnabled;
   }
-
   /**
    * Find Pipe doesn't work with accordian
    * @param {any} fieldName Field Name
@@ -348,6 +351,7 @@ export class AddressTabComponent {
               label: this.translateService.instant('labels.inputs.Address Type'),
               value: address ? address.addressType : '',
               options: { label: 'name', value: 'id', data: this.clientAddressTemplate.addressTypeIdOptions },
+              required: true,
               order: 1
             })
           : null
@@ -371,7 +375,7 @@ export class AddressTabComponent {
             label: this.translateService.instant('labels.inputs.Street'),
             value: address ? address.street : '',
             type: 'text',
-            required: false,
+            required: true,
             order: 3
           })
         : null
