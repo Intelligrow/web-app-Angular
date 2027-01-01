@@ -170,4 +170,12 @@ export class ViewChargeComponent {
       }
     });
   }
+
+  isWaived(charge: any): boolean {
+    return Boolean(charge?.isWaived);
+  }
+
+  isPaid(charge: any): boolean {
+    return Boolean(charge?.isPaid);
+  }
 }

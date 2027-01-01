@@ -6,7 +6,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ChangeDetectionStrategy, Component, OnInit, Input, OnChanges, SimpleChanges, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  Input,
+  OnChanges,
+  SimpleChanges,
+  inject
+} from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormArray, UntypedFormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
@@ -73,6 +82,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
   private processingStrategyService = inject(ProcessingStrategyService);
   private dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
 
   @Input() loanProductsTemplate: any;
 
@@ -525,6 +535,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       if (response.data) {
         variationsForBorrowerCycleFormArray.push(response.data);
         this.setLoanProductTermsFormDirty();
+        this.cdr.markForCheck();
       }
     });
   }
@@ -543,6 +554,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       if (response.data) {
         variationsForBorrowerCycleFormArray.at(index).patchValue(response.data.value);
         this.setLoanProductTermsFormDirty();
+        this.cdr.markForCheck();
       }
     });
   }
@@ -555,6 +567,7 @@ export class LoanProductTermsStepComponent extends LoanProductBaseComponent impl
       if (response.delete) {
         variationsForBorrowerCycleFormArray.removeAt(index);
         this.setLoanProductTermsFormDirty();
+        this.cdr.markForCheck();
       }
     });
   }

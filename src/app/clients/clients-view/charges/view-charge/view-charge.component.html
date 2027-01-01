@@ -5,21 +5,22 @@
   License, v. 2.0. If a copy of the MPL was not distributed with this
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 -->
-
-<div class="layout-row align-end gap-2px responsive-column container m-b-20">
-  <button mat-raised-button color="primary" [routerLink]="['pay']" *mifosxHasPermission="'PAY_CLIENTCHARGE'">
-    <fa-icon icon="dollar-sign" class="m-r-10"></fa-icon>
-    {{ 'labels.buttons.Pay' | translate }}
-  </button>
-  <button mat-raised-button color="primary" (click)="waiveCharge()" *mifosxHasPermission="'WAIVE_CLIENTCHARGE'">
-    <i class="fa fa-flag"></i>
-    {{ 'labels.buttons.Waive Charge' | translate }}
-  </button>
-  <button mat-raised-button color="primary" (click)="deleteCharge()">
-    <fa-icon icon="trash" class="m-r-10"></fa-icon>
-    {{ 'labels.buttons.Delete' | translate }}
-  </button>
-</div>
+@if (!isPaid(chargeData) && !isWaived(chargeData)) {
+  <div class="layout-row align-end gap-2px responsive-column container m-b-20">
+    <button mat-raised-button color="primary" [routerLink]="['pay']" *mifosxHasPermission="'PAY_CLIENTCHARGE'">
+      <fa-icon icon="dollar-sign" class="m-r-10"></fa-icon>
+      {{ 'labels.buttons.Pay' | translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="waiveCharge()" *mifosxHasPermission="'WAIVE_CLIENTCHARGE'">
+      <i class="fa fa-flag"></i>
+      {{ 'labels.buttons.Waive Charge' | translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="deleteCharge()">
+      <fa-icon icon="trash" class="m-r-10"></fa-icon>
+      {{ 'labels.buttons.Delete' | translate }}
+    </button>
+  </div>
+}
 
 <div class="container">
   <mat-card>
