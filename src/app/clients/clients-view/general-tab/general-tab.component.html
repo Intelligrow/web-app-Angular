@@ -90,6 +90,7 @@
                 </button>
                 <button
                   class="row-action"
+                  [disabled]="waivingChargeIds.has(element.id?.toString())"
                   (click)="routeEdit($event); waiveCharge(element.id, element.clientId)"
                   *mifosxHasPermission="'WAIVE_CLIENTCHARGE'"
                   matTooltip="{{ 'tooltips.Waive' | translate }}"

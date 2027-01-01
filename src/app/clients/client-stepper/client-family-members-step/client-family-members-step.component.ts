@@ -7,7 +7,8 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, Input, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 
 /** Custom Components */
@@ -54,8 +55,10 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class ClientFamilyMembersStepComponent {
   dialog = inject(MatDialog);
   private translateService = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
+  private destroyRef = inject(DestroyRef);
 
-  /** Cient Template */
+  /** Client Template */
   @Input() clientTemplate: any;
   /** Client Family Members */
   clientFamilyMembers: any[] = [];
@@ -71,11 +74,18 @@ export class ClientFamilyMembersStepComponent {
       },
       width: '50rem'
     });
-    addFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.member) {
-        this.clientFamilyMembers.push(response.member);
-      }
-    });
+    addFamilyMemberDialogRef
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((response: any) => {
+        if (response?.member) {
+          this.clientFamilyMembers = [
+            ...this.clientFamilyMembers,
+            response.member
+          ];
+          this.cdr.markForCheck();
+        }
+      });
   }
 
   /**
@@ -92,11 +102,15 @@ export class ClientFamilyMembersStepComponent {
       },
       width: '50rem'
     });
-    addFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.member) {
-        this.clientFamilyMembers.splice(index, 1, response.member);
-      }
-    });
+    addFamilyMemberDialogRef
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((response: any) => {
+        if (response?.member) {
+          this.clientFamilyMembers = this.clientFamilyMembers.map((item, i) => (i === index ? response.member : item));
+          this.cdr.markForCheck();
+        }
+      });
   }
 
   /**
@@ -106,11 +120,15 @@ export class ClientFamilyMembersStepComponent {
     const deleteFamilyMemberDialogRef = this.dialog.open(DeleteDialogComponent, {
       data: { deleteContext: `Family member name : ${name} ${index}` }
     });
-    deleteFamilyMemberDialogRef.afterClosed().subscribe((response: any) => {
-      if (response.delete) {
-        this.clientFamilyMembers.splice(index, 1);
-      }
-    });
+    deleteFamilyMemberDialogRef
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((response: any) => {
+        if (response?.delete) {
+          this.clientFamilyMembers = this.clientFamilyMembers.filter((_, i) => i !== index);
+          this.cdr.markForCheck();
+        }
+      });
   }
 
   /**
