@@ -97,15 +97,6 @@ export class FixedDepositAccountPreviewStepComponent implements OnChanges {
     'description',
     'actions'
   ];
-  /** Columns to be displayed in incentives sub-table. */
-  incentivesDisplayedColumns: string[] = [
-    'entityType',
-    'attributeName',
-    'conditionType',
-    'attributeValue',
-    'incentiveType',
-    'amount'
-  ];
   /** Additional Column to disblac incentives table  */
   chartSlabsIncentivesDisplayedColumns: string[] = ['incentives'];
   /** Expand Chart Slab Index used in the view */
