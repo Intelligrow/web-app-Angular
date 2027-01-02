@@ -51,10 +51,9 @@ export class GroupsDataSource implements DataSource<any> {
   ) {
     this.groupsSubject.next([]);
     this.groupsService.getGroups(filterBy, orderBy, sortOrder, pageIndex * limit, limit).subscribe((groups: any) => {
-      const PENDING = 'groupingStatusType.pending';
-      const CLOSED = 'groupingStatusType.closed';
+      const CLOSED = 'clientStatusType.closed';
       const pageItems = groups.pageItems.filter((group: any) =>
-        hideClosed ? group.status?.code !== CLOSED : group.status?.code !== PENDING
+        hideClosed ? group.status?.code !== CLOSED : group.status?.code === CLOSED
       );
       this.recordsSubject.next(groups.totalFilteredRecords);
       this.groupsSubject.next(pageItems);

@@ -22,7 +22,7 @@ import {
   MatRowDef,
   MatRow
 } from '@angular/material/table';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTable } from '@angular/material/table';
 
@@ -72,6 +72,7 @@ export class ApproveSharesComponent implements OnInit {
   private route = inject(ActivatedRoute);
   dialog = inject(MatDialog);
   private settingsService = inject(SettingsService);
+  private router = inject(Router);
 
   /** Shares account data. */
   sharesAccountData: any;
@@ -155,6 +156,13 @@ export class ApproveSharesComponent implements OnInit {
             this.sharesData.splice(index, 1);
             this.dataSource.data = this.sharesData;
             this.sharesTableRef.renderRows();
+            this.router.navigate([
+              '/clients',
+              this.sharesAccountData.clientId,
+              'shares-accounts',
+              this.accountId,
+              'general'
+            ]);
           });
       }
     });

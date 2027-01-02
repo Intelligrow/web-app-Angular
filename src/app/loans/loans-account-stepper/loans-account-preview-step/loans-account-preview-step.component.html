@@ -13,8 +13,7 @@
     <span class="flex-30">{{ (loansAccountProductTemplate?.group ? 'labels.inputs.Group' : 'labels.inputs.Client') |
       translate }}:</span>
     <span class="flex-70">
-      {{ loansAccountProductTemplate?.clientName || loansAccountProductTemplate?.client?.displayName ||
-      loansAccountProductTemplate?.group?.name }}
+      {{ loansAccountProductTemplate?.clientName || loansAccountProductTemplate?.client?.displayName || loansAccountProductTemplate?.groupName || loansAccountProductTemplate?.group?.name }}
     </span>
   </div>
 

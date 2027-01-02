@@ -127,7 +127,7 @@
 
   @if (recurringDepositProduct.inMultiplesOfDepositTerm) {
     <div class="layout-row flex-100">
-      <span class="flex-40">{{ 'labels.inputs.And thereafter, in Multiples of' | translate }}:</span>
+      <span class="flex-40">{{ 'labels.heading.And thereafter, in Multiples of' | translate }}:</span>
       <span class="flex-60">{{
         recurringDepositProduct.inMultiplesOfDepositTerm +
           ' ' +
@@ -297,7 +297,7 @@
                     class="layout-row-wrap flex-100 incentives"
                     [@expandChartSlab]="chartSlabIndex === expandChartSlabIndex[chartIndex] ? 'expanded' : 'collapsed'"
                   >
-                   <div class="incentives-card">
+                    <div class="incentives-card">
                       <h4 class="mat-h4 incentives-heading">
                         {{ 'labels.heading.Incentives' | translate }}
                       </h4>
@@ -390,7 +390,7 @@
                             {{ incentive.amount | formatNumber }}
                           </td>
                         </ng-container>
-                   <tr mat-header-row *matHeaderRowDef="incentivesDisplayedColumns"></tr>
+                        <tr mat-header-row *matHeaderRowDef="incentivesDisplayedColumns"></tr>
                         <tr mat-row *matRowDef="let row; columns: incentivesDisplayedColumns"></tr>
                       </table>
                     </div>
@@ -453,7 +453,8 @@
   <mifosx-view-savings-accounting-details
     class="flex-100"
     [accountingRule]="accountingRule"
-    [accountingMappings]="accountingMappings">
+    [accountingMappings]="accountingMappings"
+  >
   </mifosx-view-savings-accounting-details>
   @if (
     recurringDepositProduct.advancedAccountingRules &&

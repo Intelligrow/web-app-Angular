@@ -63,7 +63,9 @@ export class LoanReagingComponent extends LoanAccountActionsBaseComponent implem
     this.maxDate = this.settingsService.maxFutureDate;
 
     this.reAgeReasonOptions = this.dataObject.reAgeReasonOptions;
-    this.reAgeInterestHandlingOptions = this.dataObject.reAgeInterestHandlingOptions;
+    this.reAgeInterestHandlingOptions = this.dataObject.reAgeInterestHandlingOptions.filter(
+      (option: OptionData) => option.value !== 'Waive Interest'
+    );
     this.periodFrequencyOptions = this.dataObject.periodFrequencyOptions;
     this.createReagingLoanForm();
   }
