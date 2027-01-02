@@ -10,6 +10,43 @@ table {
   width: 100%;
 }
 
+.incentives-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+
+  h4 {
+    display: block;
+    width: 100%;
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+
+  .incentives-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    th,
+    td {
+      box-sizing: border-box;
+      padding: 16px;
+      text-align: left;
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid rgb(0 0 0 / 12%);
+    }
+
+    th {
+      font-weight: 500;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: rgb(0 0 0 / 4%);
+    }
+  }
+}
+
 .mat-elevation-z1 {
   margin: 1em 0 1.5em;
 }

@@ -71,61 +71,41 @@
             class="layout-row-wrap flex-fill incentives"
             [@expandChartSlab]="chartSlabIndex === expandChartSlabIndex ? 'expanded' : 'collapsed'"
           >
-            <mat-card class="layout-row-wrap flex-fill">
-              <h4 class="m-b-10 flex-13">
+            <mat-card class="incentives-card">
+              <h4>
                 {{ 'labels.heading.Incentives' | translate }}
               </h4>
 
-              <table
-                class="flex-fill mat-elevation-z1"
-                mat-table
-                [dataSource]="chartSlab.incentives"
-                *ngIf="chartSlab.incentives?.length"
-              >
-                <ng-container matColumnDef="entityType">
-                  <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Entity Type' | translate }}</th>
-                  <td mat-cell *matCellDef="let incentive">
-                    {{ incentive.entityType.value }}
-                  </td>
-                </ng-container>
-
-                <ng-container matColumnDef="attributeName">
-                  <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Attribute Name' | translate }}</th>
-                  <td mat-cell *matCellDef="let incentive">
-                    {{ incentive.attributeName.value }}
-                  </td>
-                </ng-container>
-
-                <ng-container matColumnDef="conditionType">
-                  <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Condition Type' | translate }}</th>
-                  <td mat-cell *matCellDef="let incentive">
-                    {{ incentive.conditionType.value | titlecase }}
-                  </td>
-                </ng-container>
-
-                <ng-container matColumnDef="attributeValue">
-                  <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Attribute Value' | translate }}</th>
-                  <td mat-cell *matCellDef="let incentive" [ngSwitch]="incentive.attributeName">
-                    {{ incentive.attributeValueDesc }}
-                  </td>
-                </ng-container>
-
-                <ng-container matColumnDef="incentiveType">
-                  <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Incentive Type' | translate }}</th>
-                  <td mat-cell *matCellDef="let incentive">
-                    {{ incentive.incentiveType.value }}
-                  </td>
-                </ng-container>
-
-                <ng-container matColumnDef="amount">
-                  <th mat-header-cell *matHeaderCellDef>{{ 'labels.inputs.Interest' | translate }}</th>
-                  <td mat-cell *matCellDef="let incentive">
-                    {{ incentive.amount | formatNumber }}
-                  </td>
-                </ng-container>
-
-                <tr mat-header-row *matHeaderRowDef="incentivesDisplayedColumns"></tr>
-                <tr mat-row *matRowDef="let row; columns: incentivesDisplayedColumns"></tr>
+              <table class="incentives-table mat-elevation-z1" *ngIf="chartSlab.incentives?.length">
+                <thead>
+                  <tr>
+                    <th>{{ 'labels.inputs.Entity Type' | translate }}</th>
+                    <th>{{ 'labels.inputs.Attribute Name' | translate }}</th>
+                    <th>{{ 'labels.inputs.Condition Type' | translate }}</th>
+                    <th>{{ 'labels.inputs.Attribute Value' | translate }}</th>
+                    <th>{{ 'labels.inputs.Incentive Type' | translate }}</th>
+                    <th>{{ 'labels.inputs.Amount' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (incentive of chartSlab.incentives; track $index) {
+                    <tr>
+                      <td>{{ incentive.entityType.value }}</td>
+                      <td>{{ incentive.attributeName.value }}</td>
+                      <td>{{ incentive.conditionType.value | titlecase }}</td>
+                      <td>
+                        {{
+                          incentive.attributeValueDesc ||
+                            incentive.attributeValue?.name ||
+                            incentive.attributeValue?.value ||
+                            incentive.attributeValue
+                        }}
+                      </td>
+                      <td>{{ incentive.incentiveType.value }}</td>
+                      <td>{{ incentive.amount | formatNumber }}</td>
+                    </tr>
+                  }
+                </tbody>
               </table>
             </mat-card>
           </div>

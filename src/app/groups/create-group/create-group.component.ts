@@ -7,7 +7,7 @@
  */
 
 /** Angular Imports */
-import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, AfterViewInit, ChangeDetectorRef, inject } from '@angular/core';
 import {
   UntypedFormGroup,
   UntypedFormBuilder,
@@ -58,6 +58,7 @@ export class CreateGroupComponent implements OnInit, AfterViewInit {
   private groupService = inject(GroupsService);
   private dateUtils = inject(Dates);
   private settingsService = inject(SettingsService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
   /** Minimum date allowed. */
   minDate = new Date(2000, 0, 1);
@@ -104,17 +105,35 @@ export class CreateGroupComponent implements OnInit, AfterViewInit {
    * Subscribes to Clients search filter:
    */
   ngAfterViewInit() {
-    this.clientChoice.valueChanges.subscribe((value: string) => {
-      if (value.length >= 2) {
-        this.clientsService
-          .getFilteredClients('displayName', 'ASC', true, value, this.groupForm.get('officeId').value)
-          .subscribe((data: any) => {
-            this.clientsData = data.pageItems;
-          });
+    this.clientChoice.valueChanges.subscribe((value: any) => {
+      // Search only when the user enters text.
+      if (typeof value !== 'string') {
+        return;
       }
+
+      const searchValue = value.trim();
+      const officeId = this.groupForm.get('officeId')?.value;
+
+      // Minimum 2 characters required.
+      if (searchValue.length < 2) {
+        this.clientsData = [];
+        this.changeDetectorRef.markForCheck();
+        return;
+      }
+
+      this.clientsService.getFilteredClients('displayName', 'ASC', true, searchValue, officeId).subscribe({
+        next: (data: any) => {
+          this.clientsData = data.pageItems || [];
+          this.changeDetectorRef.markForCheck();
+        },
+        error: (error: any) => {
+          console.error('Error fetching clients:', error);
+          this.clientsData = [];
+          this.changeDetectorRef.markForCheck();
+        }
+      });
     });
   }
-
   /**
    * Creates the group form.
    */

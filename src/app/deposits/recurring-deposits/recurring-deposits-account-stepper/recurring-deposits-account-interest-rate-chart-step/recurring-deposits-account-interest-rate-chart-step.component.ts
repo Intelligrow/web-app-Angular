@@ -21,7 +21,7 @@ import {
   MatRow
 } from '@angular/material/table';
 import { trigger, state, style, transition, animate } from '@angular/animations';
-import { NgIf, NgSwitch, TitleCasePipe } from '@angular/common';
+import { NgIf, TitleCasePipe } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { MatStepperPrevious, MatStepperNext } from '@angular/material/stepper';
 import { DateFormatPipe } from '../../../../pipes/date-format.pipe';
@@ -52,7 +52,6 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
     MatCellDef,
     MatCell,
     FaIconComponent,
-    NgSwitch,
     MatHeaderRowDef,
     MatHeaderRow,
     MatRowDef,
@@ -79,15 +78,6 @@ export class RecurringDepositsAccountInterestRateChartStepComponent implements O
     'interest',
     'description',
     'actions'
-  ];
-  /** Columns to be displayed in incentives sub-table. */
-  incentivesDisplayedColumns: string[] = [
-    'entityType',
-    'attributeName',
-    'conditionType',
-    'attributeValue',
-    'incentiveType',
-    'amount'
   ];
   /** Additional Column to disblac incentives table  */
   chartSlabsIncentivesDisplayedColumns: string[] = ['incentives'];
