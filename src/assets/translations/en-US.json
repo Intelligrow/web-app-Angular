@@ -3548,6 +3548,8 @@
       "the Transaction Type": "the Transaction Type"
     },
     "text": {
+      "Client approval failed": "Client approval failed ({{count}})",
+      "Client approval error unavailable": "Client approval failed. No error details are available.",
       "Data dumps for tenant": "Data dumps for tenant",
       "Loading data dumps": "Loading data dumps...",
       "No data dumps available": "No data dumps are available for this tenant yet.",
