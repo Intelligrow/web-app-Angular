@@ -35,6 +35,9 @@ import {
   MatRow
 } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateService } from '@ngx-translate/core';
+import { ClientApprovalError, ClientApprovalErrorsDialogComponent } from './client-approval-errors-dialog.component';
 
 /** Dialog Imports */
 import { FormDialogComponent } from 'app/shared/form-dialog/form-dialog.component';
@@ -75,6 +78,8 @@ import { STANDALONE_SHARED_IMPORTS } from 'app/standalone-shared.module';
 export class ClientApprovalComponent implements AfterViewInit {
   private route = inject(ActivatedRoute);
   private dialog = inject(MatDialog);
+  private snackBar = inject(MatSnackBar);
+  private translate = inject(TranslateService);
   private dateUtils = inject(Dates);
   private router = inject(Router);
   private settingsService = inject(SettingsService);
@@ -195,28 +200,58 @@ export class ClientApprovalComponent implements AfterViewInit {
       activationDate,
       locale
     };
-    const selectedAccounts = this.selection.selected.length;
     const listSelectedAccounts = this.selection.selected;
-    let activatedAccounts = 0;
     this.batchRequests = [];
+    const clientsByRequestId = new Map<number, { id: number; displayName: string }>();
     let reqId = 1;
     listSelectedAccounts.forEach((element: any) => {
       const url = 'clients/' + element.id + '?command=activate';
       const bodyData = JSON.stringify(formData);
-      const batchData = { requestId: reqId++, relativeUrl: url, method: 'POST', body: bodyData };
+      const requestId = reqId++;
+      clientsByRequestId.set(requestId, { id: element.id, displayName: element.displayName });
+      const batchData = { requestId, relativeUrl: url, method: 'POST', body: bodyData };
       this.batchRequests.push(batchData);
     });
-    this.tasksService.submitBatchData(this.batchRequests).subscribe((response: any) => {
-      response.forEach((responseEle: any) => {
-        if (responseEle.statusCode === '200') {
-          activatedAccounts++;
-          responseEle.body = JSON.parse(responseEle.body);
-          if (selectedAccounts === activatedAccounts) {
-            this.reload();
-          }
+    this.tasksService
+      .submitBatchData(this.batchRequests)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((response: any[]) => {
+        const failures: ClientApprovalError[] = response
+          .filter((item) => !(Number(item.statusCode) >= 200 && Number(item.statusCode) < 300))
+          .map((item) => ({
+            client: clientsByRequestId.get(Number(item.requestId)),
+            messages: this.getApprovalErrorMessages(item.body)
+          }));
+        if (failures.length) {
+          const notification = this.snackBar.open(
+            this.translate.instant('labels.text.Client approval failed', { count: failures.length }),
+            this.translate.instant('labels.buttons.View'),
+            { duration: 5000, panelClass: ['error-snackbar'] }
+          );
+          // The reload can destroy this component before View is clicked.
+          notification.onAction().subscribe(() => {
+            this.dialog.open(ClientApprovalErrorsDialogComponent, { data: failures, maxWidth: '90vw' });
+          });
         }
+        this.reload();
       });
-    });
+  }
+
+  private getApprovalErrorMessages(body: unknown): string[] {
+    let parsed: any = body;
+    if (typeof body === 'string') {
+      try {
+        parsed = JSON.parse(body);
+      } catch {
+        return [this.translate.instant('labels.text.Client approval error unavailable')];
+      }
+    }
+    const messages = Array.isArray(parsed?.errors)
+      ? parsed.errors.map((error: any) => error?.defaultUserMessage || error?.developerMessage).filter(Boolean)
+      : [];
+    return messages.length
+      ? messages
+      : [parsed?.defaultUserMessage || this.translate.instant('labels.text.Client approval error unavailable')];
   }
 
   applyFilter(filterValue: string = '') {

@@ -3516,6 +3516,8 @@
       "the Transaction Type": "the Transaction Type"
     },
     "text": {
+      "Client approval failed": "Client approval failed ({{count}})",
+      "Client approval error unavailable": "Client approval failed. No error details are available.",
       "Max": "Max",
       "Hidden variables and predefined values are included in the final payload automatically.": "Hidden variables and predefined values are included in the final payload automatically.",
       "No Breach Actions": "No Breach Actions",
